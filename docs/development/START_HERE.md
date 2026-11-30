@@ -1,0 +1,32 @@
+# PC-Care 개발 재개 진입점
+
+목표: 메모리 없이 저장소에서 개발 상태를 재구성한다. GPT의 독립 작업을 최대화한다. Codex 사용량은 실제 Windows 기능 구현과 검증에 집중한다.
+
+## 새 세션에서 수행할 순서
+
+1. 저장소의 [AGENTS.md](../../AGENTS.md)를 읽는다.
+2. [CURRENT_STATE](CURRENT_STATE.md)와 [STATE.json](STATE.json)을 읽는다.
+3. [WORK_QUEUE.json](WORK_QUEUE.json)에서 다음 미착수 작업을 찾는다.
+4. 최신 main, 제품 브랜치, QA 브랜치 및 열려 있는 PR의 HEAD를 조회한다.
+5. 기록된 SHA와 현재 SHA의 차이를 검토한다.
+6. 변경 파일 소유권과 작업 전제 조건을 확인한다.
+7. 선택한 작업에 필요한 계약과 증거만 추가로 읽는다.
+8. 구현, 실제 시험, 원격 확인, 기록 갱신을 한 작업으로 완료한다.
+9. 완료 후 다음 작업 ID와 차단 항목을 명시한다.
+
+## 읽기 순서
+
+| 문서 | 목적 |
+|---|---|
+| [DEVELOPMENT_RULES](DEVELOPMENT_RULES.md) | 작업 권한, 경계, 병합·출시 금지, 증거 규칙 |
+| [ARCHITECTURE_AND_ROADMAP](ARCHITECTURE_AND_ROADMAP.md) | 제품의 목표 구조, 기존 구현, 신규 개선 후보 |
+| [WO30_WORK_ORDER](WO30_WORK_ORDER.md) | 사용자 요구에서 복원한 활성 작업 범위와 합격 조건 |
+| [DECISIONS](DECISIONS.md) | 결정, 금지 사항, 해결하지 않은 충돌 |
+| [WORK_QUEUE.json](WORK_QUEUE.json) | 다음 작업과 의존성 |
+| [WORK_RECORD_TEMPLATE](WORK_RECORD_TEMPLATE.md) | 착수, 검증, 종료 기록 양식 |
+| [QA_REVALIDATION_20261130](QA_REVALIDATION_20261130.md) | 이번에 실행한 QA 시험과 원격 대조 |
+| [채팅 기록](../../chat-history/README.md) | 필요한 경우만 과거 결정의 근거 확인 |
+
+현재 문서 전용 브랜치: `docs/gpt-development-handoff-20261130`. 아직 main과 제품 브랜치에 병합되지 않았다. 새 세션은 이 브랜치를 직접 열거나 해당 문서의 검토된 버전을 참조한다. 문서 병합 승인과 제품 출시 승인은 별개다.
+
+재개용 짧은 지시: "PC-Care의 개발 재개 브랜치 docs/gpt-development-handoff-20261130에서 AGENTS.md와 docs/development/START_HERE.md, WORK_QUEUE.json을 확인하고 최신 GitHub 상태를 대조한 뒤, GPT가 담당 가능한 다음 미완료 작업을 수행하라. 모든 검증 결과를 저장소에 기록하라. main 병합 및 생산 게이트 변경 금지."

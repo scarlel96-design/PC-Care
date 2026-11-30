@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "asOf": "2026-11-30",
+  "wo": "WO30",
+  "next": "GPT-WO30-01",
+  "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified.",
+  "items": [
+    {
+      "id": "DOC-00",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [],
+      "goal": "원본 채팅·개발 지침·상태·작업 대기열 게시",
+      "acceptance": "원본 blob 일치; 문서 전용 diff 확인"
+    },
+    {
+      "id": "GPT-WO30-01",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "DOC-00"
+      ],
+      "goal": "통합 후보 기준선과 중복 PR 분석. 최신 제품 HEAD 및 QA 개선본의 경로·공통 기준·변경 영향 확인. PR #1~4 중복/대체표 작성.",
+      "acceptance": "제품·QA SHA 고정; 실제 compare 결과; 승인 없는 병합 없음"
+    },
+    {
+      "id": "GPT-WO30-02",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "전체 제품 checkout QA 준비 및 가능한 읽기 전용 검사 실행. 기존 344 시험·8 SKIP 입력 준비. 실제 checkout 확보 불가 항목 표시.",
+      "acceptance": "정확한 SHA, 명령/종료 코드, 필수 검사 결과; 실제 Windows 시험으로 오인 금지"
+    },
+    {
+      "id": "GPT-WO30-03",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "CareFindingQualityGate 및 DNS 호출 경로 독립 감사. 구조화된 증거·권한 계약과 실패 재현 후보 설계.",
+      "acceptance": "파일/행/호출자 근거; 실제 실행 결함과 가설 구분; 제품 변경 별도 승인"
+    },
+    {
+      "id": "GPT-WO30-04",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-03"
+      ],
+      "goal": "10개 진단 범주별 정상·문제·판정불가 골든 fixture 30개 이상 및 독립 오라클 준비.",
+      "acceptance": "30개 이상, 기대값 독립 설정; 실행 가능 검사와 제품 시험 분리"
+    },
+    {
+      "id": "GPT-WO30-05",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "공통 복구 트랜잭션 설계 차이 분석 및 계약·상태 전이·취소/부분실패 fixture 작성.",
+      "acceptance": "기존 updater 및 recovery 계획과 호환; 불명 파일 보존·권한 차단"
+    },
+    {
+      "id": "GPT-WO30-06",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "공급망 감사: 실제 프로젝트 패키지·잠금·빌드 출처·서명 정책 차이 확인; SBOM/TUF 원리 적용 후보.",
+      "acceptance": "미확인 의존성과 위험 명시; 생산 신뢰 변경 금지"
+    },
+    {
+      "id": "GPT-WO30-07",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "CsWinRT 기존 64개 오류 위치 및 워크플로 비교. 탐지율과 누락 측정; 동일 소스 Windows A/B 시험 절차 준비.",
+      "acceptance": "실제 소스 및 오류 위치 매칭; 인과 가설 유지"
+    },
+    {
+      "id": "GPT-WO30-08",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "UI 정적 접근성·디자인 토큰·오류 상태 검사 및 실제 GUI 시험 매트릭스 준비.",
+      "acceptance": "실제 GUI/DPI/스크린리더 시험과 정적 결과 분리"
+    },
+    {
+      "id": "GPT-WO30-09",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "경쟁 분석 PR #4 보완 및 A01~A12 실제 코드 격차 원장. 성능 실험 원본 수치 분석.",
+      "acceptance": "277 및 344 기록 구분; 제안과 구현 검증 분리; 외부 근거 및 라이선스"
+    },
+    {
+      "id": "GPT-WO30-10",
+      "owner": "GPT",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-02",
+        "GPT-WO30-04",
+        "GPT-WO30-05",
+        "GPT-WO30-06",
+        "GPT-WO30-07",
+        "GPT-WO30-08",
+        "GPT-WO30-09"
+      ],
+      "goal": "GPT 작업 종합 검수, 증거 대조, 코덱스 전달 문서. 독립적으로 가능해진 제품 작업 이관 후보 확정.",
+      "acceptance": "부정 시험 포함; 미실행 표시; 통합 HOLD 유지"
+    },
+    {
+      "id": "COD-WO30-A",
+      "owner": "Codex-or-qualified-Windows-owner",
+      "status": "BLOCKED_PENDING_ENVIRONMENT",
+      "dependsOn": [],
+      "goal": "실제 비서명 설치·신뢰·ACL·UAC·관리자 복원 검증",
+      "acceptance": "격리 guest 및 SID, 안전한 지원 경로. 미인증 권한 상승 금지"
+    },
+    {
+      "id": "COD-WO30-B",
+      "owner": "product-owner",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-03",
+        "GPT-WO30-04"
+      ],
+      "goal": "제품 진단 및 실행 계약 구현·제품 회귀",
+      "acceptance": "파일 소유권 확정, 기존 제품 회귀 유지, 30+ 골든 사례"
+    },
+    {
+      "id": "COD-WO30-C",
+      "owner": "qualified-Windows-owner",
+      "status": "BLOCKED_PENDING_ENVIRONMENT",
+      "dependsOn": [],
+      "goal": "체크포인트, UAC, 재부팅, v5 추출, 실제 GUI·물리 장애 검증",
+      "acceptance": "실제 Windows guest/하드웨어 증거"
+    },
+    {
+      "id": "COD-WO30-D",
+      "owner": "product-owner",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-08"
+      ],
+      "goal": "제품 UI/UX 개선 및 실제 접근성 시험",
+      "acceptance": "실제 DPI·포커스·스크린리더·모션 감소"
+    },
+    {
+      "id": "COD-WO30-E",
+      "owner": "qualified-Windows-owner",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-07"
+      ],
+      "goal": "동일 소스 SDK A/B 및 4096 이력 실험 검증",
+      "acceptance": "실제 compiler/SDK/generator와 비교 측정; 원인 미확정 시 유지"
+    }
+  ]
+}

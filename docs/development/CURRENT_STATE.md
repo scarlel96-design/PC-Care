@@ -1,0 +1,40 @@
+# 현재 개발 상태 — 2026-11-30
+
+## 기준선
+
+| 종류 | 고정 SHA | 의미 |
+|---|---|---|
+| main | [dbc374a69829fe6d3fd5fc78394d9a9763a4b407](https://github.com/scarlel96-design/PC-Care/tree/dbc374a69829fe6d3fd5fc78394d9a9763a4b407) | 공개 v51.0.4 계열 |
+| Codex WO-29 | [f1d4e7a4872aca8d1114183840441d687a8b5c5e](https://github.com/scarlel96-design/PC-Care/tree/f1d4e7a4872aca8d1114183840441d687a8b5c5e) | 최종 보고서와 증거 커밋 |
+| WO-29 Windows 검증 소스 | [e638ca51ca0e12082df0d00dffb037a583e097c0](https://github.com/scarlel96-design/PC-Care/tree/e638ca51ca0e12082df0d00dffb037a583e097c0) | 실제 CI 검증 대상 |
+| GPT WO-30 최종 개선 | [e61db33834770e42940f39ccb6c1714944925c0c](https://github.com/scarlel96-design/PC-Care/tree/e61db33834770e42940f39ccb6c1714944925c0c) | 독립 QA 구현과 14개 결함 보완 |
+| 경쟁 분석 문서 PR #4 | [8fb37eccef5a829b162fd34bdc3473ccc098a4f5](https://github.com/scarlel96-design/PC-Care/tree/8fb37eccef5a829b162fd34bdc3473ccc098a4f5) | 문서 제안, 미병합 |
+
+최신 공개 릴리스는 [v51.0.4](https://github.com/scarlel96-design/PC-Care/releases/tag/v51.0.4)다. 이 릴리스와 WO-29 개발 코드의 검증 상태는 다르다. 이번 조회에서 별도 Codex WO-30 제품 브랜치는 확인되지 않았다. 이후 새 브랜치가 나타나면 이 원장을 갱신한다.
+
+## 실제 증거와 제한
+
+- WO-29 [실행 보고서](https://github.com/scarlel96-design/PC-Care/blob/f1d4e7a4872aca8d1114183840441d687a8b5c5e/docs/rework/WO29_EXECUTION_REPORT.md), [제품 적합성](https://github.com/scarlel96-design/PC-Care/blob/f1d4e7a4872aca8d1114183840441d687a8b5c5e/docs/rework/WO29_PRODUCT_READINESS.md): PARTIAL / Phase 1 NO-GO.
+- Windows [CI 45535219952](https://github.com/scarlel96-design/PC-Care/actions/runs/45535219952): 앱 1,445 PASS / 0 FAIL / 111 SKIP. SecurityLab 별도 36 PASS. 기존 기록이며 이번 작업의 Windows 재실행이 아니다.
+- 중단 26건, 교차 볼륨 실험 22개 중단, v5 금고 재개방 33회와 네 파일의 인증 추출 비교 132건은 합성 시험이다. 실제 재부팅이나 물리 전원 차단이 아니다.
+- 출처 미확인 16 MiB 및 64 MiB 파일 보존 정책을 유지한다. 생산 교차 볼륨 신규 게시는 차단한다.
+- [WO-29 이력 실험](https://github.com/scarlel96-design/PC-Care/blob/f1d4e7a4872aca8d1114183840441d687a8b5c5e/docs/rework/WO29_HISTORY_ALLOCATION.md): 4,096개 거래, 각 6회 측정, 누적 할당량 중앙값 36.64% 감소, 파일 신원 조회 1,003,935회 동일. 실험이며 생산 속도 개선 판정은 없다.
+- [WO-30 QA 개선](https://github.com/scarlel96-design/PC-Care/blob/e61db33834770e42940f39ccb6c1714944925c0c/docs/qa/WO30_QA_HARDENING.md): R01~R14 수정 기록. 277 기존 + 21 재현 + 46 신규 = 344 시험.
+- 이번 11-30 로컬 재실행: 344 PASS / 0 FAIL / 0 SKIP. QA 패키지 60개 파일이 원격 blob과 일치. [재검증 증거](QA_REVALIDATION_20261130.md).
+- 오프라인 통합 4 PASS / 1 WARN / 8 SKIPPED. PARTIAL. 엄격 모드 종료 코드 1. 전체 제품 checkout, hosted CI, Windows 빌드는 미실시.
+- 26개 역사적 Windows 워크플로의 10.0.x SDK 설치 관측과 10.0.404 오류 사례, 10.0.402 성공 기록이 있다. 같은 소스의 A/B 비교 전에는 원인을 확정하지 않는다.
+
+## PR 처리
+
+| PR | 상태 및 조치 |
+|---|---|
+| [#1](https://github.com/scarlel96-design/PC-Care/pull/1) | 초기 AV3 QA 검사기. 최신 개선본과 중복 여부 확인 |
+| [#2](https://github.com/scarlel96-design/PC-Care/pull/2) | 초기 QA pack. 후속 QA 개선본으로 대체 후보 |
+| [#3](https://github.com/scarlel96-design/PC-Care/pull/3) | 구형 검사기와 26개 제품 CI 변경 포함. 병합 금지. 별도 승인·required checks 검토 |
+| [#4](https://github.com/scarlel96-design/PC-Care/pull/4) | 경쟁 분석 기록. 277 수치는 역사적 기록으로 보존하고 344 최신 증거를 추가할 후보 |
+
+## 미완료 게이트
+
+실제 비서명 지원 경로·설치 ACL·권한 경계, UAC, 관리자 복원, Windows 재부팅, v5 재추출, 대화형 GUI·접근성, 물리 전원 중단, 동일 소스 SDK A/B, 실제 진단 정확도 참조 검증, 전체 QA 통합 CI. 독립 Witness는 DAYBREAK_DEFERRED. 상용 인증서 구입은 사용자 요구로 제외했지만, 인증이 필요한 권한 상승 경로는 검증 없이 허용하지 않는다.
+
+독립 QA 10회 및 재현된 14개 결함 보완은 구현 기록상 종료다. 추가 검증 필요성이 없어졌다는 의미는 아니다. 출시 NO-GO, 통합 HOLD. 작업 순서는 [WORK_QUEUE](WORK_QUEUE.json)를 따른다.
