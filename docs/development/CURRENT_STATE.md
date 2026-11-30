@@ -68,3 +68,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-07 실행 기록
 
 [CsWinRT 및 SDK 감사](WO30_CSWINRT_SDK_AUDIT_20261130.md): 독립 분석 COMPLETE. 실패 로그 2건의 64 위치 일치, 23개 실제 파일의 64 좌표 일치, 세 기준 src blob 785개 동일. 기존 scanner JS isolate 실행 HIGH 26, REVIEW 10, 누락 28 (탐지 56.25%). 실제 Windows A/B NOT RUN, SDK 인과관계 미확정. 다음 GPT-WO30-08. Phase 1 NO-GO / 통합 HOLD 유지.
+
+## GPT-WO30-08 실행 기록
+
+[UI 접근성 감사](WO30_UI_ACCESSIBILITY_AUDIT_20261130.md): 범위 내 정적 감사 COMPLETE. 39개 View XAML 중 핵심 12개 내용 검토, 개선 후보 10건, 토큰 대비 14쌍 계산 (9쌍 4.5 미만), 실제 GUI 시험 32개 준비. Windows GUI/DPI/Narrator/모션 NOT TESTED. 다음 GPT-WO30-09. Phase 1 NO-GO / 통합 HOLD 유지.

@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-08",
+  "next": "GPT-WO30-09",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -124,12 +124,18 @@
     {
       "id": "GPT-WO30-08",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-01"
       ],
       "goal": "UI 정적 접근성·디자인 토큰·오류 상태 검사 및 실제 GUI 시험 매트릭스 준비.",
-      "acceptance": "실제 GUI/DPI/스크린리더 시험과 정적 결과 분리"
+      "acceptance": "실제 GUI/DPI/스크린리더 시험과 정적 결과 분리",
+      "evidence": "docs/development/WO30_UI_ACCESSIBILITY_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "32 actual interactive GUI scenarios",
+        "Remaining 27 view XAML paths and effective UIA tree",
+        "Approved design token, motion, progress and recovery corrections if qualified"
+      ]
     },
     {
       "id": "GPT-WO30-09",
