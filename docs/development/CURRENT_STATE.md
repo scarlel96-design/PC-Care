@@ -96,3 +96,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-06-R04 실행 기록
 
 [기존 QA 통합 계약](WO30_SUPPLY_CHAIN_R04_20261130.md): COMPLETE. 15개 QA blob 일치, 14개 계약 매핑, 16/16 실제 JS 상태 매핑 시험. 기존 검사기 재사용, 별도 실제 artifact collector·인증 증거 필요. 02/06/10 PARTIAL. 다음 GPT-WO30-06-R05. NO-GO/HOLD.
+
+## GPT-WO30-06-R05 실행 기록
+
+[실제 합성 파일 검사기](WO30_SUPPLY_CHAIN_R05_20261130.md): COMPLETE. Linux Python 49/49 PASS, 8 검토 가능, 41 차단. 소스 두 파일 로컬/원격 blob 일치. 실제 Windows/배포 미검증, 06/10 PARTIAL. 다음 GPT-WO30-06-R06. NO-GO/HOLD.

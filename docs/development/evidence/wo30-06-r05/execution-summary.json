@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "source": "Selected actual local result fields transcribed; not raw output.",
+  "environment": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "commands": [
+    {
+      "command": "python -m py_compile collector.py test_collector.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python test_collector.py > results.json",
+      "exitCode": 0
+    }
+  ],
+  "total": 49,
+  "pass": 49,
+  "fail": 0,
+  "skip": 0,
+  "eligible": 8,
+  "blocked": 41,
+  "firstRun": {
+    "total": 46,
+    "pass": 46,
+    "fail": 0,
+    "skip": 0
+  },
+  "limits": {
+    "root": 65536,
+    "entry": 32768,
+    "total": 131072,
+    "count": 32,
+    "depth": 2
+  },
+  "code": [
+    {
+      "path": "collector.py",
+      "blob": "e072806b1d79b827c2240cf6dc6e7b0a63adf753",
+      "sha256": "ab25f5a61e3d238e437784d1750850c9a0ccbbf6b167749c997f3cc63948ce1c"
+    },
+    {
+      "path": "test_collector.py",
+      "blob": "82f6301f22cc3f722128e66d1e0a2d545f4f493a",
+      "sha256": "bd7cc39c87e10de8ca60af9b67044e2f24e209f5ade26cd2e9ada3365ce00794"
+    }
+  ],
+  "rawLocalResult": {
+    "bytes": 31240,
+    "sha256": "101f519a5a1d53c674c6727b0ef90a8c4fcfbd6eac30833277136c6791941f19",
+    "gitBlob": "199db3a055684525b93f305e591094571ca9cd64",
+    "published": false
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 1
+    },
+    {
+      "id": "B02",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 3
+    },
+    {
+      "id": "B03",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 4
+    },
+    {
+      "id": "B04",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 2
+    },
+    {
+      "id": "B05",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 1
+    },
+    {
+      "id": "B06",
+      "actual": "BLOCKED",
+      "reason": "DEPTH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B07",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B08",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B09",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B10",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B11",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B12",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B13",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B14",
+      "actual": "BLOCKED",
+      "reason": "DUPLICATE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B15",
+      "actual": "BLOCKED",
+      "reason": "DUPLICATE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B16",
+      "actual": "BLOCKED",
+      "reason": "DUPLICATE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B17",
+      "actual": "BLOCKED",
+      "reason": "LINK_OR_TYPE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B18",
+      "actual": "BLOCKED",
+      "reason": "MARKER",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B19",
+      "actual": "BLOCKED",
+      "reason": "MARKER",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B20",
+      "actual": "BLOCKED",
+      "reason": "MARKER",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B21",
+      "actual": "BLOCKED",
+      "reason": "FORMAT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B22",
+      "actual": "BLOCKED",
+      "reason": "FORMAT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B23",
+      "actual": "BLOCKED",
+      "reason": "FORMAT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B24",
+      "actual": "BLOCKED",
+      "reason": "UnicodeDecodeError",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B25",
+      "actual": "BLOCKED",
+      "reason": "FORMAT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B26",
+      "actual": "BLOCKED",
+      "reason": "ZIP_END",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B27",
+      "actual": "BLOCKED",
+      "reason": "ZIP_END",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B28",
+      "actual": "BLOCKED",
+      "reason": "ZIP_END",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B29",
+      "actual": "BLOCKED",
+      "reason": "COUNT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B30",
+      "actual": "BLOCKED",
+      "reason": "COUNT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B31",
+      "actual": "BLOCKED",
+      "reason": "SIZE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B32",
+      "actual": "BLOCKED",
+      "reason": "SIZE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B33",
+      "actual": "BLOCKED",
+      "reason": "TOTAL",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B34",
+      "actual": "BLOCKED",
+      "reason": "BadZipFile",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B35",
+      "actual": "BLOCKED",
+      "reason": "ZIP_LAYOUT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B36",
+      "actual": "BLOCKED",
+      "reason": "ZIP_FEATURE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B37",
+      "actual": "BLOCKED",
+      "reason": "ZIP_END",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B38",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 2
+    },
+    {
+      "id": "B39",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 1
+    },
+    {
+      "id": "B40",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B41",
+      "actual": "BLOCKED",
+      "reason": "ZIP_LAYOUT",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B47",
+      "actual": "BLOCKED",
+      "reason": "DUPLICATE",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B48",
+      "actual": "BLOCKED",
+      "reason": "MARKER",
+      "unchanged": true,
+      "entries": 0
+    },
+    {
+      "id": "B49",
+      "actual": "REVIEW_ELIGIBLE",
+      "reason": null,
+      "unchanged": true,
+      "entries": 3
+    },
+    {
+      "id": "B42",
+      "actual": "BLOCKED",
+      "reason": "OSError",
+      "unchanged": null,
+      "entries": 0
+    },
+    {
+      "id": "B43",
+      "actual": "BLOCKED",
+      "reason": "LINK_OR_TYPE",
+      "unchanged": null,
+      "entries": 0
+    },
+    {
+      "id": "B44",
+      "actual": "BLOCKED",
+      "reason": "LINK_OR_TYPE",
+      "unchanged": null,
+      "entries": 0
+    },
+    {
+      "id": "B45",
+      "actual": "BLOCKED",
+      "reason": "FileNotFoundError",
+      "unchanged": null,
+      "entries": 0
+    },
+    {
+      "id": "B46",
+      "actual": "BLOCKED",
+      "reason": "PATH",
+      "unchanged": null,
+      "entries": 0
+    }
+  ],
+  "nestedExample": {
+    "id": "B03",
+    "entries": [
+      {
+        "id": 0,
+        "parent": null,
+        "name": "a.zip",
+        "depth": 0,
+        "bytes": 338,
+        "sha256": "e3c5bc0dde44a779c5b6f86f7426675a616cce263ea98a72519c5f480372c068",
+        "kind": "zip"
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "name": "inner.zip",
+        "depth": 1,
+        "bytes": 222,
+        "sha256": "f2978e3ff1ab8e1ce8cca697702271a7c0b65dbb2163203d2c258eda50a0d747",
+        "kind": "zip"
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "name": "a.txt",
+        "depth": 2,
+        "bytes": 16,
+        "sha256": "dd3199784bae93339cfb89d85bbad6a8214be36764ef5aaa2553d4e3bb6e770e",
+        "kind": "text"
+      },
+      {
+        "id": 3,
+        "parent": 1,
+        "name": "dir/b.json",
+        "depth": 2,
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "kind": "text"
+      }
+    ]
+  },
+  "notes": [
+    "ZIP timestamps vary between runs.",
+    "All 49 authority checks passed. 44 regular fixture inputs unchanged; target of link cases checked separately.",
+    "B03 verifies nested entry count, parent and child digest.",
+    "No real credential or product artifact examined.",
+    "First attempt to transfer detailed per-case hash transcription failed validation before tree creation; use compact outcome summary and raw output hash instead."
+  ]
+}
