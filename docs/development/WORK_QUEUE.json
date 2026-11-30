@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-04",
+  "next": "GPT-WO30-05",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -59,12 +59,18 @@
     {
       "id": "GPT-WO30-04",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-03"
       ],
       "goal": "10개 진단 범주별 정상·문제·판정불가 골든 fixture 30개 이상 및 독립 오라클 준비.",
-      "acceptance": "30개 이상, 기대값 독립 설정; 실행 가능 검사와 제품 시험 분리"
+      "acceptance": "30개 이상, 기대값 독립 설정; 실행 가능 검사와 제품 시험 분리",
+      "evidence": "docs/development/WO30_DIAGNOSTIC_GOLDEN_20261130.md",
+      "remainingProductVerification": [
+        "Actual raw-measurement adapter and C# regression",
+        "Independent qualified Windows reference and accuracy",
+        "DG05-DG08 behavior tests"
+      ]
     },
     {
       "id": "GPT-WO30-05",

@@ -50,3 +50,7 @@
 ## GPT-WO30-03 실행 기록
 
 [DNS 및 실행 권한 감사](WO30_DNS_AUTHORIZATION_AUDIT_20261130.md): 독립 정적 감사 COMPLETE. 실제 소스 7개 blob, 정적 관찰 12개 일치, 합성 후보 정책 34/34 PASS. DG01–DG08 제품 개선 후보 등록. 제품 수정, C# 및 Windows 검증 NOT TESTED. GPT-WO30-04 착수 가능. 기존 GPT-WO30-02 PARTIAL 유지. Phase 1 NO-GO / 통합 HOLD.
+
+## GPT-WO30-04 실행 기록
+
+[독립 진단 골든 fixture](WO30_DIAGNOSTIC_GOLDEN_20261130.md): COMPLETE. main 최신 확인 cfdd715faf33490118ebe91ebaa504c98119c1e8 (기존 기준 이후 채팅 아카이브만 변경). 10개 범주, 40개 골든 및 19개 경계 조건, JS isolate 59 PASS / 0 FAIL / 0 SKIP. 제품 C#·실제 Windows·정확도·Node 재실행 NOT TESTED. GPT-WO30-05 다음 작업. GPT-WO30-02 PARTIAL, Phase 1 NO-GO / 통합 HOLD 유지.

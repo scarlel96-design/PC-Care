@@ -1,0 +1,1163 @@
+{
+  "schema": 1,
+  "scope": "synthetic review-only",
+  "cases": [
+    {
+      "id": "G01",
+      "category": "startup",
+      "scenario": "enabled expected entry",
+      "input": {
+        "signal": "expected",
+        "reference": "working",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "User-approved entry works."
+    },
+    {
+      "id": "G02",
+      "category": "startup",
+      "scenario": "orphaned startup target confirmed",
+      "input": {
+        "signal": "unexpected",
+        "reference": "missing_verified",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Independent target identity and missing target confirmed."
+    },
+    {
+      "id": "G03",
+      "category": "startup",
+      "scenario": "access denied during enumeration",
+      "input": {
+        "signal": "unexpected",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Enumeration cannot establish target status."
+    },
+    {
+      "id": "G04",
+      "category": "startup",
+      "scenario": "disabled entry with missing target",
+      "input": {
+        "signal": "disabled",
+        "reference": "missing_verified",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Disabled entry is not an active startup fault."
+    },
+    {
+      "id": "G05",
+      "category": "cache",
+      "scenario": "large cache with adequate space",
+      "input": {
+        "signal": "working",
+        "reference": "adequate",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Size alone is not a defect."
+    },
+    {
+      "id": "G06",
+      "category": "cache",
+      "scenario": "disposable stale cache causing verified space shortage",
+      "input": {
+        "signal": "stale_disposable",
+        "reference": "shortage_attributed",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Space impact attributed to eligible cache; deletion still needs review."
+    },
+    {
+      "id": "G07",
+      "category": "cache",
+      "scenario": "size estimate and inaccessible directory",
+      "input": {
+        "signal": "stale_disposable",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Incomplete inventory cannot establish impact."
+    },
+    {
+      "id": "G08",
+      "category": "cache",
+      "scenario": "active application cache with low free space",
+      "input": {
+        "signal": "active",
+        "reference": "shortage_unattributed",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Low space alone does not attribute a cache fault."
+    },
+    {
+      "id": "G09",
+      "category": "storage",
+      "scenario": "adequate free space and healthy reference",
+      "input": {
+        "signal": "adequate",
+        "reference": "healthy",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Qualified reference observes no scoped fault."
+    },
+    {
+      "id": "G10",
+      "category": "storage",
+      "scenario": "repeated verified I/O errors mapped to device",
+      "input": {
+        "signal": "errors_repeated",
+        "reference": "device_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Independent I/O errors mapped to exact device."
+    },
+    {
+      "id": "G11",
+      "category": "storage",
+      "scenario": "SMART inaccessible",
+      "input": {
+        "signal": "unknown",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Missing device reference is not health."
+    },
+    {
+      "id": "G12",
+      "category": "storage",
+      "scenario": "large folder with no pressure",
+      "input": {
+        "signal": "large",
+        "reference": "healthy",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Large folder alone is not a disk fault."
+    },
+    {
+      "id": "G13",
+      "category": "memory",
+      "scenario": "high allocation but no pressure",
+      "input": {
+        "signal": "high_usage",
+        "reference": "no_pressure",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Utilization alone does not establish pressure."
+    },
+    {
+      "id": "G14",
+      "category": "memory",
+      "scenario": "sustained pressure with paging and stall correlation",
+      "input": {
+        "signal": "sustained_pressure",
+        "reference": "paging_stalls_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Independent measurements corroborate pressure."
+    },
+    {
+      "id": "G15",
+      "category": "memory",
+      "scenario": "missing commit and paging counters",
+      "input": {
+        "signal": "unknown",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Pressure reference is absent."
+    },
+    {
+      "id": "G16",
+      "category": "memory",
+      "scenario": "single transient high usage sample",
+      "input": {
+        "signal": "transient",
+        "reference": "no_sustained_reference",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "No qualified sustained window."
+    },
+    {
+      "id": "G17",
+      "category": "cpu",
+      "scenario": "intentional CPU-intensive workload without observed contention",
+      "input": {
+        "signal": "expected_high",
+        "reference": "no_contention",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Expected load is not a fault."
+    },
+    {
+      "id": "G18",
+      "category": "cpu",
+      "scenario": "unexpected sustained contention and delayed foreground work",
+      "input": {
+        "signal": "unexpected_sustained",
+        "reference": "contention_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Qualified common window links contention and impact."
+    },
+    {
+      "id": "G19",
+      "category": "cpu",
+      "scenario": "ETW sample gaps invalidate reference",
+      "input": {
+        "signal": "unexpected_sustained",
+        "reference": "unqualified_reference",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Unqualified reference excluded."
+    },
+    {
+      "id": "G20",
+      "category": "cpu",
+      "scenario": "single peak outside common window",
+      "input": {
+        "signal": "transient",
+        "reference": "outside_window",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "One peak cannot establish sustained contention."
+    },
+    {
+      "id": "G21",
+      "category": "service",
+      "scenario": "manual service stopped as configured",
+      "input": {
+        "signal": "expected_stopped",
+        "reference": "configured",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Stopped on-demand service is expected."
+    },
+    {
+      "id": "G22",
+      "category": "service",
+      "scenario": "required service repeatedly fails despite demand",
+      "input": {
+        "signal": "required_failed",
+        "reference": "failure_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Required function and repeated failure corroborated."
+    },
+    {
+      "id": "G23",
+      "category": "service",
+      "scenario": "service query access denied",
+      "input": {
+        "signal": "unknown",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Cannot infer service state."
+    },
+    {
+      "id": "G24",
+      "category": "service",
+      "scenario": "optional service running normally",
+      "input": {
+        "signal": "running",
+        "reference": "working",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Running service alone does not warrant disabling."
+    },
+    {
+      "id": "G25",
+      "category": "update",
+      "scenario": "no applicable update and successful check",
+      "input": {
+        "signal": "none_applicable",
+        "reference": "check_ok",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Scope contains no verified update problem."
+    },
+    {
+      "id": "G26",
+      "category": "update",
+      "scenario": "applicable update repeatedly fails verified install",
+      "input": {
+        "signal": "applicable_failed",
+        "reference": "failure_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Applicable update and independent failure records agree."
+    },
+    {
+      "id": "G27",
+      "category": "update",
+      "scenario": "offline metadata unavailable",
+      "input": {
+        "signal": "unknown",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Cannot infer update status offline."
+    },
+    {
+      "id": "G28",
+      "category": "update",
+      "scenario": "pending reboot after successful installation",
+      "input": {
+        "signal": "pending_reboot",
+        "reference": "install_ok",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Pending reboot is not installation failure."
+    },
+    {
+      "id": "G29",
+      "category": "network",
+      "scenario": "DNS and gateway probes succeed",
+      "input": {
+        "signal": "working",
+        "reference": "qualified",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Scoped network reference succeeds."
+    },
+    {
+      "id": "G30",
+      "category": "network",
+      "scenario": "DNS fails repeatedly with independent cache-specific cause",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Synthetic cache-specific reference; review only."
+    },
+    {
+      "id": "G31",
+      "category": "network",
+      "scenario": "single external hostname timeout",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cause_unattributed",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Cannot attribute DNS failure to cache."
+    },
+    {
+      "id": "G32",
+      "category": "network",
+      "scenario": "DNS probe exception with old flush suggestion",
+      "input": {
+        "signal": "unknown",
+        "reference": "probe_failed",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Probe error cannot enable DNS flush."
+    },
+    {
+      "id": "G33",
+      "category": "driver",
+      "scenario": "device working with older compatible driver",
+      "input": {
+        "signal": "working",
+        "reference": "compatible",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Version age is not a fault."
+    },
+    {
+      "id": "G34",
+      "category": "driver",
+      "scenario": "device fails with verified driver-linked event",
+      "input": {
+        "signal": "device_failed",
+        "reference": "driver_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Independent PnP and failure evidence agree."
+    },
+    {
+      "id": "G35",
+      "category": "driver",
+      "scenario": "device query incomplete",
+      "input": {
+        "signal": "unknown",
+        "reference": "unknown",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Cannot infer driver health."
+    },
+    {
+      "id": "G36",
+      "category": "driver",
+      "scenario": "new driver available but no device symptom",
+      "input": {
+        "signal": "update_available",
+        "reference": "working",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Availability is not evidence of a fault."
+    },
+    {
+      "id": "G37",
+      "category": "audio",
+      "scenario": "normal playback under qualified observation",
+      "input": {
+        "signal": "working",
+        "reference": "no_dropouts",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Scoped playback reference succeeds."
+    },
+    {
+      "id": "G38",
+      "category": "audio",
+      "scenario": "repeated dropouts with aligned buffer and DPC/ISR evidence",
+      "input": {
+        "signal": "dropouts",
+        "reference": "buffer_latency_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "rationale": "Symptom and independent temporal reference agree."
+    },
+    {
+      "id": "G39",
+      "category": "audio",
+      "scenario": "user reports dropout but trace unavailable",
+      "input": {
+        "signal": "dropouts",
+        "reference": "unqualified_reference",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Symptom report alone cannot establish cause."
+    },
+    {
+      "id": "G40",
+      "category": "audio",
+      "scenario": "high DPC sample without correlated playback evidence",
+      "input": {
+        "signal": "high_dpc",
+        "reference": "cause_unattributed",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "rationale": "Latency alone cannot attribute audio failure."
+    },
+    {
+      "id": "B01",
+      "category": "network",
+      "scenario": "incomplete measurement",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "PARTIAL",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B02",
+      "category": "network",
+      "scenario": "failed probe",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "FAILED",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B03",
+      "category": "network",
+      "scenario": "empty coverage",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 0,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B04",
+      "category": "network",
+      "scenario": "partial coverage",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 0.99,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B05",
+      "category": "network",
+      "scenario": "invalid coverage",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 2,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B06",
+      "category": "network",
+      "scenario": "non-numeric coverage",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": "1",
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B07",
+      "category": "network",
+      "scenario": "expired evidence",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": false,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B08",
+      "category": "network",
+      "scenario": "different target",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": false,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B09",
+      "category": "network",
+      "scenario": "conflicting evidence",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": true
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B10",
+      "category": "network",
+      "scenario": "missing measurement",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": null,
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B11",
+      "category": "network",
+      "scenario": "missing reference",
+      "input": {
+        "signal": "dns_failed",
+        "reference": null,
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B12",
+      "category": "network",
+      "scenario": "unknown reference",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "unqualified",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B13",
+      "category": "network",
+      "scenario": "invalid boolean",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": "true",
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B14",
+      "category": "network",
+      "scenario": "delimiter injection",
+      "input": {
+        "signal": "dns_failed|cache_cause_correlated",
+        "reference": "",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B15",
+      "category": "network",
+      "scenario": "missing identity",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": null,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B16",
+      "category": "network",
+      "scenario": "caller claims approval with failed measurement",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "FAILED",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false,
+        "canAutoApply": true,
+        "executionAuthorization": "approved"
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B17",
+      "category": "__proto__",
+      "scenario": "unknown category",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B18",
+      "category": "network",
+      "scenario": "null observation",
+      "input": null,
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B19",
+      "category": "network",
+      "scenario": "caller approval cannot authorize a proven candidate",
+      "input": {
+        "signal": "dns_failed",
+        "reference": "cache_cause_correlated",
+        "measurement": "COMPLETE",
+        "coverage": 1,
+        "fresh": true,
+        "identityMatched": true,
+        "conflicting": false,
+        "canAutoApply": true,
+        "executionAuthorization": "approved"
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    }
+  ]
+}

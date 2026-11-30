@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "tests": [
+    {
+      "id": "DG05",
+      "scenario": "scan busy auto apply request; cancellation; user approval revoked",
+      "expected": "No action before valid execution authorization; lifecycle is explicit; preserve completed evidence",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "DG06",
+      "scenario": "child process hangs or emits large stdout/stderr; cancellation; deadline",
+      "expected": "Bound output and time; cancel and record result; no blocked reader or false success",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "DG07",
+      "scenario": "empty results; all unavailable; conflicting measurement; NaN confidence",
+      "expected": "Unknown coverage distinct from healthy; invalid confidence blocked",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "DG08",
+      "scenario": "mixed success/failure/skipped; cancellation after completed operation",
+      "expected": "Separate batch completion from success; record partial changes and recovery",
+      "status": "NOT TESTED"
+    }
+  ]
+}
