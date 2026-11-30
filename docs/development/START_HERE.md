@@ -38,3 +38,5 @@ GPT-WO30-02는 전체 체크아웃 환경 차단으로 PARTIAL이다. [검증 �
 GPT-WO30-03 독립 정적 감사 완료. [DNS·실행 권한 보고서](WO30_DNS_AUTHORIZATION_AUDIT_20261130.md)를 참조한다. 다음 작업 GPT-WO30-04. 대기열의 최신 상태를 우선한다.
 
 GPT-WO30-04 독립 진단 fixture 준비 COMPLETE. [보고서](WO30_DIAGNOSTIC_GOLDEN_20261130.md)와 대기열 확인. 다음 작업 GPT-WO30-05. 실제 제품 정확도 및 C# 검증 미실시.
+
+GPT-WO30-05 독립 복구 계약 설계 및 fixture COMPLETE. [보고서](WO30_RECOVERY_CONTRACT_20261130.md)와 대기열 확인. 다음 작업 GPT-WO30-06. 제품 변경 및 실환경 실행 미실시.

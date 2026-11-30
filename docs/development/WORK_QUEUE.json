@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-05",
+  "next": "GPT-WO30-06",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -75,12 +75,18 @@
     {
       "id": "GPT-WO30-05",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-01"
       ],
       "goal": "공통 복구 트랜잭션 설계 차이 분석 및 계약·상태 전이·취소/부분실패 fixture 작성.",
-      "acceptance": "기존 updater 및 recovery 계획과 호환; 불명 파일 보존·권한 차단"
+      "acceptance": "기존 updater 및 recovery 계획과 호환; 불명 파일 보존·권한 차단",
+      "evidence": "docs/development/WO30_RECOVERY_CONTRACT_20261130.md",
+      "remainingProductVerification": [
+        "Approved native adapter and trusted authorization design",
+        "Actual C# regression and Windows durability",
+        "Legacy quarantine caller and trust-boundary review"
+      ]
     },
     {
       "id": "GPT-WO30-06",

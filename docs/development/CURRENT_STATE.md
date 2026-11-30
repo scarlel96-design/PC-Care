@@ -54,3 +54,7 @@
 ## GPT-WO30-04 실행 기록
 
 [독립 진단 골든 fixture](WO30_DIAGNOSTIC_GOLDEN_20261130.md): COMPLETE. main 최신 확인 cfdd715faf33490118ebe91ebaa504c98119c1e8 (기존 기준 이후 채팅 아카이브만 변경). 10개 범주, 40개 골든 및 19개 경계 조건, JS isolate 59 PASS / 0 FAIL / 0 SKIP. 제품 C#·실제 Windows·정확도·Node 재실행 NOT TESTED. GPT-WO30-05 다음 작업. GPT-WO30-02 PARTIAL, Phase 1 NO-GO / 통합 HOLD 유지.
+
+## GPT-WO30-05 실행 기록
+
+[공통 복구 트랜잭션 계약](WO30_RECOVERY_CONTRACT_20261130.md): 독립 설계 및 fixture COMPLETE. 제품 소스 5개 검토, 48개 상태 전이와 25개 복구 판정 시험, JS isolate 73 PASS / 0 FAIL / 0 SKIP. 제품 구현 PROPOSED, 실제 C#/Windows/Node replay NOT TESTED. GPT-WO30-06 다음 작업. Phase 1 NO-GO / 통합 HOLD, GPT-WO30-02 PARTIAL 유지.
