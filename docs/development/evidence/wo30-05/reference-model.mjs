@@ -13,11 +13,11 @@ function transition(state,event,e){
  if(event==="LOCK_BUSY")return result("DEFERRED","NO_ACTION");
  if(event==="RESUME"&&state==="DEFERRED")return result("RECOVERY_REQUIRED","READ_ONLY_RECONCILE");
  if(event==="PREPARE"&&state==="PLANNED"){
-  if(e.kind!=="REVERSIBLE"||e.av3===true||e.sameVolume!==true||e.boundary!==true||e.consent!==true||e.fresh!==true||e.publisherRequired!==false&&e.publisherVerified!==true||e.snapshotVerified!==true||e.exclusive!==true||e.journalDurable!==true||e.targetBound!==true)return result("BLOCKED","PRECONDITION_FAILED");
+  if(e.kind!=="REVERSIBLE"||e.av3!==false||e.sameVolume!==true||e.boundary!==true||e.consent!==true||e.fresh!==true||e.publisherPolicyVerified!==true||typeof e.publisherRequired!=="boolean"||e.publisherRequired===true&&e.publisherVerified!==true||e.snapshotVerified!==true||e.exclusive!==true||e.journalDurable!==true||e.targetBound!==true)return result("BLOCKED","PRECONDITION_FAILED");
   return result("PREPARED","MODEL_PREPARED");
  }
  if(event==="BEGIN_APPLY"&&state==="PREPARED"){
-  if(e.boundary!==true||e.targetBound!==true||e.consent!==true||e.fresh!==true||e.exclusive!==true||e.journalDurable!==true||e.sameVolume!==true||e.snapshotVerified!==true||e.kind!=="REVERSIBLE"||e.av3!==false||e.publisherRequired!==false&&e.publisherVerified!==true)return result("RECOVERY_REQUIRED","PRECONDITION_FAILED");
+  if(e.boundary!==true||e.targetBound!==true||e.consent!==true||e.fresh!==true||e.exclusive!==true||e.journalDurable!==true||e.sameVolume!==true||e.snapshotVerified!==true||e.kind!=="REVERSIBLE"||e.av3!==false||e.publisherPolicyVerified!==true||typeof e.publisherRequired!=="boolean"||e.publisherRequired===true&&e.publisherVerified!==true)return result("RECOVERY_REQUIRED","PRECONDITION_FAILED");
   return result("APPLYING","MODEL_APPLY");
  }
  if(event==="APPLY_COMPLETE"&&state==="APPLYING")return result("VERIFYING","VERIFY_ALL");

@@ -41,3 +41,7 @@ Do not reinterpret any prior test as new execution. Product integration tests mu
 Replay: node docs/development/evidence/wo30-05/run.mjs
 Evidence: cases.json, reference-model.mjs, run.mjs, results.json in evidence/wo30-05/.
 Independent design/fixture task COMPLETE; product implementation PROPOSED; real C#/Windows, hosted CI and full checkout NOT TESTED. Integration HOLD / Phase 1 NO-GO. GPT-WO30-06 next. GPT-WO30-02 remains PARTIAL.
+
+## Follow-up review
+
+Initial 73/73 result is retained in commit ab8b7a8cfe2f7ddace0323adf7a26071be8e9436. Static predicate comparison found two fail-open synthetic preparation inputs: unspecified AV3 flag and unspecified publisher applicability. Require explicit AV3=false and a verified, explicitly typed publisher-applicability policy in both prepare/apply. A policy that excludes publisher verification must be established by the actual trusted adapter, not the caller. Added eight boundary cases; final rerun 56 transition + 25 reconciliation = 81 PASS / 0 FAIL / 0 SKIP in JS isolate. No execution authority, product execution or Node replay. The source of truth for the final count is results.json. This correction does not implement trusted policy binding across events; real adapters must bind the policy revision and verify independently.

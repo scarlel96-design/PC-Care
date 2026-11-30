@@ -9,8 +9,8 @@
   "environment": "JS_ISOLATE",
   "nodeReplay": "NOT RUN",
   "productExecution": "NOT TESTED",
-  "total": 73,
-  "pass": 73,
+  "total": 81,
+  "pass": 81,
   "fail": 0,
   "skip": 0,
   "results": [
@@ -687,6 +687,118 @@
       }
     },
     {
+      "id": "T49",
+      "pass": true,
+      "actual": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T50",
+      "pass": true,
+      "actual": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T51",
+      "pass": true,
+      "actual": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T52",
+      "pass": true,
+      "actual": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T53",
+      "pass": true,
+      "actual": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T54",
+      "pass": true,
+      "actual": {
+        "next": "PREPARED",
+        "decision": "MODEL_PREPARED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "PREPARED",
+        "decision": "MODEL_PREPARED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T55",
+      "pass": true,
+      "actual": {
+        "next": "APPLYING",
+        "decision": "MODEL_APPLY",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "APPLYING",
+        "decision": "MODEL_APPLY",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T56",
+      "pass": true,
+      "actual": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
       "id": "R01",
       "pass": true,
       "actual": {
@@ -1064,5 +1176,12 @@
         "executionAuthorized": false
       }
     }
-  ]
+  ],
+  "previousExecution": {
+    "commit": "ab8b7a8cfe2f7ddace0323adf7a26071be8e9436",
+    "total": 73,
+    "pass": 73,
+    "fail": 0
+  },
+  "followup": "Rerun of all cases in JS isolate; publisher applicability must be trusted by actual adapter."
 }
