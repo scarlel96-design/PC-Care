@@ -60,3 +60,7 @@
 [공통 복구 트랜잭션 계약](WO30_RECOVERY_CONTRACT_20261130.md): 독립 설계 및 fixture COMPLETE. 제품 소스 5개 검토, 48개 상태 전이와 25개 복구 판정 시험, JS isolate 73 PASS / 0 FAIL / 0 SKIP. 제품 구현 PROPOSED, 실제 C#/Windows/Node replay NOT TESTED. GPT-WO30-06 다음 작업. Phase 1 NO-GO / 통합 HOLD, GPT-WO30-02 PARTIAL 유지.
 
 GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 조건 강화. 추가 8개 경계 시험 포함 최종 81 PASS / 0 FAIL / 0 SKIP. 초기 73개 증거는 이전 커밋 보존. 제품 실행 미검증.
+
+## GPT-WO30-06 실행 기록
+
+[공급망 감사](WO30_SUPPLY_CHAIN_AUDIT_20261130.md): PARTIAL. 제품 tree 3,284 entries, 41 프로젝트 경로/14 manifest 내용, 29 workflow 경로/3 내용 검토, 개선 후보 10건. 생산 키 정책 유지, v1/v2 생성·검증 차이 및 Aegis 개인 키 복사 후보 P0. 실제 restore/취약점 스캔/배포본 검증 미실시. GPT-WO30-07 착수 가능. Phase 1 NO-GO / 통합 HOLD 유지.
