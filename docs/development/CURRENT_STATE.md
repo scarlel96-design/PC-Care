@@ -92,3 +92,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-06-R03 실행 기록
 
 [배포 증거 오라클](WO30_SUPPLY_CHAIN_R03_20261130.md): COMPLETE. 58/58 합성 시험 PASS, 4 검토 가능, 54 차단. 모든 경우 실행·게시 금지. 실제 배포 미검증, 06/10 PARTIAL. 다음 GPT-WO30-06-R04. NO-GO/HOLD.
+
+## GPT-WO30-06-R04 실행 기록
+
+[기존 QA 통합 계약](WO30_SUPPLY_CHAIN_R04_20261130.md): COMPLETE. 15개 QA blob 일치, 14개 계약 매핑, 16/16 실제 JS 상태 매핑 시험. 기존 검사기 재사용, 별도 실제 artifact collector·인증 증거 필요. 02/06/10 PARTIAL. 다음 GPT-WO30-06-R05. NO-GO/HOLD.

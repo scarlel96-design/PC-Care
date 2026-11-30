@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-06-R04",
+  "next": "GPT-WO30-06-R05",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -278,13 +278,30 @@
     {
       "id": "GPT-WO30-06-R04",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-06-R03"
       ],
       "continuationOf": "GPT-WO30-06",
       "goal": "기존 QA 배포 증거 검사기·매니페스트 검사와 R03 오라클 계약 중복/격차 대조, 실제 증거 입력 계약 준비.",
-      "acceptance": "정확한 소스 경로 및 기존 검사 범위, 누락/중복, 실제 실행 미검증 표시. 제품 및 기존 QA 수정 금지."
+      "acceptance": "정확한 소스 경로 및 기존 검사 범위, 누락/중복, 실제 실행 미검증 표시. 제품 및 기존 QA 수정 금지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R04_20261130.md",
+      "remainingProductVerification": [
+        "Actual independently authenticated evidence and recursive collector",
+        "Existing QA integration under approved ownership",
+        "Actual Windows and final artifact qualification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R05",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-06-R04"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "실제 합성 파일 및 ZIP 바이트 기반 읽기 전용 인벤토리 후보 구현/실행 시험. 경로, 링크, 중복, 크기, 중첩, 검사 불가를 차단.",
+      "acceptance": "격리 합성 자료만, 실제 바이트/해시 및 부정 시험, 미지원 포맷 명시, 제품/기존 QA 변경 금지. 생산 승인 금지."
     }
   ]
 }
