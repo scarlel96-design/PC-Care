@@ -88,3 +88,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-06-R02 실행 기록
 
 [배포 경로 감사](WO30_SUPPLY_CHAIN_R02_20261130.md): COMPLETE. 40개 소스 blob 일치, 14개 정적 앵커 일치, 6개 발견/정교화. v1 적용 차단 확인, 정상 설치 루트 artifacts 제외, Aegis 신뢰 선택 및 오래된 패키지 선택 후보. 실제 배포 미검증으로 06/10 PARTIAL. 다음 GPT-WO30-06-R03. NO-GO/HOLD.
+
+## GPT-WO30-06-R03 실행 기록
+
+[배포 증거 오라클](WO30_SUPPLY_CHAIN_R03_20261130.md): COMPLETE. 58/58 합성 시험 PASS, 4 검토 가능, 54 차단. 모든 경우 실행·게시 금지. 실제 배포 미검증, 06/10 PARTIAL. 다음 GPT-WO30-06-R04. NO-GO/HOLD.
