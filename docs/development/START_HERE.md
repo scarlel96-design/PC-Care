@@ -30,3 +30,5 @@
 현재 문서 전용 브랜치: `docs/gpt-development-handoff-20261130`. 아직 main과 제품 브랜치에 병합되지 않았다. 새 세션은 이 브랜치를 직접 열거나 해당 문서의 검토된 버전을 참조한다. 문서 병합 승인과 제품 출시 승인은 별개다.
 
 재개용 짧은 지시: "PC-Care의 개발 재개 브랜치 docs/gpt-development-handoff-20261130에서 AGENTS.md와 docs/development/START_HERE.md, WORK_QUEUE.json을 확인하고 최신 GitHub 상태를 대조한 뒤, GPT가 담당 가능한 다음 미완료 작업을 수행하라. 모든 검증 결과를 저장소에 기록하라. main 병합 및 생산 게이트 변경 금지."
+
+첫 독립 작업 GPT-WO30-01은 완료했다. [통합 기준선 보고서](WO30_INTEGRATION_BASELINE_20261130.md)를 확인한다. 현재 대기열의 다음 작업은 GPT-WO30-02다. 최신 상태를 다시 확인한 뒤 착수한다.
