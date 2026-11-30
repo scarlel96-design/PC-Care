@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-03",
+  "next": "GPT-WO30-04",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -43,17 +43,23 @@
     {
       "id": "GPT-WO30-03",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-01"
       ],
       "goal": "CareFindingQualityGate 및 DNS 호출 경로 독립 감사. 구조화된 증거·권한 계약과 실패 재현 후보 설계.",
-      "acceptance": "파일/행/호출자 근거; 실제 실행 결함과 가설 구분; 제품 변경 별도 승인"
+      "acceptance": "파일/행/호출자 근거; 실제 실행 결함과 가설 구분; 제품 변경 별도 승인",
+      "evidence": "docs/development/WO30_DNS_AUTHORIZATION_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "C# regression execution and product fix",
+        "Windows execution and actual UI",
+        "Trusted authorization issue/consume integration"
+      ]
     },
     {
       "id": "GPT-WO30-04",
       "owner": "GPT",
-      "status": "PENDING",
+      "status": "READY",
       "dependsOn": [
         "GPT-WO30-03"
       ],

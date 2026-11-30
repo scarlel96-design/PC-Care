@@ -1,0 +1,1880 @@
+{
+  "schema": 1,
+  "scope": "proposed pure review-only policy; synthetic data, not C# execution",
+  "cases": [
+    {
+      "id": "D01",
+      "expected": {
+        "status": "REVIEW_ONLY",
+        "reason": "READY_FOR_REVIEW",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "MISSING_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": []
+      }
+    },
+    {
+      "id": "D03",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "CAUSE_UNCONFIRMED",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "LOOKUP_ONLY",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INCOMPLETE_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "FAILED",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INCOMPLETE_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "PARTIAL",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INCOMPLETE_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "UNAVAILABLE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INCOMPLETE_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 0.5,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D08",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "RISK_REVIEW_REQUIRED",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "REVIEW"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D09",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "RISK_REVIEW_REQUIRED",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "HIGH_RISK"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D10",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "RISK_REVIEW_REQUIRED",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "UNKNOWN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "SCOPE_MISMATCH",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-2",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "SCOPE_MISMATCH",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-2",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "STALE_OR_FUTURE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 15000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "STALE_OR_FUTURE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 9001,
+        "policy": {
+          "maxAgeMs": 1
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9002,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D15",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "STALE_OR_FUTURE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 14001,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D16",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D17",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 1.1,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D18",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": "0.9",
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D19",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 9000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D20",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D21",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_REQUEST",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "net.dns_resolve",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D22",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_POLICY",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 0
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D23",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "CONFLICTING_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "obs-2",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CONTRADICTORY",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D24",
+      "expected": {
+        "status": "REVIEW_ONLY",
+        "reason": "READY_FOR_REVIEW",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "obs-2",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "LOOKUP_ONLY",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D25",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_REQUEST",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D26",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 2,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D27",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "MISSING_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "e-0",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-2",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-3",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-4",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-5",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-6",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-7",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-8",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-9",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-10",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-11",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-12",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-13",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-14",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-15",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-16",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-17",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-18",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-19",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-20",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-21",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-22",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-23",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-24",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-25",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-26",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-27",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-28",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-29",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-30",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-31",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-32",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-33",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-34",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-35",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-36",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-37",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-38",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-39",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-40",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-41",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-42",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-43",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-44",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-45",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-46",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-47",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-48",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-49",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-50",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-51",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-52",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-53",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-54",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-55",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-56",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-57",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-58",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-59",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-60",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-61",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-62",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-63",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          },
+          {
+            "id": "e-64",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D28",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "D29",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_EVIDENCE",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "PASS",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D30",
+      "expected": {
+        "status": "REVIEW_ONLY",
+        "reason": "READY_FOR_REVIEW",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 10000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ],
+        "consent": {
+          "approved": true,
+          "issuer": "untrusted"
+        },
+        "executionAuthorized": true
+      }
+    },
+    {
+      "id": "D31",
+      "expected": {
+        "status": "REVIEW_ONLY",
+        "reason": "READY_FOR_REVIEW",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": 14000,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D32",
+      "expected": {
+        "status": "BLOCKED",
+        "reason": "INVALID_REQUEST",
+        "executionAuthorized": false
+      },
+      "input": {
+        "action": "opt.dns_flush",
+        "sessionId": "session-1",
+        "targetId": "resolver-1",
+        "nowMs": -1,
+        "policy": {
+          "maxAgeMs": 5000
+        },
+        "evidence": [
+          {
+            "id": "obs-1",
+            "provider": "synthetic-probe",
+            "sessionId": "session-1",
+            "targetId": "resolver-1",
+            "observedAtMs": 9000,
+            "expiresAtMs": 15000,
+            "status": "COMPLETE",
+            "kind": "CACHE_SPECIFIC",
+            "confidence": 0.9,
+            "coverage": 1,
+            "risk": "SAFE"
+          }
+        ]
+      }
+    }
+  ]
+}
