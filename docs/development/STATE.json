@@ -5,7 +5,7 @@
   "refs": {
     "main": {
       "branch": "main",
-      "sha": "cfdd715faf33490118ebe91ebaa504c98119c1e8"
+      "sha": "5e0875e06e617841d0f8854a2151d169cbbffb65"
     },
     "product": {
       "branch": "codex/pccare-wo29-guest-e2e-recovery-durability",
@@ -53,7 +53,7 @@
   "fullProductCheckout": "NOT TESTED",
   "windowsQualification": "NOT TESTED",
   "witness": "DAYBREAK_DEFERRED",
-  "nextTask": "GPT-WO30-06-R06",
+  "nextTask": "GPT-WO30-08-R01",
   "updatedBy": "GPT",
   "note": "Refresh refs before each task. This is a snapshot, not authority to release.",
   "integrationBaseline": {
@@ -195,6 +195,18 @@
       "execution": "LOCAL_LINUX_PYTHON",
       "actualProductArtifacts": "NOT TESTED",
       "report": "docs/development/WO30_SUPPLY_CHAIN_R05_20261130.md"
+    },
+    "adversarialReview": {
+      "status": "COMPLETE",
+      "baselinePass": 49,
+      "preFixPass": 8,
+      "preFixFail": 6,
+      "postFixPass": 14,
+      "postFixFail": 0,
+      "deterministicReplay": true,
+      "actualArtifacts": "NOT TESTED",
+      "trustedEvidenceIngestion": "NOT IMPLEMENTED",
+      "report": "docs/development/WO30_SUPPLY_CHAIN_R06_20261130.md"
     }
   },
   "cswinrtCoverage": {

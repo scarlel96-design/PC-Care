@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-06-R06",
+  "next": "GPT-WO30-08-R01",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -311,13 +311,29 @@
     {
       "id": "GPT-WO30-06-R06",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-06-R05"
       ],
       "continuationOf": "GPT-WO30-06",
       "goal": "R05 독립 부정 시험 및 증거 재현성 보완. 압축 스트림·중앙/로컬 헤더 불일치·결과 입력 경계 확인. 잔여 실환경 작업 인계.",
-      "acceptance": "실제 합성 바이트 재현, 기존 49개 유지, 결함 있으면 docs 범위에서 최소 수정. 생산 검증·자동 승인 금지. 종료 범위 명시."
+      "acceptance": "실제 합성 바이트 재현, 기존 49개 유지, 결함 있으면 docs 범위에서 최소 수정. 생산 검증·자동 승인 금지. 종료 범위 명시.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R06_20261130.md",
+      "remainingProductVerification": [
+        "Trusted evidence ingestion and binding to actual artifact/run",
+        "Actual Windows, release artifacts and restore/advisory/SBOM qualification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R01",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-08"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "기존 UI 감사에서 미검토한 27개 View XAML 정적 감사 및 기존 UX01–10과 중복 제거. 실제 제품 수정 금지.",
+      "acceptance": "실제 원격 blob 및 근거, 정적 검토와 GUI 시험 분리, 신규 발견만 기록; docs/development/** 범위. 기존 GUI 시험과 통합 HOLD 유지."
     }
   ]
 }

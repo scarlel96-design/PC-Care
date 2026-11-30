@@ -100,3 +100,8 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-06-R05 실행 기록
 
 [실제 합성 파일 검사기](WO30_SUPPLY_CHAIN_R05_20261130.md): COMPLETE. Linux Python 49/49 PASS, 8 검토 가능, 41 차단. 소스 두 파일 로컬/원격 blob 일치. 실제 Windows/배포 미검증, 06/10 PARTIAL. 다음 GPT-WO30-06-R06. NO-GO/HOLD.
+
+## GPT-WO30-06-R06 실행 기록
+
+
+GPT-WO30-06-R06 scoped adversarial review COMPLETE. Original 49/49; 6 of 14 new cases reproduced false review eligibility; candidate 49/49 + 14/14 PASS, deterministic new replay. Trusted ingestion and actual artifact qualification NOT TESTED; 02/06/10 PARTIAL. Next READY GPT-WO30-08-R01 (remaining 27 View XAML static audit; docs only). NO-GO/HOLD.

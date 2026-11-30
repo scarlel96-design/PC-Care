@@ -89,6 +89,7 @@ def collect(root_fd, name):
                 mode = info.external_attr >> 16
                 require(not info.is_dir() and stat.S_IFMT(mode) in (0, stat.S_IFREG)
                         and not info.external_attr & 0x410, 'LINK_OR_TYPE')
+                require(info.volume == 0 and info.extract_version in (10, 20), 'ZIP_FEATURE')
                 require(info.flag_bits == 0 and not info.extra and not info.comment
                         and info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), 'ZIP_FEATURE')
                 require(info.file_size <= LIMITS['entry'] and info.compress_size <= LIMITS['root'], 'SIZE')
@@ -96,6 +97,9 @@ def collect(root_fd, name):
                 sig, ver, flags, method, mt, md, crc, cs, us, nl, xl = struct.unpack_from('<4s5H3I2H', data, cursor)
                 end = cursor+30+nl+xl+cs
                 require(sig == b'PK\x03\x04' and flags == info.flag_bits and method == info.compress_type
+                        and ver == info.extract_version
+                        and mt == ((info.date_time[3] << 11) | (info.date_time[4] << 5) | (info.date_time[5] // 2))
+                        and md == (((info.date_time[0]-1980) << 9) | (info.date_time[1] << 5) | info.date_time[2])
                         and (crc, cs, us) == (info.CRC, info.compress_size, info.file_size)
                         and xl == 0 and end <= cd_start
                         and data[cursor+30:cursor+30+nl] == info.filename.encode('ascii'), 'ZIP_LAYOUT')

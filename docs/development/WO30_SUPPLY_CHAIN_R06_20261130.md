@@ -1,0 +1,15 @@
+# GPT-WO30-06-R06 — bounded independent adversarial review
+
+## PRE-FLIGHT
+Owner GPT; base a438ac78db86d7c7ef5da3cc0d4953a05b4ff39a; main 5e0875e06e617841d0f8854a2151d169cbbffb65 (one archive-only commit after recorded main); product f1d4e7a4872aca8d1114183840441d687a8b5c5e; QA e61db33834770e42940f39ccb6c1714944925c0c. R05 COMPLETE. PR #5 draft; prior open PRs #1–5. Allowlist docs/development/** only. Direct raw download blocked by DNS (curl exit 6). Copy connector source locally and verify both exact Git blob IDs before testing. No product, prior QA or release changes.
+
+## Reproduction and repair
+Run original test_collector.py unchanged: 49/49 PASS. New deterministic test_r06.py on original collector: 8 PASS / 6 FAIL, exit 1. False review-eligible outcomes R06 local extraction version, R07 local timestamp, R08 local date, R09 central entry disk number, R10 central extraction version, R13 matching unsupported ZIP64 extraction version. These are six synthetic cases, not six independent production vulnerabilities. Existing stream suffix, concatenation, truncation, CRC and offset/length checks correctly block other cases.
+Restrict per-entry disk to zero and extraction versions to 10 or 20. Require local extraction version and DOS timestamp/date to match central metadata. Preserve original R05 source and test at pinned commit. Candidate lives in the existing R05 evidence directory; original 49-case test file is unchanged.
+
+## Actual runs
+Linux 6.18.57 x86_64 glibc2.41 / Python 3.13.5. python -m py_compile collector.py test_collector.py test_r06.py: completed without errors. python test_collector.py > after_baseline.json: exit 0, 49/49. python test_r06.py > after.json: exit 0, 14/14. Repeat to replay.json, cmp after.json replay.json: exit 0. Fixed timestamp in new fixtures; original R05 timestamps still vary. All new cases check unchanged fixture bytes and denied execution/publication, HOLD/NO-GO. See execution-summary.json for local result hashes. Raw JSON retained locally, not uploaded; no assertion of authenticated provenance.
+
+## Evidence boundary / handoff
+A result dictionary is mutable and untrusted. REVIEW_ELIGIBLE is only a fixture observation, not approval. No trusted evidence ingestion adapter exists or was exercised. Do not consume arbitrary caller-supplied records as approvals. Require independent collection, authenticated issuer and binding to exact artifact bytes, current build/run and applicable trust policy before actual qualification. No actual product PE/MSI, Windows ACL/reparse, trusted publisher, signing material, restore, vulnerability scan, SBOM, or final release qualification. No production authorization. R06 scoped fixture review COMPLETE, parent 06, checkout 02 and closeout 10 remain PARTIAL. Hand off real artifact/restore and Windows work to COD-WO30-A/E. Do not start additional synthetic supply-chain iterations without new evidence.
+Next GPT candidate GPT-WO30-08-R01: remaining 27 View XAML paths static audit, docs only, to reduce Codex work. No new product ownership. Phase 1 NO-GO / integration HOLD.
