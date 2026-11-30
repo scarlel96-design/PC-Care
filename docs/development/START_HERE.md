@@ -32,3 +32,5 @@
 재개용 짧은 지시: "PC-Care의 개발 재개 브랜치 docs/gpt-development-handoff-20261130에서 AGENTS.md와 docs/development/START_HERE.md, WORK_QUEUE.json을 확인하고 최신 GitHub 상태를 대조한 뒤, GPT가 담당 가능한 다음 미완료 작업을 수행하라. 모든 검증 결과를 저장소에 기록하라. main 병합 및 생산 게이트 변경 금지."
 
 첫 독립 작업 GPT-WO30-01은 완료했다. [통합 기준선 보고서](WO30_INTEGRATION_BASELINE_20261130.md)를 확인한다. 현재 대기열의 다음 작업은 GPT-WO30-02다. 최신 상태를 다시 확인한 뒤 착수한다.
+
+GPT-WO30-02는 전체 체크아웃 환경 차단으로 PARTIAL이다. [검증 준비 보고서](WO30_CHECKOUT_QA_20261130.md)와 입력을 재사용한다. 다음 독립 작업은 GPT-WO30-03이다. 작업 대기열의 최신 상태를 우선한다.

@@ -2,8 +2,8 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-02",
-  "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified.",
+  "next": "GPT-WO30-03",
+  "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
       "id": "DOC-00",
@@ -27,12 +27,18 @@
     {
       "id": "GPT-WO30-02",
       "owner": "GPT",
-      "status": "READY",
+      "status": "PARTIAL",
       "dependsOn": [
         "GPT-WO30-01"
       ],
       "goal": "전체 제품 checkout QA 준비 및 가능한 읽기 전용 검사 실행. 기존 344 시험·8 SKIP 입력 준비. 실제 checkout 확보 불가 항목 표시.",
-      "acceptance": "정확한 SHA, 명령/종료 코드, 필수 검사 결과; 실제 Windows 시험으로 오인 금지"
+      "acceptance": "정확한 SHA, 명령/종료 코드, 필수 검사 결과; 실제 Windows 시험으로 오인 금지",
+      "evidence": "docs/development/WO30_CHECKOUT_QA_20261130.md",
+      "remaining": [
+        "Full authenticated checkout and actual checkout profile execution",
+        "Live evaluated SDK and full compiler/source validation",
+        "Actual external approval inputs"
+      ]
     },
     {
       "id": "GPT-WO30-03",

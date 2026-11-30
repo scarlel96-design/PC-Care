@@ -53,7 +53,7 @@
   "fullProductCheckout": "NOT TESTED",
   "windowsQualification": "NOT TESTED",
   "witness": "DAYBREAK_DEFERRED",
-  "nextTask": "GPT-WO30-02",
+  "nextTask": "GPT-WO30-03",
   "updatedBy": "GPT",
   "note": "Refresh refs before each task. This is a snapshot, not authority to release.",
   "integrationBaseline": {
@@ -65,5 +65,31 @@
     "documentationProductPathOverlap": 0,
     "documentationQAPathOverlap": 0,
     "assessment": "static exact tree comparison; no merge or execution approval"
+  },
+  "checkoutPreparation": {
+    "sourceSha": "e61db33834770e42940f39ccb6c1714944925c0c",
+    "status": "PARTIAL",
+    "unitTests": {
+      "pass": 344,
+      "fail": 0,
+      "skip": 0
+    },
+    "offlineStrict": {
+      "status": "PARTIAL",
+      "exitCode": 1,
+      "PASS": 4,
+      "WARN": 1,
+      "SKIPPED": 8
+    },
+    "inputPaths": {
+      "product": 2123,
+      "qa": 62,
+      "xaml": 51
+    },
+    "workflowInventory": 31,
+    "csFiles": 670,
+    "fullCheckout": "BLOCKED_NETWORK",
+    "hostedCI": "NOT RUN",
+    "evidence": "docs/development/WO30_CHECKOUT_QA_20261130.md"
   }
 }
