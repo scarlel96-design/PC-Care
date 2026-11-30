@@ -1,0 +1,198 @@
+[
+  {
+    "blob": "332b4bb35bc1ca1d6708d8c05335a8c41b936a33",
+    "representative": "tests/SmartPerformanceDoctor.AstraVault.KillWorker/SmartPerformanceDoctor.AstraVault.KillWorker.csproj",
+    "paths": [
+      "tests/SmartPerformanceDoctor.AstraVault.KillWorker/SmartPerformanceDoctor.AstraVault.KillWorker.csproj"
+    ],
+    "targetFramework": "net10.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"..\\..\\src\\SmartPerformanceDoctor.AstraVault\\SmartPerformanceDoctor.AstraVault.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [
+      "<PlatformTarget>x64</PlatformTarget>",
+      "<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "981111f2548c3b31fd4393d367dc6fb2e9141cb1",
+    "representative": "tools/SmartPerformanceDoctor.UpdateBridge/SmartPerformanceDoctor.UpdateBridge.csproj",
+    "paths": [
+      "tests/SmartPerformanceDoctor.UpdateRecoveryProbe/SmartPerformanceDoctor.UpdateRecoveryProbe.csproj",
+      "tools/SmartPerformanceDoctor.UpdateBridge/SmartPerformanceDoctor.UpdateBridge.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "b736cbd20c40cefde976c513a8da3fd5dd1dc065",
+    "representative": "tests/UpdateInspectorProbe/UpdateInspectorProbe.csproj",
+    "paths": [
+      "tests/UpdateInspectorProbe/UpdateInspectorProbe.csproj"
+    ],
+    "targetFramework": "net10.0",
+    "packageReferences": [],
+    "projectReferences": [],
+    "compileIncludes": [
+      "<Compile Include=\"Program.cs\" />",
+      "<Compile Include=\"$(InspectorSource)\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Models/Update/UpdateManifestDocument.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Models/Update/UpdatePackageInspection.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Models/Update/UpdateProgressReport.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Services/Update/UpdateProgressReporter.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Services/Update/UpdateVersionComparer.cs\" />"
+    ],
+    "properties": [
+      "<EnableDefaultCompileItems>false</EnableDefaultCompileItems>",
+      "<InspectorSource Condition=\"'$(InspectorSource)' == ''\">../../src/SmartPerformanceDoctor.App/Services/Update/UpdatePackageInspector.cs</InspectorSource>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "10d4bea90aca3ba4b660057a038944dcb858717f",
+    "representative": "tests/Wo02SecurityProbe/Wo02SecurityProbe.csproj",
+    "paths": [
+      "tests/Wo02SecurityProbe/Wo02SecurityProbe.csproj"
+    ],
+    "targetFramework": "net10.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.AstraVault/SmartPerformanceDoctor.AstraVault.csproj\" />"
+    ],
+    "compileIncludes": [
+      "<Compile Include=\"Program.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Models/SystemCare/CareModels.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Services/SystemCare/CareAuditChain.cs\" />",
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Services/SystemCare/CareRollbackService.cs\" />"
+    ],
+    "properties": [
+      "<EnableDefaultCompileItems>false</EnableDefaultCompileItems>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "0d761b1fcbc2e914c12d3ce00aad401f4cda00e4",
+    "representative": "tools/BenchmarkSamples/Plain/Plain.csproj",
+    "paths": [
+      "tools/BenchmarkSamples/Calls/Calls.csproj",
+      "tools/BenchmarkSamples/Plain/Plain.csproj"
+    ],
+    "targetFramework": "net10.0",
+    "packageReferences": [],
+    "projectReferences": [],
+    "compileIncludes": [],
+    "properties": [
+      "<Deterministic>true</Deterministic>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "bdb32d660358446ff88bb135ad951195ddcc8caa",
+    "representative": "tools/SmartPerformanceDoctor.CleanupProbe/SmartPerformanceDoctor.CleanupProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.CleanupProbe/SmartPerformanceDoctor.CleanupProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.App/SmartPerformanceDoctor.App.csproj\"/>"
+    ],
+    "compileIncludes": [
+      "<Compile Include=\"../SmartPerformanceDoctor.RecoverySandbox/SandboxRecovery.cs\" Link=\"SandboxRecovery.cs\"/>"
+    ],
+    "properties": [
+      "<PlatformTarget>x64</PlatformTarget>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "4326753733992c8781c6f22b64ea1b3e772f7eff",
+    "representative": "tools/SmartPerformanceDoctor.StorageCareProbe/SmartPerformanceDoctor.StorageCareProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.DeleteProbe/SmartPerformanceDoctor.DeleteProbe.csproj",
+      "tools/SmartPerformanceDoctor.StorageCareProbe/SmartPerformanceDoctor.StorageCareProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.App/SmartPerformanceDoctor.App.csproj\" />"
+    ],
+    "compileIncludes": [
+      "<Compile Include=\"../SmartPerformanceDoctor.RecoverySandbox/SandboxRecovery.cs\" Link=\"SandboxRecovery.cs\" />"
+    ],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "6d3e3c7148de72d7a9d31ea733fc8e6b51af28d0",
+    "representative": "tools/SmartPerformanceDoctor.DiagnosticsProbe/SmartPerformanceDoctor.DiagnosticsProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.DiagnosticsProbe/SmartPerformanceDoctor.DiagnosticsProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.Diagnostics/SmartPerformanceDoctor.Diagnostics.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "1faf2b6841bf10ee0bf864b4b80cb1c97567873b",
+    "representative": "tools/SmartPerformanceDoctor.GuiProbe/SmartPerformanceDoctor.GuiProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.GuiProbe/SmartPerformanceDoctor.GuiProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows",
+    "packageReferences": [],
+    "projectReferences": [],
+    "compileIncludes": [],
+    "properties": [
+      "<UseWPF>true</UseWPF>",
+      "<PlatformTarget>x64</PlatformTarget>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "58da4d00f37536def28f92bf6e2b119543dca904",
+    "representative": "tools/SmartPerformanceDoctor.InstallationLauncher/SmartPerformanceDoctor.InstallationLauncher.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.InstallationLauncher/SmartPerformanceDoctor.InstallationLauncher.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "f8e1689433ca23bc321ea6d9c0a7f12e5172806d",
+    "representative": "tools/SmartPerformanceDoctor.RecoverySandbox/SmartPerformanceDoctor.RecoverySandbox.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.RecoverySandbox/SmartPerformanceDoctor.RecoverySandbox.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [
+      "<PlatformTarget>x64</PlatformTarget>"
+    ],
+    "imports": []
+  }
+]

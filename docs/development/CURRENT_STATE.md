@@ -80,3 +80,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-10 실행 기록
 
 [종합 검수](WO30_CONSOLIDATED_HANDOFF_20261130.md): PARTIAL. 16개 증거 일관성, 17개 합성 기록 시험 PASS. 선행 02/06 PARTIAL, checkout 재시도 DNS exit 128. [Codex 인계](CODEX_WO30_HANDOFF_20261130.md) 작성. 다음 READY GPT-WO30-06-R01. 통합 HOLD / Phase 1 NO-GO 유지.
+
+## GPT-WO30-06-R01 실행 기록
+
+[공급망 잔여 정적 감사](WO30_SUPPLY_CHAIN_R01_20261130.md): COMPLETE. 27 프로젝트 경로(21 고유 blob), 26 워크플로, 이전 26 blob 일치. 누적 프로젝트 41/41, 제품 workflow 29/29 정적 내용 검토. 실제 restore/취약점/배포 검증 미실시로 06 PARTIAL 유지. 다음 GPT-WO30-06-R02. NO-GO/HOLD.

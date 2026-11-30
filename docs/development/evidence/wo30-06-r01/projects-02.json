@@ -1,0 +1,171 @@
+[
+  {
+    "blob": "41395628afe2d660fcd812ac6da1746954d364b6",
+    "representative": "tools/SmartPerformanceDoctor.ReferenceProbe/SmartPerformanceDoctor.ReferenceProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.ReferenceProbe/SmartPerformanceDoctor.ReferenceProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [
+      "<PackageReference Include=\"Microsoft.Windows.EventTracing.Processing.All\"/>"
+    ],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.Diagnostics/SmartPerformanceDoctor.Diagnostics.csproj\"/>"
+    ],
+    "compileIncludes": [],
+    "properties": [
+      "<PlatformTarget>x64</PlatformTarget>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "506771650eeb72789ffc2e6e681fd0cb335b3863",
+    "representative": "tools/SmartPerformanceDoctor.SecurityLab.Cli/SmartPerformanceDoctor.SecurityLab.Cli.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.SecurityLab.Cli/SmartPerformanceDoctor.SecurityLab.Cli.csproj"
+    ],
+    "targetFramework": "net10.0-windows",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"..\\..\\src\\SmartPerformanceDoctor.SecurityLab\\SmartPerformanceDoctor.SecurityLab.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [
+      "<ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "27529eedaf82fb9d35fdc7a49c1813657c8f023e",
+    "representative": "tools/SmartPerformanceDoctor.UpdatePerformanceProbe/SmartPerformanceDoctor.UpdatePerformanceProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.UpdatePerformanceProbe/SmartPerformanceDoctor.UpdatePerformanceProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "b9b59b3d0999ca8b12997087c60b35c062b4ee34",
+    "representative": "tools/SmartPerformanceDoctor.VMTestKit/SmartPerformanceDoctor.VMTestKit.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.VMTestKit/SmartPerformanceDoctor.VMTestKit.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />",
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.SecurityLab/SmartPerformanceDoctor.SecurityLab.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "dae3fac6ce67f7057c6d9dd7ba7e7ff7eb268c2b",
+    "representative": "tools/SmartPerformanceDoctor.VaultProbe/SmartPerformanceDoctor.VaultProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.VaultProbe/SmartPerformanceDoctor.VaultProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.SecurityLab/SmartPerformanceDoctor.SecurityLab.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "e6657af482adb02740a83922460bf400b925a8f0",
+    "representative": "tools/SmartPerformanceDoctor.VaultRecovery/SmartPerformanceDoctor.VaultRecovery.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.VaultRecovery/SmartPerformanceDoctor.VaultRecovery.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />",
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.SecurityLab/SmartPerformanceDoctor.SecurityLab.csproj\" />"
+    ],
+    "compileIncludes": [
+      "<Compile Include=\"../../src/SmartPerformanceDoctor.App/Services/VaultSnapshotRecovery.cs\" Link=\"VaultSnapshotRecovery.cs\" />"
+    ],
+    "properties": [
+      "<PlatformTarget>x64</PlatformTarget>"
+    ],
+    "imports": []
+  },
+  {
+    "blob": "85656cf985d293f2eaade6c1a66705b2cc1cddce",
+    "representative": "tools/SmartPerformanceDoctor.WO20Probe/SmartPerformanceDoctor.WO20Probe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.WO20Probe/SmartPerformanceDoctor.WO20Probe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\"/>",
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.SecurityLab/SmartPerformanceDoctor.SecurityLab.csproj\"/>"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "16320487c03af666bbd1db89650a7475d2850ad0",
+    "representative": "tools/SmartPerformanceDoctor.WO27Probe/SmartPerformanceDoctor.WO27Probe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.WO23WindowsProbe/SmartPerformanceDoctor.WO23WindowsProbe.csproj",
+      "tools/SmartPerformanceDoctor.WO24Probe/SmartPerformanceDoctor.WO24Probe.csproj",
+      "tools/SmartPerformanceDoctor.WO25Probe/SmartPerformanceDoctor.WO25Probe.csproj",
+      "tools/SmartPerformanceDoctor.WO27Probe/SmartPerformanceDoctor.WO27Probe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "78bc4df64a1082c94ec467f3fc424d6e518549f2",
+    "representative": "tools/SmartPerformanceDoctor.WO28ReliabilityProbe/SmartPerformanceDoctor.WO28ReliabilityProbe.csproj",
+    "paths": [
+      "tools/SmartPerformanceDoctor.WO28ReliabilityProbe/SmartPerformanceDoctor.WO28ReliabilityProbe.csproj"
+    ],
+    "targetFramework": "net10.0-windows10.0.26100.0",
+    "packageReferences": [],
+    "projectReferences": [
+      "<ProjectReference Include=\"../../src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj\" />"
+    ],
+    "compileIncludes": [],
+    "properties": [],
+    "imports": []
+  },
+  {
+    "blob": "10dd5270eb4f37eaaaac130139fd71f23b827bf9",
+    "representative": "tools/astra-vault-vector-gen/AstraVaultVectorGen.csproj",
+    "paths": [
+      "tools/astra-vault-vector-gen/AstraVaultVectorGen.csproj"
+    ],
+    "targetFramework": "net10.0",
+    "packageReferences": [
+      "<PackageReference Include=\"Konscious.Security.Cryptography.Argon2\" />"
+    ],
+    "projectReferences": [],
+    "compileIncludes": [],
+    "properties": [
+      "<IsPackable>false</IsPackable>",
+      "<Description>TEST ONLY golden vector generator. Not shipped in release. No AstraVault production imports.</Description>"
+    ],
+    "imports": []
+  }
+]
