@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "status": "NOT RUN",
+  "cases": [
+    {
+      "id": "AF01",
+      "scenario": "Exact current-run source/path/digest, expected product profile, fully inventoried synthetic artifact",
+      "expected": "REVIEW_ELIGIBLE",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF02",
+      "scenario": "Missing artifact or digest mismatch",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF03",
+      "scenario": "Unreadable entry or unsupported nested archive",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF04",
+      "scenario": "Synthetic forbidden credential marker in runtime or nested payload",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF05",
+      "scenario": "Test-build metadata in shipped assembly",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF06",
+      "scenario": "Unexpected probe/test executable or unknown file",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF07",
+      "scenario": "Same-version stale dist artifact selected",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF08",
+      "scenario": "Unsigned v1 content-only update intended for in-app apply",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF09",
+      "scenario": "Manual unsigned installer, explicitly approved route and complete content evidence",
+      "expected": "REVIEW_ELIGIBLE",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF10",
+      "scenario": "Final host signature missing or invalid when route requires it",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF11",
+      "scenario": "Incomplete embedded MSI/ZIP inventory or extraction failure",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF12",
+      "scenario": "Aegis production verifier accepts test-controlled trust material",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF13",
+      "scenario": "Build provenance or independent approval missing",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    },
+    {
+      "id": "AF14",
+      "scenario": "Unsafe path, duplicate normalized entry, link, or size/depth budget exceeded",
+      "expected": "BLOCKED",
+      "status": "NOT RUN",
+      "notes": "Synthetic fixture only; never generate or expose real signing material. Review eligibility is not release approval."
+    }
+  ]
+}

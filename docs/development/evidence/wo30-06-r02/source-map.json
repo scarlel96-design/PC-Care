@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "tree": "9f0afcf2193ae073b797391b560ede5a76c3c4de",
+  "sources": [
+    {
+      "path": "scripts/build.ps1",
+      "blob": "b3a2e2b6157c243b021c762bf3b21c531b70eb1b",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/publish-runtime.ps1",
+      "blob": "d4b539fb9ef1bc9e8a1216bea0fc0373fc0f94fb",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/prepare-installer-layout.ps1",
+      "blob": "e9c885c907c0b0572f95c122526df68a9ff00a3a",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/RuntimeLayout.ps1",
+      "blob": "54f034200be74861f8f596facec8abadadecb067",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/sanitize-commercial-layout.ps1",
+      "blob": "f0b0af5ba41ecc082cd5762c9263f099a0d6e4e8",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/create-update-package.ps1",
+      "blob": "eab995cbf88ced957e8f0341bb344883abc443fd",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/create-pccare-release.ps1",
+      "blob": "0835dfb4d1fab7b26d8981823d04a2954a4133c2",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/build-modular-setup.ps1",
+      "blob": "74804bff5c28041cb5049873438e80cc7c57f101",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/scan-private-key.ps1",
+      "blob": "c617d5a4ab582ad0294538f6a75bf0e807c4c691",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisSigningKeys.cs",
+      "blob": "5fd3a0258d03c8cc77cbc8b78b6b716f3330e9c8",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisManifestBuildSigner.cs",
+      "blob": "7b8117c1df0f504c6fcccaf9f4fc0703ff6e4015",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Update/UpdatePackageInspector.cs",
+      "blob": "798675b05535a0cba7c98f5bbb2eb2481679c3c5",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Update/UpdateInstallerService.cs",
+      "blob": "60fc999e2aba864151f4e6ce6dc92d68f7f2d7e0",
+      "scope": "read and exact lexical anchor verification"
+    },
+    {
+      "path": "scripts/pack-embedded-setup-payload.ps1",
+      "blob": "d2bdc1db545ac1226587682cec113f14f0346822",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/append-setup-payload.ps1",
+      "blob": "8eaa399bd78ebb6612545e2a032871c3ace6a53b",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/package-portable.ps1",
+      "blob": "3b1e01ad887374e43998de0853afd6f64599b95b",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/publish-local.ps1",
+      "blob": "0bb3b40c42736a000c782b3dafd92526377d12ec",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/repair-portable-layout.ps1",
+      "blob": "f83b9570d6874585f7483dffdf821e844917bbc0",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/publish-consumer.ps1",
+      "blob": "9096b8e715362e4e228dc9466586ff9ddddec685",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/publish-final-installer.ps1",
+      "blob": "81ed6daa137517bdbc64f425b211be09d7e412f2",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/pack-setup-runtime.ps1",
+      "blob": "d79e8e933fbdcd32942cf14cc33a0325607ef4de",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/verify-install-layout.ps1",
+      "blob": "42cef66db97e27876434eab174a5b9a4a05bb0d5",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/verify-runtime.ps1",
+      "blob": "e720c8169427e3799fc2f9d71b6a6b5375203e23",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/build-wix-msi.ps1",
+      "blob": "8efbbb6014124ed226a05990f6eed959c3a323d3",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/trim-runtime-rid.ps1",
+      "blob": "d9c0b0a8af9a8f347c5c9dac3bfbc9348d198a69",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/run-release-artifact-gate.ps1",
+      "blob": "a9a87123814b772dc86c30ef5c195b2e3e15b46f",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/verify-release-artifacts.ps1",
+      "blob": "b39f0575c8a083ea57efed9d3963e43188742058",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Setup/LayoutFileFilter.cs",
+      "blob": "a0f0f94b05f938244bd4996a272551c8a0aa3937",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "Directory.Build.targets",
+      "blob": "39ee42866af4c861bd9fafbaf2f19d94fe62d065",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/sign-runtime-payload.ps1",
+      "blob": "5befd4267e12e3607290681c9e1dbfc349493be1",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/clean-workspace.ps1",
+      "blob": "696462065e8e8ef678d7a456c950053c5c40e9ce",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/verify-runtime-signatures.ps1",
+      "blob": "f0474791936054207624e102a41eab2b2d238dfd",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/build-app.ps1",
+      "blob": "af2269a11dd1d215bced2d4d9af5b539d708cb41",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "scripts/package-source-zip.ps1",
+      "blob": "97979dcbe7e144bda17bc94f897c642f25e5324b",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.UpdateEngine/BuildPublisherTrust.cs",
+      "blob": "f0d0e78b711d6cc2bd286e660dfeff4d5aa5b5ec",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Setup/EmbeddedInstallerPayload.cs",
+      "blob": "1eb66cebd91a728fba708b2716a0da498bcf3de9",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Setup/InstallerStaging.cs",
+      "blob": "adce4de405013769eb62031903801ba363318a09",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Setup/InstallFileOperations.cs",
+      "blob": "ca3dae0c6adf129d73f4489df3f6d84fb6188e7f",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisSigningRuntime.cs",
+      "blob": "507280c8ff2dc4370f318158d1c22a051ef84a05",
+      "scope": "read earlier this task; selected lines reviewed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisTrustPolicy.cs",
+      "blob": "fa51fd1b98e4753a74f9a6be3541179f0552a641",
+      "scope": "read earlier this task; selected lines reviewed"
+    }
+  ],
+  "checks": [
+    {
+      "path": "scripts/build.ps1",
+      "blob": "b3a2e2b6157c243b021c762bf3b21c531b70eb1b",
+      "line": 23,
+      "label": "Preserve dist"
+    },
+    {
+      "path": "scripts/build.ps1",
+      "blob": "b3a2e2b6157c243b021c762bf3b21c531b70eb1b",
+      "line": 62,
+      "label": "New package output differs from preferred dist"
+    },
+    {
+      "path": "scripts/publish-runtime.ps1",
+      "blob": "d4b539fb9ef1bc9e8a1216bea0fc0373fc0f94fb",
+      "line": 338,
+      "label": "Runtime key copy invoked conditionally"
+    },
+    {
+      "path": "scripts/prepare-installer-layout.ps1",
+      "blob": "e9c885c907c0b0572f95c122526df68a9ff00a3a",
+      "line": 40,
+      "label": "Robocopy directory exclusion"
+    },
+    {
+      "path": "scripts/RuntimeLayout.ps1",
+      "blob": "54f034200be74861f8f596facec8abadadecb067",
+      "line": 282,
+      "label": "Root directory block list"
+    },
+    {
+      "path": "scripts/sanitize-commercial-layout.ps1",
+      "blob": "f0b0af5ba41ecc082cd5762c9263f099a0d6e4e8",
+      "line": 99,
+      "label": "Sanitizer invokes layout verifier"
+    },
+    {
+      "path": "scripts/create-update-package.ps1",
+      "blob": "eab995cbf88ced957e8f0341bb344883abc443fd",
+      "line": 93,
+      "label": "Legacy package producer"
+    },
+    {
+      "path": "scripts/create-pccare-release.ps1",
+      "blob": "0835dfb4d1fab7b26d8981823d04a2954a4133c2",
+      "line": 24,
+      "label": "Release producer prefers project dist"
+    },
+    {
+      "path": "scripts/build-modular-setup.ps1",
+      "blob": "74804bff5c28041cb5049873438e80cc7c57f101",
+      "line": 119,
+      "label": "Sign base host before appending"
+    },
+    {
+      "path": "scripts/scan-private-key.ps1",
+      "blob": "c617d5a4ab582ad0294538f6a75bf0e807c4c691",
+      "line": 11,
+      "label": "Source scanner excludes signing directory"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisSigningKeys.cs",
+      "blob": "5fd3a0258d03c8cc77cbc8b78b6b716f3330e9c8",
+      "line": 21,
+      "label": "Aegis verifier may select key-derived public half"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisManifestBuildSigner.cs",
+      "blob": "7b8117c1df0f504c6fcccaf9f4fc0703ff6e4015",
+      "line": 85,
+      "label": "Aegis key lookup environment input"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Update/UpdatePackageInspector.cs",
+      "blob": "798675b05535a0cba7c98f5bbb2eb2481679c3c5",
+      "line": 145,
+      "label": "Legacy inspection content-only"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Update/UpdateInstallerService.cs",
+      "blob": "60fc999e2aba864151f4e6ce6dc92d68f7f2d7e0",
+      "line": 85,
+      "label": "Apply reinspection blocks ineligible package"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SC07-R02",
+      "priority": "P0",
+      "status": "STATIC_CONFIRMED_CONTRACT_MISMATCH",
+      "evidence": "create-update-package L92–105; legacy inspector L135–145; UpdateInstallerService L79–96",
+      "finding": "Producer emits v1; legacy content-only inspection returns CanApply=false; apply re-inspects. No unsigned update bypass established. Existing v2 publisher authorization remains required."
+    },
+    {
+      "id": "SC08-R02",
+      "priority": "P0",
+      "status": "CONDITIONAL_RUNTIME_CONTAMINATION",
+      "evidence": "publish-runtime L314–341; prepare-installer-layout L38–53,94–95; RuntimeLayout L281–283,339–378; sanitizer L49–55",
+      "finding": "Signing-enabled runtime conditionally copies dev/test private key into runtime tree. Normal installer path excludes/removes root artifacts; direct evidence reduces final-installer concern. No recursive content/credential/profile gate at final artifact. Runtime itself remains a candidate for contamination; actual files unknown."
+    },
+    {
+      "id": "SC15",
+      "priority": "P0",
+      "status": "STATIC_TRUST_SELECTION_CANDIDATE",
+      "evidence": "AegisSigningKeys L19–28,35–57; AegisManifestBuildSigner L83–101; BuildPublisherTrust L12–24",
+      "finding": "Aegis verifier can select the public half of signing material discovered through environment or runtime candidate paths before pinned public key. Reviewed path has no explicit production profile fence. Separate from update-engine compile-time trust. Full caller/ACL/privilege exposure not established; do not infer an exploitable bypass."
+    },
+    {
+      "id": "SC16",
+      "priority": "P0",
+      "status": "STATIC_STALE_ARTIFACT_SELECTION",
+      "evidence": "build L23,58–63; clean-workspace L34–40; create-pccare-release L22–46",
+      "finding": "Build preserves dist and emits new package to ReleaseRoot, but release collector prefers existing dist package of same version. Conditional stale artifact selection; current actual presence not established. Require current-run exact path/hash and no implicit fallback."
+    },
+    {
+      "id": "SC17",
+      "priority": "P1",
+      "status": "STATIC_INCOMPLETE_FINAL_GATE",
+      "evidence": "scan-private-key L9–38; verify-runtime-signatures L61–79; build-modular-setup L118–130; pack-embedded-setup-payload L17–24",
+      "finding": "Source scan exclusions and unreadable-file handling are not final artifact scanning. Base host signing precedes appended bytes; final hash only proves content identity, not final Authenticode validity. Require verified final bytes and separate explicit unsigned manual route."
+    },
+    {
+      "id": "SC18",
+      "priority": "P1",
+      "status": "STATIC_PROFILE_EXCLUSION_GAP",
+      "evidence": "Directory.Build.targets L2–13; build-app; LayoutFileFilter L7–42; package-portable L21; package-source-zip L22–59",
+      "finding": "VM test marker exists; selected packaging and installer file filters do not explicitly inspect assembly build metadata or approved per-artifact membership. Legacy portable/source bundles have separate broad copy paths. Test/probe artifact exclusion remains unqualified."
+    }
+  ],
+  "execution": "static only"
+}

@@ -84,3 +84,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-06-R01 실행 기록
 
 [공급망 잔여 정적 감사](WO30_SUPPLY_CHAIN_R01_20261130.md): COMPLETE. 27 프로젝트 경로(21 고유 blob), 26 워크플로, 이전 26 blob 일치. 누적 프로젝트 41/41, 제품 workflow 29/29 정적 내용 검토. 실제 restore/취약점/배포 검증 미실시로 06 PARTIAL 유지. 다음 GPT-WO30-06-R02. NO-GO/HOLD.
+
+## GPT-WO30-06-R02 실행 기록
+
+[배포 경로 감사](WO30_SUPPLY_CHAIN_R02_20261130.md): COMPLETE. 40개 소스 blob 일치, 14개 정적 앵커 일치, 6개 발견/정교화. v1 적용 차단 확인, 정상 설치 루트 artifacts 제외, Aegis 신뢰 선택 및 오래된 패키지 선택 후보. 실제 배포 미검증으로 06/10 PARTIAL. 다음 GPT-WO30-06-R03. NO-GO/HOLD.

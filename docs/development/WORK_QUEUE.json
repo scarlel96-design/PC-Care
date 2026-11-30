@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-06-R02",
+  "next": "GPT-WO30-06-R03",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -245,13 +245,30 @@
     {
       "id": "GPT-WO30-06-R02",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-06-R01"
       ],
       "continuationOf": "GPT-WO30-06",
       "goal": "SC07–SC10/SC12 배포 스크립트의 정적 호출·스테이징·패키징 경로 추적 및 테스트용 키·프로필·도구의 제외 계약 검토.",
-      "acceptance": "실제 소스 및 경계 증거, 불명/실환경 미검증 표시; 제품 수정·키 출력·배포 금지."
+      "acceptance": "실제 소스 및 경계 증거, 불명/실환경 미검증 표시; 제품 수정·키 출력·배포 금지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R02_20261130.md",
+      "remainingProductVerification": [
+        "Actual final artifact inspection",
+        "Aegis production trust boundary caller/ACL tests",
+        "Current-run package selection and final signature verification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R03",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-06-R02"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "합성 배포 증거 기록 검토 오라클 및 부정 fixture 작성. 실제 파일 검사와 별도.",
+      "acceptance": "AF01–AF14와 추가 경계; 자동 출시/실행 승인 금지. 실제 배포 검증 전 부모 PARTIAL 유지."
     }
   ]
 }
