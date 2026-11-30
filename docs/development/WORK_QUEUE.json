@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-07",
+  "next": "GPT-WO30-08",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -108,12 +108,18 @@
     {
       "id": "GPT-WO30-07",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-01"
       ],
       "goal": "CsWinRT 기존 64개 오류 위치 및 워크플로 비교. 탐지율과 누락 측정; 동일 소스 Windows A/B 시험 절차 준비.",
-      "acceptance": "실제 소스 및 오류 위치 매칭; 인과 가설 유지"
+      "acceptance": "실제 소스 및 오류 위치 매칭; 인과 가설 유지",
+      "evidence": "docs/development/WO30_CSWINRT_SDK_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "Controlled same-source Windows A/B with verified restore graph",
+        "Roslyn semantic resolution and targeted approved product correction if needed",
+        "Full Windows product regression; COD-WO30-E pending"
+      ]
     },
     {
       "id": "GPT-WO30-08",
