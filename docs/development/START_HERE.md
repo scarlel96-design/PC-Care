@@ -65,3 +65,6 @@ GPT-WO30-06-R05 실제 합성 바이트 검사기 COMPLETE. [보고서](WO30_SUP
 
 
 GPT-WO30-06-R06 scoped adversarial review COMPLETE. Original 49/49; 6 of 14 new cases reproduced false review eligibility; candidate 49/49 + 14/14 PASS, deterministic new replay. Trusted ingestion and actual artifact qualification NOT TESTED; 02/06/10 PARTIAL. Next READY GPT-WO30-08-R01 (remaining 27 View XAML static audit; docs only). NO-GO/HOLD.
+
+
+GPT-WO30-08-R01 COMPLETE: remaining 27/27 XAML blobs matched, cumulative 39/39; 18 related source blobs matched, 8 new static findings (3 P0 candidates), GUI33–40 added; all 40 GUI scenarios NOT TESTED. Next READY GPT-WO30-08-R02 bounded Aegis observation/mutation contract. NO-GO/HOLD.

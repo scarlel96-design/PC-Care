@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-08-R01",
+  "next": "GPT-WO30-08-R02",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -327,13 +327,28 @@
     {
       "id": "GPT-WO30-08-R01",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-08"
       ],
       "continuationOf": "GPT-WO30-08",
       "goal": "기존 UI 감사에서 미검토한 27개 View XAML 정적 감사 및 기존 UX01–10과 중복 제거. 실제 제품 수정 금지.",
-      "acceptance": "실제 원격 blob 및 근거, 정적 검토와 GUI 시험 분리, 신규 발견만 기록; docs/development/** 범위. 기존 GUI 시험과 통합 HOLD 유지."
+      "acceptance": "실제 원격 blob 및 근거, 정적 검토와 GUI 시험 분리, 신규 발견만 기록; docs/development/** 범위. 기존 GUI 시험과 통합 HOLD 유지.",
+      "evidence": "docs/development/WO30_UI_ACCESSIBILITY_R01_20261130.md",
+      "remainingProductVerification": [
+        "Actual GUI01–40; UX11–18 qualified reproduction and product fixes"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R02",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-08-R01"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX14 Aegis 무결성 화면의 관찰/변경 호출 경계 정적 추적 및 읽기 전용 계약·독립 fixture 준비. 기존 공급망 감사와 중복 제거.",
+      "acceptance": "실제 source pin과 호출 경계, 합성 검증과 제품 구분, 기존 trust 유지. docs/development/**만 수정. 생산 실행·신뢰 변경 금지."
     }
   ]
 }
