@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-09",
+  "next": "GPT-WO30-10",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -140,12 +140,18 @@
     {
       "id": "GPT-WO30-09",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-01"
       ],
       "goal": "경쟁 분석 PR #4 보완 및 A01~A12 실제 코드 격차 원장. 성능 실험 원본 수치 분석.",
-      "acceptance": "277 및 344 기록 구분; 제안과 구현 검증 분리; 외부 근거 및 라이선스"
+      "acceptance": "277 및 344 기록 구분; 제안과 구현 검증 분리; 외부 근거 및 라이선스",
+      "evidence": "docs/development/WO30_COMPETITIVE_GAP_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "No competitor runtime or binary analysis",
+        "Actual controlled Windows performance and qualification",
+        "Component-specific licensing and separate authorization before reuse"
+      ]
     },
     {
       "id": "GPT-WO30-10",

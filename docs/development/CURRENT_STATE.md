@@ -72,3 +72,7 @@ GPT-WO30-05 후속 검토: AV3 및 발행자 적용 정책의 명시적 검증 �
 ## GPT-WO30-08 실행 기록
 
 [UI 접근성 감사](WO30_UI_ACCESSIBILITY_AUDIT_20261130.md): 범위 내 정적 감사 COMPLETE. 39개 View XAML 중 핵심 12개 내용 검토, 개선 후보 10건, 토큰 대비 14쌍 계산 (9쌍 4.5 미만), 실제 GUI 시험 32개 준비. Windows GUI/DPI/Narrator/모션 NOT TESTED. 다음 GPT-WO30-09. Phase 1 NO-GO / 통합 HOLD 유지.
+
+## GPT-WO30-09 실행 기록
+
+[경쟁·설계 격차 감사](WO30_COMPETITIVE_GAP_AUDIT_20261130.md): 범위 내 COMPLETE. A01~A12 기존 구현/격차 매핑, 277/344 역사적 증거 분리, 원본 36개 측정의 84/84 중앙값 일치. 4096 누적 할당 -36.64%, 피크 샘플링 작업 집합 -1.27%; 속도 우월 미입증. 경쟁 바이너리/실행 및 실제 제품 검증 미실시. 다음 GPT-WO30-10. Phase 1 NO-GO / 통합 HOLD 유지.
