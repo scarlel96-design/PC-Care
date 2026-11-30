@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-11-30",
   "wo": "WO30",
-  "next": "GPT-WO30-10",
+  "next": "GPT-WO30-06-R01",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -156,7 +156,7 @@
     {
       "id": "GPT-WO30-10",
       "owner": "GPT",
-      "status": "PENDING",
+      "status": "PARTIAL",
       "dependsOn": [
         "GPT-WO30-02",
         "GPT-WO30-04",
@@ -167,7 +167,13 @@
         "GPT-WO30-09"
       ],
       "goal": "GPT 작업 종합 검수, 증거 대조, 코덱스 전달 문서. 독립적으로 가능해진 제품 작업 이관 후보 확정.",
-      "acceptance": "부정 시험 포함; 미실행 표시; 통합 HOLD 유지"
+      "acceptance": "부정 시험 포함; 미실행 표시; 통합 HOLD 유지",
+      "evidence": "docs/development/WO30_CONSOLIDATED_HANDOFF_20261130.md",
+      "remaining": [
+        "02 full checkout/strict QA",
+        "06 remaining static and actual supply evidence",
+        "Qualified owner submissions and independent acceptance"
+      ]
     },
     {
       "id": "COD-WO30-A",
@@ -215,6 +221,17 @@
       ],
       "goal": "동일 소스 SDK A/B 및 4096 이력 실험 검증",
       "acceptance": "실제 compiler/SDK/generator와 비교 측정; 원인 미확정 시 유지"
+    },
+    {
+      "id": "GPT-WO30-06-R01",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "남은 27개 프로젝트 manifest 및 26개 역사 워크플로 공급망 정적 검토. 기존 WO30-02 line-level 기록 대조.",
+      "acceptance": "정확한 blob·범위·미검증 기록. 실제 restore/취약점/배포 검증 전 부모 PARTIAL 유지. 제품 변경 금지."
     }
   ]
 }
