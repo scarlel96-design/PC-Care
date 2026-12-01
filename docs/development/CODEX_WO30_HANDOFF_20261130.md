@@ -38,3 +38,5 @@ R02 supplement: docs/development/WO30_AEGIS_OBSERVATION_R02_20261201.md. GUI36 o
 R03 supplement: docs/development/WO30_REPAIR_CONSENT_R03_20261201.md. Reuse DG/TX; validate dry-run protocol before apply, target-bound consent, request correlation, unique operation IDs, truthful cancellation and verified terminal results. Preserve native helper defenses. GUI37–38 remain NOT TESTED.
 
 R04 supplement: docs/development/WO30_ERROR_BUNDLE_R04_20261201.md. GUI39 requires explicit scope, structured projection, native identity, exclusive staging, no overwrite and separate sharing consent. Linux synthetic file reference only, no actual ZIP or Windows qualification. Preserve original data and existing authorization.
+
+R05 UI preparation closeout: docs/development/WO30_UI_CLOSEOUT_R05_20261201.md. Preserve GUI01–40 as NOT TESTED; use R02–R05 acceptance contracts, prioritize UX14/15/17 and keep historical Final Lock distinct from current release qualification. No product authority.

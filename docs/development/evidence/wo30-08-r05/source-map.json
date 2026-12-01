@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "source": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "sourcePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/SecurityCenterPage.xaml",
+      "blob": "d7bfcd751a7fa738ab04e3188b7f666bb978e296"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/SecurityCenterPage.xaml.cs",
+      "blob": "e336fc0717c5050ac2b0d12f5cf396c35e370463"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+      "blob": "61227dd4b629900bb66971cedc65026b1794aa46"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/DeepScanSetupPage.xaml",
+      "blob": "809e1e4c4b77f2d8b64f740538c3af4292ae6df2"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/DeepScanSetupPage.xaml.cs",
+      "blob": "169b223d3436f28cbc4e36a0142e95bd3b3a2801"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/PrecisionScanService.cs",
+      "blob": "8b2e7e8ce6dd96b358b89ad7a13ea72cda5a6090"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/DashboardPage.xaml",
+      "blob": "4d382821cc2fa58132025606cdad5d987c271eeb"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/FinalLockPage.xaml",
+      "blob": "15f94051c5e0ee8d386deacd7a3edf04eb21f40a"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/AppNavigationService.cs",
+      "blob": "2bab6ae31e8caa12381ad0901c7fa7f295e7415b"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/AppInfo.cs",
+      "blob": "1347b6b7dacfbbace1b81509d530a5618dc3d116"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/AppVersionService.cs",
+      "blob": "75d8def0f497575a5306dc900388329bfb536848"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/UserModeService.cs",
+      "blob": "7ca68da3f4200d8edbb70340aa15c179f32e52cf"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/FinalLockPage.xaml.cs",
+      "blob": "c1c4249e542078342a3f049320fa8f611c04f319"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/ViewModels/FinalLockViewModel.cs",
+      "blob": "e66c831aa2f41d211289aa4897a1f917d21d806f"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+      "blob": "c84ef2bd783e7c4bd9441ffe2af68b9f37a5d30e"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml",
+      "blob": "547d0edbccdec93674fbf9d71b7b4012f7b5570c"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Models/UserMode.cs",
+      "blob": "d246bce94fbfb3df49c78598ca90bf0d6f14150c"
+    }
+  ],
+  "mappings": [
+    {
+      "finding": "UX11",
+      "gui": "GUI33",
+      "source": "SecurityCenterPage.xaml:84–88; SecurityCenterPage.xaml.cs:19–53",
+      "contract": "At compact width <760 DIP allocate four distinct single-column rows. At >=760 preserve three-column layout and fourth button on row 1. Explicitly reset every row/column on width transition. Preserve button identity and handlers. Verify keyboard order, no overlap, no unsafe actions during resize.",
+      "fixture": "L1–L10, LB1–LB3"
+    },
+    {
+      "finding": "UX12",
+      "gui": "GUI34",
+      "source": "AdvancedCenterPage.xaml.cs:28–65,69–115; UserModeService.cs; UserMode.cs",
+      "contract": "Preserve 4 general, 6 status/log and 8 Developer-only entries. Allocate ceil(visibleCount/columnCount) rows. Keep mode visibility unchanged; mode is presentation, not authority. Test 0, odd and even counts, repeated navigation and actual focus order.",
+      "fixture": "G1–G15, GB1–GB3"
+    },
+    {
+      "finding": "UX13",
+      "gui": "GUI35",
+      "source": "DeepScanSetupPage.xaml:14–21; DeepScanSetupPage.xaml.cs:16–24; PrecisionScanService.cs:17–26,60,91,125,160,197,242",
+      "contract": "Propose two truthful labels for implemented scanner sets (standard four, deep six); retain five only if distinct verified semantics exist. Reject unknown selection instead of implicit standard. No unsupported duration promises. Keep repair approval separate; do not invoke extra scans or mutations to satisfy a label. Verify cancellation and UI responsiveness in Windows.",
+      "fixture": "S1–S8"
+    },
+    {
+      "finding": "UX18",
+      "gui": "GUI40",
+      "source": "DashboardPage.xaml:27–36; FinalLockPage.xaml:9–13; AppNavigationService.cs:69,95; AppInfo.cs:10–12; AppVersionService.cs:GetInstalledVersion; FinalRC2LockService.cs:7–57,99–111",
+      "contract": "Distinguish loaded assembly version, installed version and historical v44 source checklist. Do not substitute GetInstalledVersion for actual loaded assembly (it prefers newer stored/fallback values). Label historical source-presence checks accurately; file existence is not release qualification. Preserve pending manual checks, NO-GO/HOLD, existing native update gates. Legacy dashboard by-name redirects to MacDashboard; do not remove alias without reachability check.",
+      "fixture": "V1–V6"
+    }
+  ],
+  "priorGui": [
+    {
+      "path": "docs/development/evidence/wo30-08/gui-matrix.json",
+      "blob": "d4ea2723ddc68088e71d5b5d40792c6c9e27da78",
+      "count": 32
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r01/gui-supplement.json",
+      "blob": "5882b99ee43dc87c3b4657e717ed33ca11bb6ce0",
+      "count": 8
+    }
+  ],
+  "guiStatus": "NOT TESTED"
+}

@@ -77,3 +77,6 @@ GPT-WO30-08-R03 COMPLETE: 17 selected source pins, seven UX15/16 static refineme
 
 
 GPT-WO30-08-R04 COMPLETE: nine selected product source pins, seven UX17 static refinements, 27/27 actual Linux synthetic file cases PASS; initial B23 classification failure corrected; deterministic replay. Native Windows, actual bundle ZIP and GUI39 NOT TESTED. Next READY GPT-WO30-08-R05 bounded remaining UI acceptance/closeout. NO-GO/HOLD.
+
+
+GPT-WO30-08-R05 COMPLETE: 17 selected source pins; 45/45 synthetic fixture PASS (four expected-invalid legacy cases); cumulative final R02–R05 152. GPT UI preparation R01–R05 closed; GUI01–40 NOT TESTED. Next READY GPT-WO30-10-R01 bounded evidence reconciliation. NO-GO/HOLD.
