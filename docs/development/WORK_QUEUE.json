@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-12-01",
   "wo": "WO30",
-  "next": "GPT-WO30-07-R01",
+  "next": "GPT-WO30-07-R02",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -417,14 +417,29 @@
     {
       "id": "GPT-WO30-07-R01",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-07",
         "GPT-WO30-10-R01"
       ],
       "continuationOf": "GPT-WO30-07",
       "goal": "실제 CsWinRT 오류 좌표 64개 중 누락 28개 근거로 독립 탐지 후보 및 부정 대조 검토. 기존 검사기 소스 고정·비교.",
-      "acceptance": "정확한 원본 스캐너와 좌표 기반 비교, 기존 HIGH/REVIEW 및 부정 대조 보존, 실제 실행 결과 및 한계 명시. docs/development/** 후보만, QA/제품/CI 변경 금지. Windows A/B 미검증 유지."
+      "acceptance": "정확한 원본 스캐너와 좌표 기반 비교, 기존 HIGH/REVIEW 및 부정 대조 보존, 실제 실행 결과 및 한계 명시. docs/development/** 후보만, QA/제품/CI 변경 금지. Windows A/B 미검증 유지.",
+      "evidence": "docs/development/WO30_CSWINRT_CANDIDATE_R01_20261201.md",
+      "remainingProductVerification": [
+        "Semantic validation, generalization and full QA; Windows A/B NOT RUN"
+      ]
+    },
+    {
+      "id": "GPT-WO30-07-R02",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-07-R01"
+      ],
+      "continuationOf": "GPT-WO30-07",
+      "goal": "CsWinRT 후보의 독립 적대적 대조 및 일반화 한계 검증, 유형 섀도잉·오버로드·타깃 추론·전처리·비정상 구문, 기존 64좌표 및 32 대조 유지 검토.",
+      "acceptance": "실제 전후 결과와 오탐 후보, 부정 대조 기록. 검증되지 않은 타입을 HIGH로 승격 금지. docs/development/**만 변경; QA/제품/CI 미변경. 더 이상 개선 근거 없으면 종결, 실제 Windows A/B는 미검증 유지."
     }
   ]
 }

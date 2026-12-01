@@ -42,3 +42,5 @@ R04 supplement: docs/development/WO30_ERROR_BUNDLE_R04_20261201.md. GUI39 requir
 R05 UI preparation closeout: docs/development/WO30_UI_CLOSEOUT_R05_20261201.md. Preserve GUI01–40 as NOT TESTED; use R02–R05 acceptance contracts, prioritize UX14/15/17 and keep historical Final Lock distinct from current release qualification. No product authority.
 
 R01 consolidated reconciliation: docs/development/WO30_EVIDENCE_RECONCILIATION_R01_20261201.md. Current acceptance requires both GUI matrices and native evidence. 02/06/10 remain PARTIAL. Original 49 collector regression counted once in current 63; historical source pins retained. No automatic merge or approval.
+
+CsWinRT R01 candidate: docs/development/WO30_CSWINRT_CANDIDATE_R01_20261201.md. 64/64 known historical locations after advisory union, no promotion to HIGH; 32/32 lexical controls, one new unmatched candidate, no semantic or held-out accuracy. Reuse as a reference only; current QA unchanged, controlled A/B required.

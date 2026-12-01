@@ -53,7 +53,7 @@
   "fullProductCheckout": "NOT TESTED",
   "windowsQualification": "NOT TESTED",
   "witness": "DAYBREAK_DEFERRED",
-  "nextTask": "GPT-WO30-07-R01",
+  "nextTask": "GPT-WO30-07-R02",
   "updatedBy": "GPT",
   "note": "Refresh refs before each task. This is a snapshot, not authority to release.",
   "integrationBaseline": {
@@ -223,7 +223,35 @@
     "detectedPercent": 56.25,
     "execution": "JS_ISOLATE_EXACT_FUNCTION_TEXT_MATCH",
     "windowsAB": "NOT RUN",
-    "report": "docs/development/WO30_CSWINRT_SDK_AUDIT_20261130.md"
+    "report": "docs/development/WO30_CSWINRT_SDK_AUDIT_20261130.md",
+    "advisoryCandidate": {
+      "status": "COMPLETE",
+      "source": "74d62eaab3ce8e45fca5f0c35432b21c09e346ab",
+      "qa": "e61db33834770e42940f39ccb6c1714944925c0c",
+      "original": {
+        "HIGH": 26,
+        "REVIEW": 10,
+        "MISSED": 28
+      },
+      "candidate": {
+        "HIGH": 26,
+        "REVIEW": 38,
+        "MISSED": 0
+      },
+      "knownPositiveDetection": 64,
+      "knownPositiveTotal": 64,
+      "originalUnqualified": 2,
+      "additionalUnqualified": 1,
+      "controlPass": 32,
+      "controlTotal": 32,
+      "negativeControls": 21,
+      "positiveControls": 11,
+      "execution": "JS_ISOLATE_EXACT_BASELINE_TEXT",
+      "nodeReplay": "NOT RUN",
+      "windowsAB": "NOT RUN",
+      "integration": "PROPOSED",
+      "report": "docs/development/WO30_CSWINRT_CANDIDATE_R01_20261201.md"
+    }
   },
   "uiAudit": {
     "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
