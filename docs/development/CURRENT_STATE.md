@@ -4,7 +4,8 @@
 
 | 종류 | 고정 SHA | 의미 |
 |---|---|---|
-| main | [dbc374a69829fe6d3fd5fc78394d9a9763a4b407](https://github.com/scarlel96-design/PC-Care/tree/dbc374a69829fe6d3fd5fc78394d9a9763a4b407) | 공개 v51.0.4 계열 |
+| main (2026-12-01 조회) | [5e0875e06e617841d0f8854a2151d169cbbffb65](https://github.com/scarlel96-design/PC-Care/tree/5e0875e06e617841d0f8854a2151d169cbbffb65) | 기존 공개 기준 이후 채팅 기록 4개 경로 변경 |
+| 역사적 공개 기준선 | [dbc374a69829fe6d3fd5fc78394d9a9763a4b407](https://github.com/scarlel96-design/PC-Care/tree/dbc374a69829fe6d3fd5fc78394d9a9763a4b407) | 최초 비교 기준, 공개 v51.0.4 계열 |
 | Codex WO-29 | [f1d4e7a4872aca8d1114183840441d687a8b5c5e](https://github.com/scarlel96-design/PC-Care/tree/f1d4e7a4872aca8d1114183840441d687a8b5c5e) | 최종 보고서와 증거 커밋 |
 | WO-29 Windows 검증 소스 | [e638ca51ca0e12082df0d00dffb037a583e097c0](https://github.com/scarlel96-design/PC-Care/tree/e638ca51ca0e12082df0d00dffb037a583e097c0) | 실제 CI 검증 대상 |
 | GPT WO-30 최종 개선 | [e61db33834770e42940f39ccb6c1714944925c0c](https://github.com/scarlel96-design/PC-Care/tree/e61db33834770e42940f39ccb6c1714944925c0c) | 독립 QA 구현과 14개 결함 보완 |
@@ -130,3 +131,8 @@ GPT-WO30-08-R04 COMPLETE: nine selected product source pins, seven UX17 static r
 
 
 GPT-WO30-08-R05 COMPLETE: 17 selected source pins; 45/45 synthetic fixture PASS (four expected-invalid legacy cases); cumulative final R02–R05 152. GPT UI preparation R01–R05 closed; GUI01–40 NOT TESTED. Next READY GPT-WO30-10-R01 bounded evidence reconciliation. NO-GO/HOLD.
+
+## GPT-WO30-10-R01 실행 기록
+
+
+GPT-WO30-10-R01 COMPLETE (reconciliation only): 20/20 stored-record checks, 105 handoff delta paths at base, zero pairwise path overlap, 40 GUI NOT TESTED, final collector 63 and UI 152 recorded outcomes (not rerun). Parent 02/06/10 PARTIAL. Next READY GPT-WO30-07-R01 (28 missed historical CsWinRT coordinates; independent candidate only). NO-GO/HOLD.
