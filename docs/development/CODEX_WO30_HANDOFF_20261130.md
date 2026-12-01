@@ -34,3 +34,5 @@ R06 supplement: reuse the 49-case unchanged regression and 14 deterministic new 
 R01 UI supplement: UX11–18 and GUI33–40 in docs/development/WO30_UI_ACCESSIBILITY_R01_20261130.md. Cumulative 39/39 View XAML reviewed; actual GUI01–40 NOT TESTED. Prioritize UX14 mutation boundary, UX15 stale confirmation and UX17 diagnostic bundle privacy. Preserve all authority gates; do not claim runtime proof. Reuse prior UX01–10 and GUI01–32.
 
 R02 supplement: docs/development/WO30_AEGIS_OBSERVATION_R02_20261201.md. GUI36 observation must not provision, repair quorum, regenerate baseline, write policy/report, change global trust or request restore. Separate background authority. Use synthetic contract only as reference; do not treat it as authorization. Preserve existing authentication and data safety.
+
+R03 supplement: docs/development/WO30_REPAIR_CONSENT_R03_20261201.md. Reuse DG/TX; validate dry-run protocol before apply, target-bound consent, request correlation, unique operation IDs, truthful cancellation and verified terminal results. Preserve native helper defenses. GUI37–38 remain NOT TESTED.

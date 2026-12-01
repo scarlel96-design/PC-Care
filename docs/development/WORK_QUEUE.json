@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-12-01",
   "wo": "WO30",
-  "next": "GPT-WO30-08-R03",
+  "next": "GPT-WO30-08-R04",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -357,13 +357,28 @@
     {
       "id": "GPT-WO30-08-R03",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-08-R02"
       ],
       "continuationOf": "GPT-WO30-08",
       "goal": "UX15 복구 동의 대상 변경 및 UX16 작업 식별·취소 경계 정적 추적과 기존 진단/복구 계약 재사용. 독립 부정 fixture 준비.",
-      "acceptance": "기존 DG/복구 계약 중복 제거, 실제 소스 근거와 합성 검증 구분, 제품 변경·실행·승인 금지; docs/development/**."
+      "acceptance": "기존 DG/복구 계약 중복 제거, 실제 소스 근거와 합성 검증 구분, 제품 변경·실행·승인 금지; docs/development/**.",
+      "evidence": "docs/development/WO30_REPAIR_CONSENT_R03_20261201.md",
+      "remainingProductVerification": [
+        "UX15/16 native authorization and progress fixes; GUI37–38"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R04",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-08-R03"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX17 오류 번들의 개인정보 수집 경계 및 충돌 안전 staging 검토. 기존 공급망 검사기와 중복 제거, 합성 파일 기반 검증 계약.",
+      "acceptance": "실제 소스 근거 및 합성 시험, 실제 사용자 데이터·제품 변경·전송 금지. docs/development/**만 수정."
     }
   ]
 }

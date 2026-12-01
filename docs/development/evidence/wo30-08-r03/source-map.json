@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "source": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "sourcePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/RiskGatePage.xaml.cs",
+      "blob": "89efca960e287399745bb3eb51e942a9c5abe756"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/ViewModels/VerifiedRepairViewModel.cs",
+      "blob": "335d123f5e342f1df67fa41813a637e6459109a2"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/VerifiedRepairPage.xaml.cs",
+      "blob": "578dafefcf619d7c71432411566e21d52731b6e5"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/ViewModels/RepairWorkbenchViewModel.cs",
+      "blob": "d67d17fab95ca47a1696f02b14a424ec9b973f2f"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/OperationProgressHub.cs",
+      "blob": "8b828052cc0aeab9eca225515daf7aaba33351fd"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/ProgressHudPage.xaml.cs",
+      "blob": "3f5e1e106b89a49933c704df25ac602b2ecfd2ef"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+      "blob": "1c5b822e949ed64181c751ac6828f5a316a1ce64"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairHelperClient.cs",
+      "blob": "816b78cbde54cce97ed69ec3685f07b8c42ee023"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairExecutionAuditStore.cs",
+      "blob": "4ad087e3bb17566d843987de66b446407a15d6c0"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/ViewModels/ProgressHudViewModel.cs",
+      "blob": "4d35478b564b85044ad8350bcf337130b233eea0"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Models/OperationProgressEvent.cs",
+      "blob": "6a7bf0c74d8735a7f874084cf919464035d78138"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Models/OperationProgressSnapshot.cs",
+      "blob": "cbbc3679e0c556c237fbc6d589e41f97a7b5e078"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/AudioRepairPage.xaml.cs",
+      "blob": "c3888a78095bb98f4ca865c8e34ab8bf616cbdb6"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/DriverRepairPage.xaml.cs",
+      "blob": "a3c4cf75d10818c0fdcc65ea4f557c6050313d3c"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/AppNavigationService.cs",
+      "blob": "2bab6ae31e8caa12381ad0901c7fa7f295e7415b"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.RepairHelper/src/main.rs",
+      "blob": "665d6ef5cc107789c7cf05c9fa1fe517161357f1"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/ProgressHudPage.xaml",
+      "blob": "05e778a0436eb4884a810ccbdb33c19ae7536720"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RC01",
+      "priority": "P0 candidate",
+      "source": "RiskGatePage.xaml.cs:18–40; VerifiedRepairViewModel.cs:20–23,35–59; RepairWorkbenchViewModel.cs:18–37; RepairHelper main.rs:118–174",
+      "observation": "UI consent is a Boolean, not a target-bound receipt. Verified plan/target setters do not invalidate it. Rust helper retains action/target allowlist and risk check; no claim of bypass of those defenses. Driver/audio by-name routes redirect to UnifiedCare.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "RC02",
+      "priority": "P0 candidate",
+      "source": "RepairVerificationEngine.cs:22–49,105–114; RepairHelper main.rs:158–172",
+      "observation": "The engine requests apply whenever apply=true, without gating on dry-run response. Dry-run helper returns status dry-run, which BuildEvidence does not recognize as passed (only ok/planned). This is a protocol mismatch, not executed product reproduction.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "RC03",
+      "priority": "P1",
+      "source": "RepairHelperClient.cs:32–43,61–109; RepairVerificationEngine.cs:148–162",
+      "observation": "Existing pipe nonce and ACL must remain. Client checks nonce but no explicit response Id equality in this method; nonce mismatch preserves response fields. Apply evidence treats exit 0 as passed independently of response status. Require bound response and explicit recognized success; missing response or mismatch cannot prove result.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "RC04",
+      "priority": "P1",
+      "source": "RiskGatePage.xaml.cs:31–43; RepairWorkbenchViewModel.cs:28–41; RepairVerificationEngine.cs:19–20; RepairExecutionAuditStore.cs:15–24",
+      "observation": "Second-resolution operation IDs permit collisions for same action/area. Audit file uses second-resolution time and operation ID and File.WriteAllText, creating conditional overwrite risk. Per-request pipe/nonce GUIDs already exist; preserve them. Actual collision not reproduced.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "RC05",
+      "priority": "P1",
+      "source": "OperationProgressHub.cs:25–49,61–97; ProgressHudViewModel.cs:24–56; ProgressHudPage.xaml:13–32",
+      "observation": "Hub selects last appended event globally, not active operations per identity. Concurrent older completion may hide a newer running operation. Clear removes all events; callback outside lock and no sequence on snapshot permits stale presentation candidate. No runtime ordering reproduction.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "RC06",
+      "priority": "P1",
+      "source": "VerifiedRepairPage.xaml.cs:28–35; RiskGatePage.xaml.cs:32–40; RepairHelperClient.cs:47–72; RepairHelper main.rs:179–242",
+      "observation": "Pages pass CancellationToken.None while some progress events advertise cancel. Client cancellation/timeout controls pipe waits; no cancel acknowledgement from child shown. Rust kill_on_drop applies to supervised child on timeout, not proof that UI cancellation stops all effects. Preserve native timeout; distinguish request, ack and reconciliation.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "RC07",
+      "priority": "P1",
+      "source": "RepairVerificationEngine.cs:49–73,76–121,148–188",
+      "observation": "Audit completion always publishes Completed, even result failed/partial. Snapshot equality compares JSON including timestamp; generic app observations and nonempty log path are not target-specific postcondition proof. Distinguish completed logging from successful repair and actual observed effect.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    }
+  ],
+  "scope": "selected source sections; no product execution"
+}
