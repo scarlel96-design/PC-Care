@@ -36,3 +36,5 @@ R01 UI supplement: UX11–18 and GUI33–40 in docs/development/WO30_UI_ACCESSIB
 R02 supplement: docs/development/WO30_AEGIS_OBSERVATION_R02_20261201.md. GUI36 observation must not provision, repair quorum, regenerate baseline, write policy/report, change global trust or request restore. Separate background authority. Use synthetic contract only as reference; do not treat it as authorization. Preserve existing authentication and data safety.
 
 R03 supplement: docs/development/WO30_REPAIR_CONSENT_R03_20261201.md. Reuse DG/TX; validate dry-run protocol before apply, target-bound consent, request correlation, unique operation IDs, truthful cancellation and verified terminal results. Preserve native helper defenses. GUI37–38 remain NOT TESTED.
+
+R04 supplement: docs/development/WO30_ERROR_BUNDLE_R04_20261201.md. GUI39 requires explicit scope, structured projection, native identity, exclusive staging, no overwrite and separate sharing consent. Linux synthetic file reference only, no actual ZIP or Windows qualification. Preserve original data and existing authorization.

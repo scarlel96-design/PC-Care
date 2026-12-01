@@ -2,7 +2,7 @@
   "schema": 1,
   "asOf": "2026-12-01",
   "wo": "WO30",
-  "next": "GPT-WO30-08-R04",
+  "next": "GPT-WO30-08-R05",
   "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
   "items": [
     {
@@ -372,13 +372,28 @@
     {
       "id": "GPT-WO30-08-R04",
       "owner": "GPT",
-      "status": "READY",
+      "status": "COMPLETE",
       "dependsOn": [
         "GPT-WO30-08-R03"
       ],
       "continuationOf": "GPT-WO30-08",
       "goal": "UX17 오류 번들의 개인정보 수집 경계 및 충돌 안전 staging 검토. 기존 공급망 검사기와 중복 제거, 합성 파일 기반 검증 계약.",
-      "acceptance": "실제 소스 근거 및 합성 시험, 실제 사용자 데이터·제품 변경·전송 금지. docs/development/**만 수정."
+      "acceptance": "실제 소스 근거 및 합성 시험, 실제 사용자 데이터·제품 변경·전송 금지. docs/development/**만 수정.",
+      "evidence": "docs/development/WO30_ERROR_BUNDLE_R04_20261201.md",
+      "remainingProductVerification": [
+        "UX17 native privacy adapter, actual ZIP, staging, Windows GUI39"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R05",
+      "owner": "GPT",
+      "status": "READY",
+      "dependsOn": [
+        "GPT-WO30-08-R04"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX11/12/13/18 잔여 레이아웃·스캔 모드·버전 표시 구현 계약 및 제한된 독립 시험. 기존 GUI01–40 재사용, UI 준비 종결.",
+      "acceptance": "제품 코드 변경 금지, 실제 근거와 합성 시험 구분, 기존 UI·보안·출시 게이트 유지. docs/development/**만 수정."
     }
   ]
 }

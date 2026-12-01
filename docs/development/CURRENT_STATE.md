@@ -120,3 +120,8 @@ GPT-WO30-08-R02 COMPLETE: 13 selected source blob pins, 6 UX14 static refinement
 
 
 GPT-WO30-08-R03 COMPLETE: 17 selected source pins, seven UX15/16 static refinements, 46/46 synthetic sequence PASS, deterministic replay. Product native authorization and GUI37–38 NOT TESTED. Next READY GPT-WO30-08-R04 (UX17 bundle privacy/staging). NO-GO/HOLD.
+
+## GPT-WO30-08-R04 실행 기록
+
+
+GPT-WO30-08-R04 COMPLETE: nine selected product source pins, seven UX17 static refinements, 27/27 actual Linux synthetic file cases PASS; initial B23 classification failure corrected; deterministic replay. Native Windows, actual bundle ZIP and GUI39 NOT TESTED. Next READY GPT-WO30-08-R05 bounded remaining UI acceptance/closeout. NO-GO/HOLD.
