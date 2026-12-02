@@ -44,3 +44,6 @@ R05 UI preparation closeout: docs/development/WO30_UI_CLOSEOUT_R05_20261201.md. 
 R01 consolidated reconciliation: docs/development/WO30_EVIDENCE_RECONCILIATION_R01_20261201.md. Current acceptance requires both GUI matrices and native evidence. 02/06/10 remain PARTIAL. Original 49 collector regression counted once in current 63; historical source pins retained. No automatic merge or approval.
 
 CsWinRT R01 candidate: docs/development/WO30_CSWINRT_CANDIDATE_R01_20261201.md. 64/64 known historical locations after advisory union, no promotion to HIGH; 32/32 lexical controls, one new unmatched candidate, no semantic or held-out accuracy. Reuse as a reference only; current QA unchanged, controlled A/B required.
+
+
+CsWinRT R02: WO30_CSWINRT_ADVERSARIAL_R02_20261202.md. Reuse exact R01 advisory only; 32 original controls reexecuted, 28 new probes demonstrate limitations (6 match, 8 excess, 9 miss, 5 unresolved). Require project-aware semantic binding and independent compiled controls before integration. No HIGH promotion, no product or QA changes. SDK A/B remains NOT RUN.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "observedOn": "2026-12-01",
+  "observedOn": "2026-12-02",
   "repository": "scarlel96-design/PC-Care",
   "refs": {
     "main": {
@@ -53,8 +53,8 @@
   "fullProductCheckout": "NOT TESTED",
   "windowsQualification": "NOT TESTED",
   "witness": "DAYBREAK_DEFERRED",
-  "nextTask": "GPT-WO30-07-R02",
-  "updatedBy": "GPT",
+  "nextTask": "COD-WO30-B",
+  "updatedBy": "GPT-WO30-07-R02",
   "note": "Refresh refs before each task. This is a snapshot, not authority to release.",
   "integrationBaseline": {
     "productPathsComparedFromMain": 2123,
@@ -251,6 +251,27 @@
       "windowsAB": "NOT RUN",
       "integration": "PROPOSED",
       "report": "docs/development/WO30_CSWINRT_CANDIDATE_R01_20261201.md"
+    },
+    "adversarialReview": {
+      "status": "COMPLETE",
+      "candidateBlob": "da464256fdfa64a6d36636b8ff1056e2f241b37e",
+      "originalControlsPassed": 32,
+      "originalControlsTotal": 32,
+      "adversarialCases": 28,
+      "counts": {
+        "MATCH": 6,
+        "EXCESS": 8,
+        "MISS": 9,
+        "UNRESOLVED": 5
+      },
+      "deterministic": true,
+      "execution": "NODE_22_16_0",
+      "historical64": "STORED_RECORD_RECONCILED_NOT_RERUN",
+      "candidateChanged": false,
+      "semanticBinding": "NOT TESTED",
+      "windowsAB": "NOT RUN",
+      "integration": "ADVISORY_ONLY",
+      "report": "docs/development/WO30_CSWINRT_ADVERSARIAL_R02_20261202.md"
     }
   },
   "uiAudit": {
