@@ -1,0 +1,425 @@
+[
+  {
+    "id": "H01",
+    "label": "all synthetic prerequisites",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "REVIEW_ELIGIBLE",
+      "reasons": [],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H02",
+    "label": "null",
+    "input": null,
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "invalid record"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H03",
+    "label": "empty",
+    "input": {},
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "source",
+        "checkout",
+        "supply",
+        "qa",
+        "windows",
+        "av3",
+        "preservation",
+        "trust",
+        "evidence",
+        "approval"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H04",
+    "label": "stale source",
+    "input": {
+      "sourcePinned": false,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "source"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H05",
+    "label": "missing checkout",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": false,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "checkout"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H06",
+    "label": "partial supply",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": false,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "supply"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H07",
+    "label": "offline result",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": false,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "qa"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H08",
+    "label": "skipped checks",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 8,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "qa"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H09",
+    "label": "failures",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 1,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "qa"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H10",
+    "label": "no windows",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": false,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "windows"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H11",
+    "label": "unsafe flags",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": false,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "av3"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H12",
+    "label": "unknown overwritten",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": false,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "preservation"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H13",
+    "label": "untrusted publisher",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": false,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "trust"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H14",
+    "label": "no independent evidence",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": false,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "evidence"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H15",
+    "label": "no approval",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": false
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "approval"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H16",
+    "label": "string truthiness",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": 0,
+      "failures": 0,
+      "windows": "true",
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "windows"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  },
+  {
+    "id": "H17",
+    "label": "missing skip count",
+    "input": {
+      "sourcePinned": true,
+      "fullCheckout": true,
+      "supplyComplete": true,
+      "strictQA": true,
+      "skips": null,
+      "failures": 0,
+      "windows": true,
+      "flagsFalse": true,
+      "preservation": true,
+      "trust": true,
+      "independentEvidence": true,
+      "explicitApproval": true
+    },
+    "expected": {
+      "status": "BLOCKED",
+      "reasons": [
+        "qa"
+      ],
+      "merge": "HOLD",
+      "release": "NO-GO"
+    }
+  }
+]

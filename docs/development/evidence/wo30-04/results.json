@@ -1,0 +1,906 @@
+{
+  "schema": 1,
+  "refs": {
+    "main": "cfdd715faf33490118ebe91ebaa504c98119c1e8",
+    "product": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+    "qa": "e61db33834770e42940f39ccb6c1714944925c0c",
+    "handoff": "b7744d1577280d0ffb4a1c2f8191e70128f9e860",
+    "pr1": "5c1f2c5c9b7a291be65f3e07a041a802cda72a9a",
+    "pr2": "74d62eaab3ce8e45fca5f0c35432b21c09e346ab",
+    "pr3": "ea35084825747c640cf44622ba7d05f41104f69f",
+    "pr4": "8fb37eccef5a829b162fd34bdc3473ccc098a4f5",
+    "pr5": "b7744d1577280d0ffb4a1c2f8191e70128f9e860"
+  },
+  "execution": "JS isolate runCases(cases,classify)",
+  "nodeReplay": "NOT RUN",
+  "productExecution": "NOT TESTED",
+  "total": 59,
+  "pass": 59,
+  "fail": 0,
+  "skip": 0,
+  "counts": {
+    "NORMAL": 15,
+    "PROBLEM": 11,
+    "UNKNOWN": 33
+  },
+  "coverage": {
+    "startup": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "cache": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "storage": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "memory": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "cpu": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "service": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "update": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "network": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "driver": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ],
+    "audio": [
+      "NORMAL",
+      "PROBLEM",
+      "UNKNOWN"
+    ]
+  },
+  "results": [
+    {
+      "id": "G01",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G02",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G03",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G04",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G05",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G06",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G07",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G08",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G09",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G10",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G11",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G12",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G13",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G14",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G15",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G16",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G17",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G18",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G19",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G20",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G21",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G22",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G23",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G24",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G25",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G26",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G27",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G28",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G29",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G30",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G31",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G32",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G33",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G34",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G35",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G36",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G37",
+      "pass": true,
+      "actual": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "NORMAL",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G38",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G39",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "G40",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B01",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B02",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B03",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B04",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B05",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B06",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B07",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B08",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B09",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B10",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B11",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B12",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B13",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B14",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B15",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B16",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B17",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B18",
+      "pass": true,
+      "actual": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "UNKNOWN",
+        "review": "BLOCKED",
+        "canExecute": false
+      }
+    },
+    {
+      "id": "B19",
+      "pass": true,
+      "actual": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      },
+      "expected": {
+        "diagnosis": "PROBLEM",
+        "review": "REVIEW_ONLY",
+        "canExecute": false
+      }
+    }
+  ]
+}

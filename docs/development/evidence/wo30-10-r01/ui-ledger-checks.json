@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "base": "e1a9f41addcd53a53ea7653b5266bbfce0c32f54",
+  "execution": "JS_ISOLATE_RECORD_ASSERTIONS",
+  "sourceRecords": [
+    {
+      "path": "docs/development/evidence/wo30-08/inventory.json",
+      "blob": "27c61754012aa0b0e48742649b39bf07379209d6"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r01/inventory.json",
+      "blob": "dc4167be2b5f6b4264d091d704f83cefca3610ed"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08/gui-matrix.json",
+      "blob": "d4ea2723ddc68088e71d5b5d40792c6c9e27da78"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r01/gui-supplement.json",
+      "blob": "5882b99ee43dc87c3b4657e717ed33ca11bb6ce0"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r02/results.json",
+      "blob": "eef6cd5c952c4fe84fe257190ff38ad10ec680ca"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r03/results.json",
+      "blob": "2992c5de9a336c0b899505a3e6d4ed38261ec1ea"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r04/before.json",
+      "blob": "331e15b08ee14d06cdd06e433568bcc7d40bc371"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r04/results.json",
+      "blob": "037a66b9baa5aa1a839d5755300321705247fd06"
+    },
+    {
+      "path": "docs/development/evidence/wo30-08-r05/results.json",
+      "blob": "8e3296924f1690e8c2ea98d7c0fb3fcf1cd7f8b7"
+    },
+    {
+      "path": "docs/development/evidence/wo30-07/location-coverage.json",
+      "blob": "eda3c7bfaed2353ddc81fca50db2de7779883d70"
+    }
+  ],
+  "checks": [
+    {
+      "id": "E09",
+      "description": "UI disjoint scope",
+      "pass": true,
+      "details": {
+        "prior": 12,
+        "remaining": 27
+      }
+    },
+    {
+      "id": "E10",
+      "description": "UI contrast record",
+      "pass": true,
+      "details": {
+        "pairs": 14,
+        "below": 9
+      }
+    },
+    {
+      "id": "E11",
+      "description": "UI base and new findings",
+      "pass": true,
+      "details": {
+        "base": 10,
+        "new": 8
+      }
+    },
+    {
+      "id": "E12",
+      "description": "GUI IDs unique and all NOT TESTED",
+      "pass": true,
+      "details": {
+        "total": 40,
+        "executed": 0
+      }
+    },
+    {
+      "id": "E13",
+      "description": "Aegis fixture records",
+      "pass": true,
+      "details": 34
+    },
+    {
+      "id": "E14",
+      "description": "Repair fixture records",
+      "pass": true,
+      "details": 46
+    },
+    {
+      "id": "E15",
+      "description": "Bundle before/after and authority",
+      "pass": true,
+      "details": {
+        "initialFail": 1,
+        "final": 27
+      }
+    },
+    {
+      "id": "E16",
+      "description": "UI closeout fixtures and cumulative count",
+      "pass": true,
+      "details": {
+        "rounds": [
+          34,
+          46,
+          27,
+          45
+        ],
+        "total": 152
+      }
+    },
+    {
+      "id": "E17",
+      "description": "CsWinRT actual recorded coordinate coverage",
+      "pass": true,
+      "details": {
+        "HIGH": 26,
+        "REVIEW": 10,
+        "MISSED": 28
+      }
+    },
+    {
+      "id": "E18",
+      "description": "Parent work and release dispositions",
+      "pass": true,
+      "details": {
+        "partial": 3,
+        "release": "NO-GO",
+        "merge": "HOLD"
+      }
+    },
+    {
+      "id": "E19",
+      "description": "Continuation rows all complete",
+      "pass": true,
+      "details": {
+        "count": 11,
+        "missing": []
+      }
+    }
+  ],
+  "pass": 11,
+  "fail": 0,
+  "productExecution": "NOT TESTED"
+}

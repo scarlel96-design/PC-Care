@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "source": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "sourcePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/ErrorBundlePage.xaml",
+      "blob": "2eb7599065d342c195f57c14ab791358a95d378d"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/ErrorBundlePage.xaml.cs",
+      "blob": "f8be5ce65f0333aa5feab619b51ed3d3d9441fc1"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/ErrorBundleService.cs",
+      "blob": "eb1d6d7bbda968283e8acfd67960cc180d7e79ec"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Models/ErrorBundleItem.cs",
+      "blob": "a27c568b930a8bf2ad698afa6f5b3978aace72ef"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RuntimePaths.cs",
+      "blob": "453e87a4474dc35a8f6a5f990d174443194b1c11"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/CareReportWriter.cs",
+      "blob": "21658f5cc59b58fd77424b9c29e8b0060aa41392"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/CommercialReportWriter.cs",
+      "blob": "5771729a2422f277f43bc66bbba900844f9d1aed"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/CrashLogStore.cs",
+      "blob": "829b8d7dd992d2614475f69740a9a6799464af9c"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairExecutionAuditStore.cs",
+      "blob": "4ad087e3bb17566d843987de66b446407a15d6c0"
+    }
+  ],
+  "collector": {
+    "ref": "e3942dde21ca6e2b4c99647a05caaa542436380b",
+    "path": "docs/development/evidence/wo30-06-r05/collector.py",
+    "blob": "d29760be682c7e331778c2b08e96ca0de02c4760",
+    "reused": "boundary constraints only; not rerun"
+  },
+  "findings": [
+    {
+      "id": "EB01",
+      "priority": "P0 candidate",
+      "source": "ErrorBundleService.cs:42–48,97–106; ErrorBundlePage.xaml:7–28",
+      "observation": "MachineName, UserName and BaseDirectory explicitly enter environment output. No individual consent or redaction control in reviewed UI path. Local archive is not evidence of external transmission.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "EB02",
+      "priority": "P0 candidate",
+      "source": "ErrorBundleService.cs:42–46,71–94; CareReportWriter.cs:12–39; CommercialReportWriter.cs:23–55",
+      "observation": "Top-level app files and recursive Reports/RepairLogs copied by wildcard. Diagnostic producer can include full findings, paths and event text; specific real sensitive files and exact producer destination are unverified. Prefer structured allowlist, not arbitrary raw log scraping.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "EB03",
+      "priority": "P1",
+      "source": "ErrorBundleService.cs:11–24,42–48,61–68; RuntimePaths.cs:63–81; ErrorBundleItem.cs:3–7",
+      "observation": "Preview reports root existence, not exact members or sizes. It lists ErrorBundles and engine binaries without matching explicit copy logic; engine files may be copied only if in top-level app. Hardcoded legacy Desktop path can differ from resolved UserRoot; do not automatically expand scope.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "EB04",
+      "priority": "P0 candidate",
+      "source": "ErrorBundleService.cs:27–40,50–56",
+      "observation": "Second-resolution names plus recursive deletion of existing stage and removal of existing ZIP risk destruction of unrelated/preexisting contents. No observed actual collision. Require exclusive creation, no overwrite, owned stage identity and narrowly scoped cleanup.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "EB05",
+      "priority": "P0 candidate",
+      "source": "ErrorBundleService.cs:71–94",
+      "observation": "Path-based recursive enumeration and overwrite copy show no explicit reparse/hardlink/identity or bounded read policy at this layer. Actual Windows enumeration/link behavior, ACL and races not verified; do not assert successful escape.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "EB06",
+      "priority": "P1",
+      "source": "ErrorBundleService.cs:27–58,87–94; ErrorBundlePage.xaml.cs:23–34",
+      "observation": "No explicit per-file/total/count/time budget or finally cleanup in generation path; failure can leave stage or partial output. Synchronous event handler may block UI. Preserve evidence and do not delete unknown paths.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "EB07",
+      "priority": "P1",
+      "source": "ErrorBundleService.cs:8–9,55–58; ErrorBundlePage.xaml.cs:27–43; RuntimePaths.cs:63–81",
+      "observation": "Bundle saved under Desktop, no explicit upload call in reviewed path. Folder opening and creation do not imply transmission; sync/redirection and retention depend on environment. Use user-chosen destination, explicit export separate from sharing, no automatic transmission.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    }
+  ]
+}

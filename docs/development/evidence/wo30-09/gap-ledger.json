@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "entries": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "UpdateTransaction.cs / RecoveryReconciliation.cs / CareRollbackService.cs; WO30-05",
+      "existing": "Existing updater transaction and recovery checks; quarantine contract differs.",
+      "remaining": "Shared descriptor and trusted adapter; keep native journal; verify cancel/crash/unknown content.",
+      "reference": "WinUtil restore-point workflow; not equivalent to per-file recovery.",
+      "owner": "COD-WO30-B/A",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A02",
+      "priority": "P1",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "EtwCollector.cs 89f4e31477fa7fb3d0395532a90c359600b458c6; WO08_ETW_LOSS_ANALYSIS; WO10_INDEPENDENT_ACCURACY",
+      "existing": "ETW, bounded profiles, loss accounting and fallback exist; qualified CPU references 0/12 in historical WO10.",
+      "remaining": "Bounded flight-recorder extension only after independent WPA reference and lost-event accounting; measure overhead.",
+      "reference": "WPR/WPA; Process Lasso responsiveness as functional reference, not benchmark.",
+      "owner": "COD-WO30-B",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "classification": "CORRECT_EXISTING",
+      "evidence": "CareFindingQualityGate.cs 8f94a722759238c7b0cfd11a199b7c980dfb3004; WO30-03/04",
+      "existing": "Structured evidence partly present; DNS branch and natural-language criteria flagged; 59 synthetic cases not C# proof.",
+      "remaining": "Typed evidence, expiry, target-bound approval, dispatcher checks, actual golden references; no auto-action on unknown.",
+      "reference": "WinUtil explicit preset choices; BleachBit preview separation.",
+      "owner": "COD-WO30-B",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "classification": "QUALIFY_AND_EXTEND",
+      "evidence": "SignedPackage.cs / BuildPublisherTrust.cs / WO30-06",
+      "existing": "Authenticated v2 package implementation exists, production pins empty; v1 build and staging concerns.",
+      "remaining": "Actual artifact inspection, locks/SBOM, provenance, v2 issuance, rotation/revocation; keep trust fail closed.",
+      "reference": "TUF specification; no compliance assertion.",
+      "owner": "COD-WO30-A/E",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A05",
+      "priority": "P1",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "tools/SmartPerformanceDoctor.VaultRecovery/Program.cs cf979b9f87b611ebf9cc9eba15738346fd07be63; WO29_REBOOT_VAULT_EXTRACTION",
+      "existing": "Existing standalone standard-user read-only export for lab v4/v5; 33 reopen checks x 4 synthetic files historical; not reboot.",
+      "remaining": "Separate credential recovery from data recovery, verify extraction and backup generations; keep AV3 false.",
+      "reference": "Cryptomator recovery key and VeraCrypt header recovery are different formats and semantics.",
+      "owner": "COD-WO30-C",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A06",
+      "priority": "P1",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "StorageInventory.cs 66948aa8fda5ff386092231d00792385d971ba89; WO17_STORAGE_INVENTORY",
+      "existing": "Read-only UserTemp/isolated inventory, 512 entry budget, exact identity, preview and missing reasons exist.",
+      "remaining": "USN incremental candidate with journal continuity/overflow fallback; do not claim no USN elsewhere from selected search; revalidate identity; no production cleanup activation.",
+      "reference": "WizTree MFT reading and Windows USN API; no speed comparison.",
+      "owner": "COD-WO30-B",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A07",
+      "priority": "P1",
+      "classification": "QUALIFY_EXPERIMENT",
+      "evidence": "WO29_HISTORY_ALLOCATION; HISTORY_ALLOCATION_RESULT.json d13730adec87ec42407f2a32717ba207fea5a1c7",
+      "existing": "Isolated buffer reuse not selected in production; all 84 selected medians match; timing varies.",
+      "remaining": "Repeat strict ACL and realistic hardware trials; preserve all native identity checks; no speed gate from historical medians.",
+      "reference": "WPR/WPA and Process Lasso measurement goals only.",
+      "owner": "COD-WO30-D",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A08",
+      "priority": "P1",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "DriverAudioSystemRepairIntelligenceService.cs f9819230d1e44ca906056761af8c39e67058c1d7; WO10",
+      "existing": "PnP, driver and endpoint/service repair plans already present; DPC/ISR reference qualification remains absent.",
+      "remaining": "Correlate actual playback and latency, verify pre/post and safe rollback, no age-only driver replacement.",
+      "reference": "CCleaner Driver Updater provides functional comparison; no vendor superiority.",
+      "owner": "COD-WO30-B",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A09",
+      "priority": "P1",
+      "classification": "QUALIFY_EXISTING",
+      "evidence": "SecureDeleteCenterPage.xaml / DevicePurgeCenterPage.xaml.cs 5e062eac776b6e62ae68cb2ad54102198c8887b0; WO30-08",
+      "existing": "File Clear and separate device analysis/approval paths exist; product media assurance unqualified.",
+      "remaining": "Evidence must specify scope, device, method, verification failures and uncertainty; use synthetic or approved isolated media; no expanded executor scope.",
+      "reference": "SDelete scope limitations, NIST 800-88r2, ShredOS, Blancco verification.",
+      "owner": "COD-WO30-A/B",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A10",
+      "priority": "P2",
+      "classification": "EXTEND_EXISTING_DEFER",
+      "evidence": "EmbeddedLocalAiEngine.cs 9affb3caaaa5cee3699220e0b7fd977be2ef44f6; OpenSourceLlmInferenceService.cs b864f4843427debc4824d2bb2cea9b58bd24e9ee",
+      "existing": "Embedded keyword heuristic already produces summaries and fixed confidence, inference service delegates to embedded implementation; not proof of model inference.",
+      "remaining": "Label as heuristic, handle negation/missing data, calibrate or remove numerical confidence; optional LLM explanation only after P0; no execution authority.",
+      "reference": "No third-party runtime/model adoption in this task.",
+      "owner": "separate approval",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A11",
+      "priority": "P1",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "ModuleRegistry.cs 199d1c89c6a89dfe500589abd4e14b95b1d448a0; DiagnosticLifecycle.cs 84f8d73beda9745dcdc045853e6cbc482a07bf80",
+      "existing": "Module descriptors and diagnostic leases/cancel/complete exist; general isolation/resource lifecycle not demonstrated.",
+      "remaining": "Extend existing registry with bounded lifecycle contract; no duplicate plugin engine; test ownership/cleanup.",
+      "reference": "PowerToys historical module interface; current header fetch failed, retain prior pinned license evidence.",
+      "owner": "COD-WO30-B",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    },
+    {
+      "id": "A12",
+      "priority": "P1",
+      "classification": "EXTEND_EXISTING",
+      "evidence": "MacDesignTokens.xaml / PccDesignSystem.xaml / AnimationDirector.cs; WO30-08",
+      "existing": "Existing design tokens and progress smoothing; 9/14 color pair candidates, 32 GUI cases unrun.",
+      "remaining": "One semantic theme/motion policy, truthful statuses, keyboard/focus/DPI; preserve safety and current design.",
+      "reference": "Microsoft PC Manager and CCleaner health check as public workflow references; no rendered comparison.",
+      "owner": "COD-WO30-C",
+      "status": "PROPOSED; NOT PRODUCT APPROVAL"
+    }
+  ]
+}

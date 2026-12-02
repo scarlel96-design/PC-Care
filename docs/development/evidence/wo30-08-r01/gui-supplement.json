@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "extends": "docs/development/evidence/wo30-08/gui-matrix.json",
+  "status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "GUI33",
+      "finding": "UX11",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Resize SecurityCenter below and above 760 DIP; expand advanced tools; use Tab and Shift+Tab.",
+      "acceptance": "Four unique visible grid cells in both layouts; keyboard reaches each once; no action from overlap.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI34",
+      "finding": "UX12",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Open AdvancedCenter in each mode; inspect all rows and controls at narrow width.",
+      "acceptance": "Allocate rows for every pair; verify Basic/Advanced/Developer layout and keyboard reachability.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI35",
+      "finding": "UX13",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Select each scan mode; compare scanner IDs and displayed scope; record measured duration.",
+      "acceptance": "Expose distinct verified modes or truthful labels; no unmeasured duration guarantee; preserve read-only behavior.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI36",
+      "finding": "UX14",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Open protection page and refresh in mock/isolated environment; monitor mutation calls; check trust-blocked state.",
+      "acceptance": "Separate observation from explicit authorized mutation; verify constructor and refresh have no unintended writes in supported modes; preserve trust and original data.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI37",
+      "finding": "UX15",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Preview plan A/target A, then select B or edit target; verify stale confirmation invalidated using mock helper.",
+      "acceptance": "Invalidate approval on action/target/plan change; require fresh target-bound evidence and trusted helper gate; mock-only tests until qualified.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI38",
+      "finding": "UX16",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Double-click and cancel mocked repair requests; compare operation IDs and actual cancel support.",
+      "acceptance": "Unique operation identity, truthful cancellation capability and duplicate-click behavior; establish route before testing; no production action.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI39",
+      "finding": "UX17",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Create synthetic bundle containing identifiers and synthetic secret markers; review inventory and redaction; do not transmit.",
+      "acceptance": "Allowlisted preview with explicit exclusions/redaction and collision-safe staging; synthetic data only; no external transmission.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI40",
+      "finding": "UX18",
+      "environment": "qualified isolated Windows guest; synthetic/mock data; no unsafe mutation",
+      "procedure": "Open reachable FinalLock and dashboard alias; compare visible versions with exact build metadata.",
+      "acceptance": "Use actual build metadata or mark historical; do not imply gate completion; verify reachable pages and avoid altering unused aliases blindly.",
+      "status": "NOT TESTED"
+    }
+  ]
+}

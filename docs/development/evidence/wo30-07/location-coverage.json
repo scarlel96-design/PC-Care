@@ -1,0 +1,1442 @@
+{
+  "schema": 1,
+  "failedRef": "74d62eaab3ce8e45fca5f0c35432b21c09e346ab",
+  "scannerRef": "e61db33834770e42940f39ccb6c1714944925c0c",
+  "scannerBlob": "324b6a69733228789cb9b00160d8054f343c9889",
+  "execution": "Exact source text match for all 10 functions and 3 regex constants, then JavaScript isolate execution of scanCSharp; no Node CLI execution",
+  "checks": [
+    {
+      "name": "space",
+      "exact": true
+    },
+    {
+      "name": "maskCSharpText",
+      "exact": true
+    },
+    {
+      "name": "afterSpace",
+      "exact": true
+    },
+    {
+      "name": "closePair",
+      "exact": true
+    },
+    {
+      "name": "splitTopLevel",
+      "exact": true
+    },
+    {
+      "name": "lineColumn",
+      "exact": true
+    },
+    {
+      "name": "createDiagnostic",
+      "exact": true
+    },
+    {
+      "name": "interfaceTypeName",
+      "exact": true
+    },
+    {
+      "name": "detectMethodSignatures",
+      "exact": true
+    },
+    {
+      "name": "scanCSharp",
+      "exact": true
+    }
+  ],
+  "constants": [
+    {
+      "s": "const IFACE = /\\b(IReadOnlyList|IReadOnlyCollection|IEnumerable|ICollection|IList)\\s*</g;",
+      "exact": true
+    },
+    {
+      "s": "const FUNC = /\\b([A-Za-z_]\\w*)\\s*\\(/g;",
+      "exact": true
+    },
+    {
+      "s": "const NAME = /^[A-Za-z_]\\w*/;",
+      "exact": true
+    }
+  ],
+  "counts": {
+    "HIGH": 26,
+    "REVIEW": 10,
+    "MISSED": 28,
+    "sourceBracket": 64
+  },
+  "files": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+      "blob": "f19392bc529db51788587dae9248812e70fde92e",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 12,
+          "column": 5,
+          "type": "System.Collections.Generic.IEnumerable<SmartPerformanceDoctor.App.Platform.ProductFeatureDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 12,
+              "column": 5,
+              "rule": "INTERFACE_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 14,
+          "column": 26,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "SearchTerms: [\"상태\", \"점수\", \"권장\"]),",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 14,
+              "column": 26,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 16,
+          "column": 79,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "InstallFeatureId: InstallFeatureIds.CoreDiagnostics, SearchTerms: [\"점검\", \"정리\", \"속도\", \"드라이버\", \"오디오\"]),",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 16,
+              "column": 79,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 18,
+          "column": 26,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "SearchTerms: [\"금고\", \"암호화\", \"보안 삭제\"]),",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 18,
+              "column": 26,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 20,
+          "column": 75,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "InstallFeatureId: InstallFeatureIds.ReportAudit, SearchTerms: [\"보고서\", \"로그\", \"복구\", \"되돌리기\"]),",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 20,
+              "column": 75,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 22,
+          "column": 26,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "SearchTerms: [\"업데이트\", \"시작\", \"백그라운드\"])",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 22,
+              "column": 26,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 26,
+          "column": 5,
+          "type": "System.Collections.Generic.IEnumerable<SmartPerformanceDoctor.App.Platform.EngineDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 26,
+              "column": 5,
+              "rule": "INTERFACE_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 28,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"시스템 스냅샷\", \"이벤트 상관 분석\", \"JSON Lines 스트리밍\"], RunsOutOfProcess: true),",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 30,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"지식 팩\", \"원인 후보 점수화\", \"복구 순서 추천\"]),",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 32,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"릴리즈 확인\", \"무결성 검증\", \"보류 업데이트 적용\"], RequiresElevation: true, RunsOutOfProcess: true)",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 42,
+          "column": 5,
+          "type": "System.Collections.Generic.IEnumerable<SmartPerformanceDoctor.App.Platform.ProductFeatureDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 42,
+              "column": 5,
+              "rule": "INTERFACE_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 52,
+          "column": 5,
+          "type": "System.Collections.Generic.IEnumerable<SmartPerformanceDoctor.App.Platform.EngineDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 52,
+              "column": 5,
+              "rule": "INTERFACE_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 54,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"정크·캐시\", \"개인정보 흔적\", \"바로가기\", \"레지스트리\", \"시작 프로그램\"], RequiresElevation: true),",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 56,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"ConfigManager\", \"Kernel-PnP\", \"오디오 엔드포인트\", \"서비스 상태\"])",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 66,
+          "column": 5,
+          "type": "System.Collections.Generic.IEnumerable<SmartPerformanceDoctor.App.Platform.ProductFeatureDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 66,
+              "column": 5,
+              "rule": "INTERFACE_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 72,
+          "column": 26,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "SearchTerms: [\"purge\", \"장치 삭제\", \"nvme\", \"sanitize\", \"디스크 검증\"])",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 72,
+              "column": 26,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 76,
+          "column": 5,
+          "type": "System.Collections.Generic.IEnumerable<SmartPerformanceDoctor.App.Platform.EngineDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+              "line": 76,
+              "column": 5,
+              "rule": "INTERFACE_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 78,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"Argon2id 키 파생\", \"인증 암호화\", \"복구 코드\", \"자동 잠금\"]),",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 80,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"Dry-run\", \"저장 장치 감지\", \"다중 패스 삭제\"], RequiresElevation: true),",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 82,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"실행 파일 무결성\", \"복구 미러\", \"시작 실패 복구\"], RequiresElevation: true, RunsOutOfProcess: true)",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 12,
+          "column": 5,
+          "rule": "INTERFACE_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 14,
+          "column": 26,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 16,
+          "column": 79,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 18,
+          "column": 26,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 20,
+          "column": 75,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 22,
+          "column": 26,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 26,
+          "column": 5,
+          "rule": "INTERFACE_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 42,
+          "column": 5,
+          "rule": "INTERFACE_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 52,
+          "column": 5,
+          "rule": "INTERFACE_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 66,
+          "column": 5,
+          "rule": "INTERFACE_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 72,
+          "column": 26,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 76,
+          "column": 5,
+          "rule": "INTERFACE_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+      "blob": "2faca8a4a5de22bfd477ff9d587deb3ce44aad9c",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+          "line": 74,
+          "column": 28,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "Findings = [\"mirror-layout-unavailable\"],",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+          "line": 195,
+          "column": 24,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "Findings = [reason],",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/PrecisionScanService.cs",
+      "blob": "8b2e7e8ce6dd96b358b89ad7a13ea72cda5a6090",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Commercial/PrecisionScanService.cs",
+          "line": 201,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.Commercial.DiagnosticSignal>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/StoragePurgeReadiness.cs",
+      "blob": "112d192feb6024840213538a0bff7351daff891a",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Commercial/StoragePurgeReadiness.cs",
+          "line": 85,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/DashboardIntelligenceService.cs",
+      "blob": "924afc016b68324e4ee24ebad2e2406b080d7892",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DashboardIntelligenceService.cs",
+          "line": 112,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.DashboardAction>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/DashboardIntelligenceService.cs",
+              "line": 112,
+              "column": 5,
+              "rule": "INTERFACE_METHOD_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DashboardIntelligenceService.cs",
+          "line": 112,
+          "column": 5,
+          "rule": "INTERFACE_METHOD_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/DashboardMetricCatalog.cs",
+      "blob": "aad0aa62ce4d920983618ee983f7f5003cb50ded",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DashboardMetricCatalog.cs",
+          "line": 8,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.DashboardMetricCard>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/DashboardMetricCatalog.cs",
+              "line": 8,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DashboardMetricCatalog.cs",
+          "line": 8,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+      "blob": "f9819230d1e44ca906056761af8c39e67058c1d7",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 10,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.IntelligentRepairPlan>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+              "line": 10,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 21,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 28,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 43,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 50,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 65,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 72,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 87,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 94,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 110,
+          "column": 13,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 10,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+      "blob": "8fe998b47f9a040426f551a357f519deeb6cbfb7",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+          "line": 226,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.Contracts.RootCauseCandidate>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+          "line": 283,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.Contracts.RootCauseCandidate>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+          "line": 295,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.Contracts.ActionPlanItem>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/ErrorBundleService.cs",
+      "blob": "eb1d6d7bbda968283e8acfd67960cc180d7e79ec",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/ErrorBundleService.cs",
+          "line": 17,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.ErrorBundleItem>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/ErrorBundleService.cs",
+              "line": 17,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/ErrorBundleService.cs",
+          "line": 17,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+      "blob": "c84ef2bd783e7c4bd9441ffe2af68b9f37a5d30e",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+          "line": 85,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+              "line": 85,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+          "line": 102,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+              "line": 102,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+          "line": 85,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+          "line": 102,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Installation/InstalledFeaturesService.cs",
+      "blob": "59632a05f992b4ba35ef43a377d33e5707097d2d",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Installation/InstalledFeaturesService.cs",
+          "line": 101,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/Installation/InstalledFeaturesService.cs",
+              "line": 101,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Installation/InstalledFeaturesService.cs",
+          "line": 101,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/MacIconCatalog.cs",
+      "blob": "5ca4b09b0ada8b9245b71e07bc00fc07090f6c84",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/MacIconCatalog.cs",
+          "line": 10,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.MacNavigationItem>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/MacIconCatalog.cs",
+              "line": 10,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/MacIconCatalog.cs",
+          "line": 10,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+      "blob": "ec38f986283ca3bdae68df32877ee4ac088c351e",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+          "line": 8,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.RepairActionDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+              "line": 8,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+          "line": 51,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.RepairActionDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+              "line": 51,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+          "line": 104,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.RepairActionDescriptor>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+              "line": 104,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+          "line": 8,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+          "line": 51,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+          "line": 104,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairHelperE2EGateService.cs",
+      "blob": "16b9ea7a6b8618aa07ec9453f5bccd33c6c6cc8a",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairHelperE2EGateService.cs",
+          "line": 63,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<(string Area, string Action, string Target)>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairHelperE2EGateService.cs",
+              "line": 63,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairHelperE2EGateService.cs",
+          "line": 63,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+      "blob": "1c5b822e949ed64181c751ac6828f5a316a1ce64",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 199,
+          "column": 20,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "return [\"보고서와 복구 로그를 보관하세요.\", \"동일 증상이 재발하면 같은 PlanId로 비교하세요.\"];",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+              "line": 199,
+              "column": 20,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 204,
+          "column": 20,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "return [\"오디오 장치 재스캔을 실행하세요.\", \"Bluetooth 오디오라면 장치 제거 없이 재페어링/서비스 재시작을 우선하세요.\", \"복구 로그와 이벤트 로그를 오류 번들로 묶으세요.\"];",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+              "line": 204,
+              "column": 20,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 209,
+          "column": 20,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "return [\"문제 장치 InstanceId를 확인하세요.\", \"pnputil_scan_devices 후 문제 장치 수 변화를 확인하세요.\", \"장치 재시작은 정확한 InstanceId로만 수행하세요.\"];",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+              "line": 209,
+              "column": 20,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 212,
+          "column": 16,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "return [\"DISM CheckHealth → ScanHealth → RestoreHealth 순서로 진행하세요.\", \"SFC verifyonly 후 scannow를 판단하세요.\", \"DISM 63% 정체 시 heartbeat log를 확인하세요.\"];",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+              "line": 212,
+              "column": 16,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 199,
+          "column": 20,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 204,
+          "column": 20,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 209,
+          "column": 20,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+          "line": 212,
+          "column": 16,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageInventory.cs",
+      "blob": "66948aa8fda5ff386092231d00792385d971ba89",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageInventory.cs",
+          "line": 172,
+          "column": 68,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "return new(selected.Count, 0, 0, null, 0, 0, false, 0, [\"중복 선택 또는 예산 초과\"], \"Blocked\");",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageInventory.cs",
+          "line": 36,
+          "column": 66,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+      "blob": "d1f6fe55714fff3848ed9325907588524fc8a3df",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+          "line": 85,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Services.SystemCare.CleanupProvider>",
+          "character": "[",
+          "sourceLine": "[new(\"UserTemp\",System.IO.Path.GetTempPath(),\"임시 경로 후보입니다. 사용자 자료와 사용 중인 파일을 별도로 확인해야 합니다.\")];",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+              "line": 85,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_EXPRESSION_BODY",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+          "line": 44,
+          "column": 20,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "REVIEW"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+          "line": 85,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_EXPRESSION_BODY",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+      "blob": "dda9302d4d64c9f0d5463cd8b73caed87a8de8da",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+          "line": 14,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.SystemCare.CareModuleInfo>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+              "line": 14,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+          "line": 27,
+          "column": 5,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.SystemCare.CareScanTaskDefinition>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+              "line": 27,
+              "column": 5,
+              "rule": "INTERFACE_PROPERTY_INITIALIZER",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+          "line": 1042,
+          "column": 9,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.App.Models.SystemCare.CareFinding>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+              "line": 1042,
+              "column": 9,
+              "rule": "INTERFACE_METHOD_RETURN",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+          "line": 14,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+          "line": 27,
+          "column": 5,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+          "line": 1042,
+          "column": 9,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemStabilityProbe.cs",
+      "blob": "75901ea8e92b17c0d7da342c40e8604363e02126",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemStabilityProbe.cs",
+          "line": 190,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<SmartPerformanceDoctor.Contracts.ActionPlanItem>",
+          "character": "[",
+          "sourceLine": "[",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+      "blob": "61227dd4b629900bb66971cedc65026b1794aa46",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+          "line": 38,
+          "column": 29,
+          "type": "System.Collections.Generic.IEnumerable<(string label, string target)>",
+          "character": "[",
+          "sourceLine": "AddSection(\"고급 도구\", [",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+              "line": 38,
+              "column": 29,
+              "rule": "INTERFACE_CALL_ARGUMENT",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+          "line": 45,
+          "column": 29,
+          "type": "System.Collections.Generic.IEnumerable<(string label, string target)>",
+          "character": "[",
+          "sourceLine": "AddSection(\"상태·로그\", [",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+              "line": 45,
+              "column": 29,
+              "rule": "INTERFACE_CALL_ARGUMENT",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+          "line": 56,
+          "column": 31,
+          "type": "System.Collections.Generic.IEnumerable<(string label, string target)>",
+          "character": "[",
+          "sourceLine": "AddSection(\"개발자\", [",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+              "line": 56,
+              "column": 31,
+              "rule": "INTERFACE_CALL_ARGUMENT",
+              "confidence": "HIGH"
+            }
+          ],
+          "classification": "HIGH"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+          "line": 38,
+          "column": 29,
+          "rule": "INTERFACE_CALL_ARGUMENT",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+          "line": 45,
+          "column": 29,
+          "rule": "INTERFACE_CALL_ARGUMENT",
+          "confidence": "HIGH"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+          "line": 56,
+          "column": 31,
+          "rule": "INTERFACE_CALL_ARGUMENT",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/SecureDeleteCenterPage.xaml.cs",
+      "blob": "55b249cfac6b8e5dd641a3c1614c0343ba0613c2",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/SecureDeleteCenterPage.xaml.cs",
+          "line": 69,
+          "column": 17,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\"*\"]);",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs",
+      "blob": "c19e103f2a92c8a8e0e633a71470bcb15fcb8c8f",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs",
+          "line": 502,
+          "column": 89,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "new PickerRequest(\"VaultFile\", \"금고에 넣을 파일 선택\", \"파일 넣기\", FileTypeFilter: [\"*\"]));",
+          "findings": [
+            {
+              "path": "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs",
+              "line": 502,
+              "column": 89,
+              "rule": "NAMED_ARGUMENT_REVIEW",
+              "confidence": "REVIEW"
+            }
+          ],
+          "classification": "REVIEW"
+        }
+      ],
+      "scannerFindings": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs",
+          "line": 502,
+          "column": 89,
+          "rule": "NAMED_ARGUMENT_REVIEW",
+          "confidence": "REVIEW"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/UpdateStatusPage.xaml.cs",
+      "blob": "0c001618a9d7e94c2477a9b3c5ee931e14c64bd4",
+      "rows": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/UpdateStatusPage.xaml.cs",
+          "line": 137,
+          "column": 21,
+          "type": "System.Collections.Generic.IReadOnlyList<string>",
+          "character": "[",
+          "sourceLine": "[\".spdup\", \".zip\"]));",
+          "findings": [],
+          "classification": "MISSED"
+        }
+      ],
+      "scannerFindings": []
+    }
+  ]
+}

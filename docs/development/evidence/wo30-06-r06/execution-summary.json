@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "base": "a438ac78db86d7c7ef5da3cc0d4953a05b4ff39a",
+  "environment": "Linux 6.18.57 x86_64 glibc2.41; Python 3.13.5",
+  "originalBlobs": {
+    "collector": "e072806b1d79b827c2240cf6dc6e7b0a63adf753",
+    "test": "82f6301f22cc3f722128e66d1e0a2d545f4f493a"
+  },
+  "candidateBlobs": {
+    "collector": "d29760be682c7e331778c2b08e96ca0de02c4760",
+    "test": "d249962e93bd1c9117e558f1b221be553bea5fa6"
+  },
+  "runs": [
+    {
+      "name": "original regression",
+      "exit": 0,
+      "pass": 49,
+      "fail": 0
+    },
+    {
+      "name": "independent before",
+      "exit": 1,
+      "pass": 8,
+      "fail": 6,
+      "failed": [
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R13"
+      ],
+      "sha256": "acb4c3470557ff914de0ad3f830e7ddf8d4ed88fe39ca3162fe34910b1305f10"
+    },
+    {
+      "name": "candidate regression",
+      "exit": 0,
+      "pass": 49,
+      "fail": 0,
+      "sha256": "51197b662c4d7374c97dd6535b95b494fa399c2722dd151f9f55ed9ca427245f"
+    },
+    {
+      "name": "independent after",
+      "exit": 0,
+      "pass": 14,
+      "fail": 0,
+      "sha256": "84562fa587dee22c725e227333b49b1f10d9048e39328eb1749bc70cee37e8f0"
+    },
+    {
+      "name": "cmp after/replay",
+      "exit": 0
+    }
+  ],
+  "rawResults": "Local only; hashes are not authenticated provenance",
+  "authority": "No execution or publication authority",
+  "production": "NOT TESTED"
+}

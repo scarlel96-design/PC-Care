@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "NOT RUN",
+  "owner": "qualified-Windows-owner",
+  "sourceSha": "74d62eaab3ce8e45fca5f0c35432b21c09e346ab",
+  "sourceComparison": {
+    "tested": "e638ca51ca0e12082df0d00dffb037a583e097c0",
+    "product": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+    "srcBlobPaths": 785,
+    "identical": true
+  },
+  "design": {
+    "order": [
+      "10.0.402",
+      "10.0.404",
+      "10.0.404",
+      "10.0.402"
+    ],
+    "cleanWorkspacePerTrial": true,
+    "sameWindowsImage": true,
+    "independentPackageCachePerTrial": true,
+    "approvedIdenticalPackageMaterials": true,
+    "holdIfGraphDiffers": true,
+    "globalJsonRollForward": "disable",
+    "noAnalyzerSuppression": true
+  },
+  "commands": [
+    "git rev-parse HEAD",
+    "git status --porcelain",
+    "dotnet --version",
+    "dotnet --info",
+    "dotnet --list-sdks",
+    "dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64 -bl:restore.binlog",
+    "dotnet build SmartPerformanceDoctor.sln -c Release -p:Platform=x64 --no-restore -m:1 -v:minimal -bl:build.binlog"
+  ],
+  "requiredEvidence": [
+    "Exact source tree and generated global.json",
+    "Runner image and Windows SDK, .NET SDK executable/compiler identities",
+    "Actual project.assets.json dependency graph including TFM/RID, package and analyzer byte hashes; exclude only documented path differences",
+    "Effective MSBuild properties and analyzer/compiler invocations from binlog; protect sensitive environment fields",
+    "Restore/build command and exit code, complete diagnostic set and normalized paths/line/column",
+    "Raw log hashes, package source configuration, generated source hashes, timing, clean workspace confirmation"
+  ],
+  "interpretation": {
+    "bothPass": "Historical failure not reproduced",
+    "bothFail": "SDK-only explanation not established",
+    "repeatableApassBfailSameMaterials": "Supports SDK/toolchain-dependent compatibility difference; isolate compiler or generator before assigning cause",
+    "restoreOrMaterialsDiffer": "Confounded; do not conclude causation",
+    "mixed": "Inconclusive; investigate repeatability"
+  },
+  "postFix": [
+    "Separate approved product branch; narrowly correct actual target type semantics",
+    "No API contract, ordering, mutability, null/empty or safety regression",
+    "Build both pinned SDKs, run all relevant product and SecurityLab tests, retain historic tests and gates",
+    "Report actual evidence; keep Phase 1 NO-GO until independent approval"
+  ]
+}

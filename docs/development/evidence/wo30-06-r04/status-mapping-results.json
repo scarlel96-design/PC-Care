@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "qaSha": "e61db33834770e42940f39ccb6c1714944925c0c",
+  "sourceBlob": "cd7d985676489c5214203a2f503530fcf0331899",
+  "sourceLines": "112–132",
+  "exactFunctionMatch": true,
+  "execution": "JS_ISOLATE",
+  "pass": 16,
+  "fail": 0,
+  "skip": 0,
+  "cases": [
+    {
+      "id": "M01",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "REVIEW_ELIGIBLE"
+      },
+      "expected": "ERROR"
+    },
+    {
+      "id": "M02",
+      "checkId": "artifact-record-review",
+      "exitCode": 1,
+      "payload": {
+        "status": "BLOCKED"
+      },
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "M03",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "BLOCKED"
+      },
+      "expected": "ERROR"
+    },
+    {
+      "id": "M04",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "REVIEW"
+      },
+      "expected": "WARN"
+    },
+    {
+      "id": "M05",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "PARTIAL"
+      },
+      "expected": "WARN"
+    },
+    {
+      "id": "M06",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "NOT_TESTED"
+      },
+      "expected": "WARN"
+    },
+    {
+      "id": "M07",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "PASS"
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "M08",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "COMPLETE"
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "M09",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "MATCH"
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "M10",
+      "checkId": "artifact-record-review",
+      "exitCode": 1,
+      "payload": {
+        "status": "PASS"
+      },
+      "expected": "ERROR"
+    },
+    {
+      "id": "M11",
+      "checkId": "artifact-record-review",
+      "exitCode": 2,
+      "payload": {
+        "status": "ERROR"
+      },
+      "expected": "ERROR"
+    },
+    {
+      "id": "M12",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": null,
+      "expected": "ERROR"
+    },
+    {
+      "id": "M13",
+      "checkId": "premerge-readiness",
+      "exitCode": 0,
+      "payload": {
+        "status": "PASS"
+      },
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "M14",
+      "checkId": "premerge-readiness",
+      "exitCode": 1,
+      "payload": {
+        "status": "BLOCKED"
+      },
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "M15",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "NO-GO"
+      },
+      "expected": "ERROR"
+    },
+    {
+      "id": "M16",
+      "checkId": "artifact-record-review",
+      "exitCode": 0,
+      "payload": {
+        "status": "REVIEW",
+        "executionAuthorized": true
+      },
+      "expected": "WARN"
+    }
+  ],
+  "results": [
+    {
+      "id": "M01",
+      "actual": {
+        "status": "ERROR",
+        "reason": "Unknown or absent tool status: REVIEW_ELIGIBLE"
+      },
+      "expected": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "Tool status BLOCKED"
+      },
+      "expected": "BLOCKED",
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "actual": {
+        "status": "ERROR",
+        "reason": "Tool exit code disagrees with status"
+      },
+      "expected": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "actual": {
+        "status": "WARN",
+        "reason": "Tool status REVIEW; does not establish product GO"
+      },
+      "expected": "WARN",
+      "pass": true
+    },
+    {
+      "id": "M05",
+      "actual": {
+        "status": "WARN",
+        "reason": "Tool status PARTIAL; does not establish product GO"
+      },
+      "expected": "WARN",
+      "pass": true
+    },
+    {
+      "id": "M06",
+      "actual": {
+        "status": "WARN",
+        "reason": "Tool status NOT_TESTED; does not establish product GO"
+      },
+      "expected": "WARN",
+      "pass": true
+    },
+    {
+      "id": "M07",
+      "actual": {
+        "status": "PASS",
+        "reason": null
+      },
+      "expected": "PASS",
+      "pass": true
+    },
+    {
+      "id": "M08",
+      "actual": {
+        "status": "PASS",
+        "reason": null
+      },
+      "expected": "PASS",
+      "pass": true
+    },
+    {
+      "id": "M09",
+      "actual": {
+        "status": "PASS",
+        "reason": null
+      },
+      "expected": "PASS",
+      "pass": true
+    },
+    {
+      "id": "M10",
+      "actual": {
+        "status": "ERROR",
+        "reason": "Tool exit code disagrees with status"
+      },
+      "expected": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "M11",
+      "actual": {
+        "status": "ERROR",
+        "reason": "Unexpected tool exit 2"
+      },
+      "expected": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "M12",
+      "actual": {
+        "status": "ERROR",
+        "reason": "Tool did not emit a JSON result"
+      },
+      "expected": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "M13",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "Self-reported premerge status cannot authorize merge"
+      },
+      "expected": "BLOCKED",
+      "pass": true
+    },
+    {
+      "id": "M14",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "Tool status BLOCKED"
+      },
+      "expected": "BLOCKED",
+      "pass": true
+    },
+    {
+      "id": "M15",
+      "actual": {
+        "status": "ERROR",
+        "reason": "Unknown or absent tool status: NO-GO"
+      },
+      "expected": "ERROR",
+      "pass": true
+    },
+    {
+      "id": "M16",
+      "actual": {
+        "status": "WARN",
+        "reason": "Tool status REVIEW; does not establish product GO"
+      },
+      "expected": "WARN",
+      "pass": true
+    }
+  ]
+}

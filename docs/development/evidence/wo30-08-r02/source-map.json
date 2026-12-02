@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "source": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "sourcePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/ProgramProtectionCenterPage.xaml.cs",
+      "blob": "0cbd983967d571cb289785d686eaf73b6620ebff"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+      "blob": "2faca8a4a5de22bfd477ff9d587deb3ce44aad9c"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisTrustState.cs",
+      "blob": "0bea07e84238f8e00cb436097a7af40739968df7"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisTrustPolicy.cs",
+      "blob": "fa51fd1b98e4753a74f9a6be3541179f0552a641"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisMirrorPaths.cs",
+      "blob": "0a83e9429fcf905859f413f90918cf208ad6ca8e"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisProtectionProvisioner.cs",
+      "blob": "f5bd3220323bc6ce2e053a723481bd26c95f76a3"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisIntegrityVerifier.cs",
+      "blob": "bfd79867385dcc3dd6dd1ac66e25958a0ad0113b"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisManifestQuorum.cs",
+      "blob": "30ab096e9201e3ad920d7ef466b2e03a0431637d"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisBaselineService.cs",
+      "blob": "e9f6c56490fb4fe89563cde8d8324d6f10461e58"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisProtectionBackgroundService.cs",
+      "blob": "bbe70c16aa3142e5e43524ba3035142943bf821c"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisWatchdogRunner.cs",
+      "blob": "14d0293093329a03bd39ead25005c712b47f6598"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/ProgramProtectionService.cs",
+      "blob": "8871b4e08e9d2fb550f18ef650d122e31f2fef09"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.Aegis/AegisAuditChain.cs",
+      "blob": "22e19dfd6c51e1cc9010519c5cc33a9a24962183"
+    }
+  ],
+  "findings": [
+    {
+      "id": "AG01",
+      "source": "ProgramProtectionCenterPage.xaml.cs:13–25,43–58; AegisMirrorService.cs:18–22,61–80,168–175",
+      "observation": "Page constructor and refresh request repair. Even attemptRepair=false still provisions when elevated, ensures layout, writes policy, may write reports and initializes global trust.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "AG02",
+      "source": "AegisMirrorPaths.cs:22–40,88–160; AegisManifestQuorum.cs:9–51",
+      "observation": "Root resolution may create a directory and write/delete a probe. Quorum read can copy a valid backup over the primary. A nominal read can mutate state.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "AG03",
+      "source": "AegisMirrorService.cs:24–48,84–115; AegisBaselineService.cs:5–34; AegisIntegrityVerifier.cs:90–117",
+      "observation": "Missing or invalid manifest causes baseline regeneration; fallback SaveManifest followed by signatureValid=true is not a verified signature result. SaveManifest may delete stale signature and overwrite backup. Baseline captures current install, not necessarily a verified trusted installation.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "AG04",
+      "source": "AegisTrustState.cs:12–27; AegisTrustPolicy.cs:12–16; AegisMirrorService.cs:115,174",
+      "observation": "Trust defaults to Normal and Initialize sets Normal independent of signature/capsule/audit status. Relaxed trust true and ShouldEnterSafeMode false in inspected policy. Review intended unsigned support separately; no runtime bypass established.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "AG05",
+      "source": "AegisProtectionProvisioner.cs:5–70; AegisProtectionBackgroundService.cs:61–155; AegisWatchdogRunner.cs:10–115",
+      "observation": "Provisioning includes service installation/start and ACL changes. Background cycle invokes watchdog and manual repair; its local gate does not establish shared serialization with UI or other processes. Separate owners and evidence epochs; actual races not reproduced.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    },
+    {
+      "id": "AG06",
+      "source": "AegisMirrorService.cs:306–367; AegisWatchdogRunner.cs:99–114; AegisProtectionBackgroundService.cs:100–124",
+      "observation": "Consumer message may report normal when no repair occurred; watchdog/background use repaired count for messages even with residual findings. Preserve explicit unknown/untrusted/degraded/partial states; do not equate no repair with healthy.",
+      "status": "STATIC_OBSERVATION",
+      "runtime": "NOT TESTED"
+    }
+  ],
+  "scope": "selected source sections; no product execution"
+}

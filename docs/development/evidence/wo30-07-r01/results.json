@@ -1,0 +1,1119 @@
+{
+  "schema": 1,
+  "source": "74d62eaab3ce8e45fca5f0c35432b21c09e346ab",
+  "qa": "e61db33834770e42940f39ccb6c1714944925c0c",
+  "scannerBlob": "324b6a69733228789cb9b00160d8054f343c9889",
+  "exact": [
+    {
+      "name": "space",
+      "match": true
+    },
+    {
+      "name": "maskCSharpText",
+      "match": true
+    },
+    {
+      "name": "afterSpace",
+      "match": true
+    },
+    {
+      "name": "closePair",
+      "match": true
+    },
+    {
+      "name": "splitTopLevel",
+      "match": true
+    },
+    {
+      "name": "lineColumn",
+      "match": true
+    },
+    {
+      "name": "createDiagnostic",
+      "match": true
+    },
+    {
+      "name": "interfaceTypeName",
+      "match": true
+    },
+    {
+      "name": "detectMethodSignatures",
+      "match": true
+    },
+    {
+      "name": "scanCSharp",
+      "match": true
+    }
+  ],
+  "constantsExact": true,
+  "files": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+      "blob": "f19392bc529db51788587dae9248812e70fde92e",
+      "rows": [
+        {
+          "line": 12,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 14,
+          "column": 26,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 16,
+          "column": 79,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 18,
+          "column": 26,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 20,
+          "column": 75,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 22,
+          "column": 26,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 26,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 28,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 30,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 32,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 42,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 52,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 54,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 56,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 66,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 72,
+          "column": 26,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 76,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 78,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 80,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 82,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 28,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 30,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 32,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 54,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 56,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 78,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 80,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Platform/BuiltInProductModules.cs",
+          "line": 82,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "EngineDescriptor"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+      "blob": "2faca8a4a5de22bfd477ff9d587deb3ce44aad9c",
+      "rows": [
+        {
+          "line": 74,
+          "column": 28,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 195,
+          "column": 24,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+          "line": 74,
+          "column": 28,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "AegisMirrorStatus"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Aegis/AegisMirrorService.cs",
+          "line": 195,
+          "column": 24,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "AegisMirrorStatus"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/PrecisionScanService.cs",
+      "blob": "8b2e7e8ce6dd96b358b89ad7a13ea72cda5a6090",
+      "rows": [
+        {
+          "line": 201,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Commercial/PrecisionScanService.cs",
+          "line": 201,
+          "column": 13,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "PrecisionScanResult"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Commercial/StoragePurgeReadiness.cs",
+      "blob": "112d192feb6024840213538a0bff7351daff891a",
+      "rows": [
+        {
+          "line": 85,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/Commercial/StoragePurgeReadiness.cs",
+          "line": 85,
+          "column": 13,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "StoragePurgeReadinessReport"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/DashboardIntelligenceService.cs",
+      "blob": "924afc016b68324e4ee24ebad2e2406b080d7892",
+      "rows": [
+        {
+          "line": 112,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/DashboardMetricCatalog.cs",
+      "blob": "aad0aa62ce4d920983618ee983f7f5003cb50ded",
+      "rows": [
+        {
+          "line": 8,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+      "blob": "f9819230d1e44ca906056761af8c39e67058c1d7",
+      "rows": [
+        {
+          "line": 10,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 21,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 28,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 43,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 50,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 65,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 72,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 87,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 94,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 110,
+          "column": 13,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 21,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 28,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 43,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 50,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 65,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 72,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 87,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 94,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligentRepairPlan"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/DriverAudioSystemRepairIntelligenceService.cs",
+          "line": 110,
+          "column": 13,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "RepairIntelligenceProfile"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+      "blob": "8fe998b47f9a040426f551a357f519deeb6cbfb7",
+      "rows": [
+        {
+          "line": 226,
+          "column": 9,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 283,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        },
+        {
+          "line": 295,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+          "line": 226,
+          "column": 9,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligenceSummary"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+          "line": 283,
+          "column": 17,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligenceSummary"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/EngineClient.cs",
+          "line": 295,
+          "column": 17,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligenceSummary"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/ErrorBundleService.cs",
+      "blob": "eb1d6d7bbda968283e8acfd67960cc180d7e79ec",
+      "rows": [
+        {
+          "line": 17,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/FinalRC2LockService.cs",
+      "blob": "c84ef2bd783e7c4bd9441ffe2af68b9f37a5d30e",
+      "rows": [
+        {
+          "line": 85,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 102,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Installation/InstalledFeaturesService.cs",
+      "blob": "59632a05f992b4ba35ef43a377d33e5707097d2d",
+      "rows": [
+        {
+          "line": 101,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/MacIconCatalog.cs",
+      "blob": "5ca4b09b0ada8b9245b71e07bc00fc07090f6c84",
+      "rows": [
+        {
+          "line": 10,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairActionRegistry.cs",
+      "blob": "ec38f986283ca3bdae68df32877ee4ac088c351e",
+      "rows": [
+        {
+          "line": 8,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 51,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 104,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairHelperE2EGateService.cs",
+      "blob": "16b9ea7a6b8618aa07ec9453f5bccd33c6c6cc8a",
+      "rows": [
+        {
+          "line": 63,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/RepairVerificationEngine.cs",
+      "blob": "1c5b822e949ed64181c751ac6828f5a316a1ce64",
+      "rows": [
+        {
+          "line": 199,
+          "column": 20,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 204,
+          "column": 20,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 209,
+          "column": 20,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        },
+        {
+          "line": 212,
+          "column": 16,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageInventory.cs",
+      "blob": "66948aa8fda5ff386092231d00792385d971ba89",
+      "rows": [
+        {
+          "line": 172,
+          "column": 68,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageInventory.cs",
+          "line": 36,
+          "column": 66,
+          "rule": "INTERFACE_PROPERTY_INITIALIZER",
+          "confidence": "HIGH"
+        }
+      ],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageInventory.cs",
+          "line": 172,
+          "column": 68,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "CleanupPreview"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+      "blob": "d1f6fe55714fff3848ed9325907588524fc8a3df",
+      "rows": [
+        {
+          "line": 85,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/StorageProtectionRegistry.cs",
+          "line": 44,
+          "column": 20,
+          "rule": "INTERFACE_METHOD_RETURN",
+          "confidence": "REVIEW"
+        }
+      ],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemCareService.cs",
+      "blob": "dda9302d4d64c9f0d5463cd8b73caed87a8de8da",
+      "rows": [
+        {
+          "line": 14,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 27,
+          "column": 5,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 1042,
+          "column": 9,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemStabilityProbe.cs",
+      "blob": "75901ea8e92b17c0d7da342c40e8604363e02126",
+      "rows": [
+        {
+          "line": 190,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemStabilityProbe.cs",
+          "line": 136,
+          "column": 34,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligenceSummary"
+        }
+      ],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemStabilityProbe.cs",
+          "line": 136,
+          "column": 34,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligenceSummary"
+        },
+        {
+          "path": "src/SmartPerformanceDoctor.App/Services/SystemCare/SystemStabilityProbe.cs",
+          "line": 190,
+          "column": 17,
+          "rule": "CATALOG_PROPERTY_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "IntelligenceSummary"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/AdvancedCenterPage.xaml.cs",
+      "blob": "61227dd4b629900bb66971cedc65026b1794aa46",
+      "rows": [
+        {
+          "line": 38,
+          "column": 29,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 45,
+          "column": 29,
+          "before": "HIGH",
+          "after": "HIGH"
+        },
+        {
+          "line": 56,
+          "column": 31,
+          "before": "HIGH",
+          "after": "HIGH"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/SecureDeleteCenterPage.xaml.cs",
+      "blob": "55b249cfac6b8e5dd641a3c1614c0343ba0613c2",
+      "rows": [
+        {
+          "line": 69,
+          "column": 17,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/SecureDeleteCenterPage.xaml.cs",
+          "line": 69,
+          "column": 17,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "PickerRequest"
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs",
+      "blob": "c19e103f2a92c8a8e0e633a71470bcb15fcb8c8f",
+      "rows": [
+        {
+          "line": 502,
+          "column": 89,
+          "before": "REVIEW",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": []
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Views/UpdateStatusPage.xaml.cs",
+      "blob": "0c001618a9d7e94c2477a9b3c5ee931e14c64bd4",
+      "rows": [
+        {
+          "line": 137,
+          "column": 21,
+          "before": "MISSED",
+          "after": "REVIEW"
+        }
+      ],
+      "baselineExtras": [],
+      "candidateExtras": [],
+      "added": [
+        {
+          "path": "src/SmartPerformanceDoctor.App/Views/UpdateStatusPage.xaml.cs",
+          "line": 137,
+          "column": 21,
+          "rule": "CATALOG_CONSTRUCTOR_REVIEW",
+          "confidence": "REVIEW",
+          "typeHint": "PickerRequest"
+        }
+      ]
+    }
+  ],
+  "before": {
+    "HIGH": 26,
+    "REVIEW": 10,
+    "MISSED": 28
+  },
+  "after": {
+    "HIGH": 26,
+    "REVIEW": 38,
+    "MISSED": 0
+  },
+  "baselineExtraPositions": 2,
+  "candidateExtraPositions": 1,
+  "controls": [
+    {
+      "id": "N01",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N02",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N03",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N04",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N05",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N06",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N07",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N08",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N09",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N10",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N11",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N12",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N13",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N14",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N15",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N16",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N17",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N18",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N19",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "N20",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "P01",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P02",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "P03",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P04",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "P05",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P06",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P07",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P08",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P09",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P10",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "P11",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "N21",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "controlPass": 32,
+  "controlTotal": 32,
+  "execution": "JS_ISOLATE",
+  "productExecution": "NOT TESTED"
+}

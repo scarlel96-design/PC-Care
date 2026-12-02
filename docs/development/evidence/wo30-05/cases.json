@@ -1,0 +1,2583 @@
+{
+  "schema": 1,
+  "scope": "synthetic proposed contract",
+  "transitions": [
+    {
+      "id": "T01",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "PREPARED",
+        "decision": "MODEL_PREPARED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T02",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": false,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T03",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": false,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T04",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": false,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T05",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": false,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T06",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": true,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T07",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "IRREVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T08",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": false,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T09",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": false,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T10",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": false,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T11",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": false,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T12",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": false,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T13",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "APPLYING",
+        "decision": "MODEL_APPLY",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T14",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": false,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T15",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": false,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T16",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": false,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T17",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": false,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T18",
+      "state": "APPLYING",
+      "event": "APPLY_COMPLETE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "VERIFYING",
+        "decision": "VERIFY_ALL",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T19",
+      "state": "VERIFYING",
+      "event": "COMMIT",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "COMMITTED",
+        "decision": "MODEL_COMMIT",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T20",
+      "state": "VERIFYING",
+      "event": "COMMIT",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": false,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "COMMIT_UNPROVEN",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T21",
+      "state": "VERIFYING",
+      "event": "COMMIT",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": false,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "COMMIT_UNPROVEN",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T22",
+      "state": "VERIFYING",
+      "event": "COMMIT",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": false,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "COMMIT_UNPROVEN",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T23",
+      "state": "PLANNED",
+      "event": "CANCEL",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "CANCELLED_NO_MUTATION",
+        "decision": "NO_ACTION",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T24",
+      "state": "PREPARED",
+      "event": "CANCEL",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "CANCELLED_NO_MUTATION",
+        "decision": "RETAIN_JOURNAL",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T25",
+      "state": "PREPARED",
+      "event": "CANCEL",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": false,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "STOP_AND_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T26",
+      "state": "APPLYING",
+      "event": "CANCEL",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "STOP_AND_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T27",
+      "state": "VERIFYING",
+      "event": "CANCEL",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "STOP_AND_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T28",
+      "state": "APPLYING",
+      "event": "FAIL",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "RETAIN_JOURNAL",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T29",
+      "state": "APPLYING",
+      "event": "RESTART",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "READ_ONLY_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T30",
+      "state": "VERIFYING",
+      "event": "RESTART",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "READ_ONLY_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T31",
+      "state": "RECOVERY_REQUIRED",
+      "event": "LOCK_BUSY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "DEFERRED",
+        "decision": "NO_ACTION",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T32",
+      "state": "DEFERRED",
+      "event": "RESUME",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "READ_ONLY_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T33",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "ROLLING_BACK",
+        "decision": "MODEL_ROLLBACK",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T34",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": true,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "PRESERVE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T35",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": true,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "PRESERVE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T36",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": false,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "PRESERVE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T37",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": false,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "PRESERVE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T38",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": false,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "PRESERVE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T39",
+      "state": "RECOVERY_REQUIRED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": false,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "PRESERVE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T40",
+      "state": "ROLLING_BACK",
+      "event": "RESTORE_COMPLETE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RESTORED",
+        "decision": "MODEL_RESTORED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T41",
+      "state": "ROLLING_BACK",
+      "event": "RESTORE_COMPLETE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": false,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "RESTORE_UNPROVEN",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T42",
+      "state": "ROLLING_BACK",
+      "event": "RESTORE_COMPLETE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": false,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "RESTORE_UNPROVEN",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T43",
+      "state": "ROLLING_BACK",
+      "event": "RESTART",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "READ_ONLY_RECONCILE",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T44",
+      "state": "COMMITTED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "COMMITTED",
+        "decision": "TERMINAL_NO_ACTION",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T45",
+      "state": "RESTORED",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RESTORED",
+        "decision": "TERMINAL_NO_ACTION",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T46",
+      "state": "MANUAL_REVIEW",
+      "event": "BEGIN_ROLLBACK",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "TERMINAL_NO_ACTION",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T47",
+      "state": "PLANNED",
+      "event": "COMMIT",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "INVALID_TRANSITION",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T48",
+      "state": "UNKNOWN",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "MANUAL_REVIEW",
+        "decision": "INVALID_INPUT",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T49",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": null,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T50",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": null,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T51",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": null,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T52",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": false,
+        "publisherVerified": false,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": false
+      },
+      "expected": {
+        "next": "BLOCKED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T53",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": false,
+        "publisherVerified": false,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": false
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T54",
+      "state": "PLANNED",
+      "event": "PREPARE",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": false,
+        "publisherVerified": false,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "PREPARED",
+        "decision": "MODEL_PREPARED",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T55",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": false,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": false,
+        "publisherVerified": false,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "APPLYING",
+        "decision": "MODEL_APPLY",
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "T56",
+      "state": "PREPARED",
+      "event": "BEGIN_APPLY",
+      "e": {
+        "kind": "REVERSIBLE",
+        "av3": null,
+        "sameVolume": true,
+        "boundary": true,
+        "consent": true,
+        "fresh": true,
+        "publisherRequired": true,
+        "publisherVerified": true,
+        "snapshotVerified": true,
+        "exclusive": true,
+        "journalDurable": true,
+        "targetBound": true,
+        "noMutationProven": true,
+        "allVerified": true,
+        "receiptVerified": true,
+        "unknownContent": false,
+        "conflict": false,
+        "trustedJournal": true,
+        "backupVerified": true,
+        "recoveryAuthorized": true,
+        "publisherPolicyVerified": true
+      },
+      "expected": {
+        "next": "RECOVERY_REQUIRED",
+        "decision": "PRECONDITION_FAILED",
+        "executionAuthorized": false
+      }
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "R01",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "ORIGINAL_VERIFIED_PENDING",
+        "actions": [
+          "PRESERVE_ORIGINAL"
+        ],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R02",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "c",
+            "existed": false,
+            "content": "ABSENT",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "ORIGINAL_VERIFIED_PENDING",
+        "actions": [
+          "PRESERVE_ORIGINAL",
+          "PRESERVE_ABSENCE"
+        ],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R03",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "b",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "RECOVERY_REQUIRED",
+        "actions": [
+          "REVIEW_RESTORE_BACKUP"
+        ],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R04",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "d",
+            "existed": false,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "RECOVERY_REQUIRED",
+        "actions": [
+          "REVIEW_REMOVE_VERIFIED_NEW"
+        ],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R05",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "b",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "c",
+            "existed": false,
+            "content": "ABSENT",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "d",
+            "existed": false,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "RECOVERY_REQUIRED",
+        "actions": [
+          "PRESERVE_ORIGINAL",
+          "REVIEW_RESTORE_BACKUP",
+          "PRESERVE_ABSENCE",
+          "REVIEW_REMOVE_VERIFIED_NEW"
+        ],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R06",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "b",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "e",
+            "existed": true,
+            "content": "UNKNOWN",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R07",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "e",
+            "existed": true,
+            "content": "UNKNOWN",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "b",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R08",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ABSENT",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R09",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": false,
+            "content": "UNKNOWN",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R10",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": false,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R11",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": false,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R12",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": true
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R13",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          },
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R14",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": []
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R15",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": null
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R16",
+      "input": {
+        "trustedJournal": false,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R17",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": false,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R18",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": false,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R19",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": false,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R20",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 2,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R21",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 0,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R22",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": true,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "DEFERRED",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R23",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": false,
+        "files": [
+          {
+            "id": "a",
+            "existed": true,
+            "content": "ORIGINAL",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R24",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": "true",
+            "content": "UPDATED",
+            "identityVerified": true,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    },
+    {
+      "id": "R25",
+      "input": {
+        "trustedJournal": true,
+        "trustedScope": true,
+        "boundary": true,
+        "sameVolume": true,
+        "pendingCount": 1,
+        "lockBusy": false,
+        "identityStable": true,
+        "files": [
+          {
+            "id": "a",
+            "existed": false,
+            "content": "UPDATED",
+            "identityVerified": false,
+            "backupVerified": true,
+            "conflict": false
+          }
+        ]
+      },
+      "expected": {
+        "state": "MANUAL_REVIEW",
+        "actions": [],
+        "executionAuthorized": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "base": "e1a9f41addcd53a53ea7653b5266bbfce0c32f54",
+  "execution": "JS_ISOLATE_RECORD_ASSERTIONS",
+  "sourceRecords": [
+    {
+      "path": "docs/development/evidence/wo30-06-r01/summary.json",
+      "blob": "2059afe8ae51cc6a311636ea8ea2b48fccd614d6"
+    },
+    {
+      "path": "docs/development/evidence/wo30-06-r02/source-map.json",
+      "blob": "1b74c875a64167ebad46d327822cfea4189902a1"
+    },
+    {
+      "path": "docs/development/evidence/wo30-06-r02/artifact-acceptance.json",
+      "blob": "0a24466d1cea861ca4d9b13c4198e2885ff3a03a"
+    },
+    {
+      "path": "docs/development/evidence/wo30-06-r03/results.json",
+      "blob": "31e00c3ec05a66ee5d46d4c8baffc194c32ce516"
+    },
+    {
+      "path": "docs/development/evidence/wo30-06-r04/status-mapping-results.json",
+      "blob": "f0e73b81ff8b66535634acf3caf4b3105d9452c5"
+    },
+    {
+      "path": "docs/development/evidence/wo30-06-r05/execution-summary.json",
+      "blob": "8b79a59726d5e26b2ff80943d1934b7d3ed5bcf0"
+    },
+    {
+      "path": "docs/development/evidence/wo30-06-r06/execution-summary.json",
+      "blob": "62c91fe0e306083d61af3b088689c45843a29daf"
+    }
+  ],
+  "checks": [
+    {
+      "id": "E01",
+      "description": "Supply static coverage",
+      "pass": true,
+      "details": {
+        "projects": 41,
+        "workflows": 29
+      }
+    },
+    {
+      "id": "E02",
+      "description": "Supply release path pins/anchors",
+      "pass": true,
+      "details": {
+        "sources": 40,
+        "anchors": 14,
+        "findings": 6
+      }
+    },
+    {
+      "id": "E03",
+      "description": "Artifact qualification remains unrun",
+      "pass": true,
+      "details": "NOT RUN"
+    },
+    {
+      "id": "E04",
+      "description": "Artifact oracle rows and denied authority",
+      "pass": true,
+      "details": {
+        "total": 58,
+        "review": 4,
+        "blocked": 54
+      }
+    },
+    {
+      "id": "E05",
+      "description": "QA mapping records",
+      "pass": true,
+      "details": {
+        "total": 16,
+        "qa": "e61db33834770e42940f39ccb6c1714944925c0c"
+      }
+    },
+    {
+      "id": "E06",
+      "description": "Collector original summary (not raw)",
+      "pass": true,
+      "details": {
+        "rows": 49,
+        "rawPublished": false
+      }
+    },
+    {
+      "id": "E07",
+      "description": "Collector candidate source and unchanged regression pin",
+      "pass": true,
+      "details": {
+        "collector": "d29760be682c7e331778c2b08e96ca0de02c4760",
+        "test": "d249962e93bd1c9117e558f1b221be553bea5fa6"
+      }
+    },
+    {
+      "id": "E08",
+      "description": "R06 final counts, earlier failures retained",
+      "pass": true,
+      "details": {
+        "final": 63,
+        "initialNewFailures": 6
+      }
+    },
+    {
+      "id": "E20",
+      "description": "Historical R05 tested collector preserved at R06 parent",
+      "pass": true,
+      "details": {
+        "collector": "e072806b1d79b827c2240cf6dc6e7b0a63adf753",
+        "test": "82f6301f22cc3f722128e66d1e0a2d545f4f493a"
+      }
+    }
+  ],
+  "pass": 9,
+  "fail": 0,
+  "productExecution": "NOT TESTED"
+}

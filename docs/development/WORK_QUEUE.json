@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-01",
+  "wo": "WO30",
+  "next": "COD-WO30-B",
+  "policy": "Select one READY item after live PRE-FLIGHT. PENDING means prerequisites or assignment remain. Do not assume status from memory. Product work needs documented owner/path assignment. DOC-00 is complete only if the committed archive blob and docs are verified. Select the next READY item if a PARTIAL item is blocked by the environment. Keep dependent final acceptance pending until the missing criteria are resolved.",
+  "items": [
+    {
+      "id": "DOC-00",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [],
+      "goal": "원본 채팅·개발 지침·상태·작업 대기열 게시",
+      "acceptance": "원본 blob 일치; 문서 전용 diff 확인"
+    },
+    {
+      "id": "GPT-WO30-01",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "DOC-00"
+      ],
+      "goal": "통합 후보 기준선과 중복 PR 분석. 최신 제품 HEAD 및 QA 개선본의 경로·공통 기준·변경 영향 확인. PR #1~4 중복/대체표 작성.",
+      "acceptance": "제품·QA SHA 고정; 실제 compare 결과; 승인 없는 병합 없음",
+      "evidence": "docs/development/WO30_INTEGRATION_BASELINE_20261130.md"
+    },
+    {
+      "id": "GPT-WO30-02",
+      "owner": "GPT",
+      "status": "PARTIAL",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "전체 제품 checkout QA 준비 및 가능한 읽기 전용 검사 실행. 기존 344 시험·8 SKIP 입력 준비. 실제 checkout 확보 불가 항목 표시.",
+      "acceptance": "정확한 SHA, 명령/종료 코드, 필수 검사 결과; 실제 Windows 시험으로 오인 금지",
+      "evidence": "docs/development/WO30_CHECKOUT_QA_20261130.md",
+      "remaining": [
+        "Full authenticated checkout and actual checkout profile execution",
+        "Live evaluated SDK and full compiler/source validation",
+        "Actual external approval inputs"
+      ]
+    },
+    {
+      "id": "GPT-WO30-03",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "CareFindingQualityGate 및 DNS 호출 경로 독립 감사. 구조화된 증거·권한 계약과 실패 재현 후보 설계.",
+      "acceptance": "파일/행/호출자 근거; 실제 실행 결함과 가설 구분; 제품 변경 별도 승인",
+      "evidence": "docs/development/WO30_DNS_AUTHORIZATION_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "C# regression execution and product fix",
+        "Windows execution and actual UI",
+        "Trusted authorization issue/consume integration"
+      ]
+    },
+    {
+      "id": "GPT-WO30-04",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-03"
+      ],
+      "goal": "10개 진단 범주별 정상·문제·판정불가 골든 fixture 30개 이상 및 독립 오라클 준비.",
+      "acceptance": "30개 이상, 기대값 독립 설정; 실행 가능 검사와 제품 시험 분리",
+      "evidence": "docs/development/WO30_DIAGNOSTIC_GOLDEN_20261130.md",
+      "remainingProductVerification": [
+        "Actual raw-measurement adapter and C# regression",
+        "Independent qualified Windows reference and accuracy",
+        "DG05-DG08 behavior tests"
+      ]
+    },
+    {
+      "id": "GPT-WO30-05",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "공통 복구 트랜잭션 설계 차이 분석 및 계약·상태 전이·취소/부분실패 fixture 작성.",
+      "acceptance": "기존 updater 및 recovery 계획과 호환; 불명 파일 보존·권한 차단",
+      "evidence": "docs/development/WO30_RECOVERY_CONTRACT_20261130.md",
+      "remainingProductVerification": [
+        "Approved native adapter and trusted authorization design",
+        "Actual C# regression and Windows durability",
+        "Legacy quarantine caller and trust-boundary review"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06",
+      "owner": "GPT",
+      "status": "PARTIAL",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "공급망 감사: 실제 프로젝트 패키지·잠금·빌드 출처·서명 정책 차이 확인; SBOM/TUF 원리 적용 후보.",
+      "acceptance": "미확인 의존성과 위험 명시; 생산 신뢰 변경 금지",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_AUDIT_20261130.md",
+      "remaining": [
+        "Authenticated evaluated restore and full dependency graph",
+        "Actual release artifact/private-key exclusion and provenance verification",
+        "Dated advisory scan, SBOM and trusted publisher issuance review"
+      ],
+      "staticContinuation": {
+        "status": "COMPLETE",
+        "evidence": "docs/development/WO30_SUPPLY_CHAIN_R01_20261130.md",
+        "projects": 41,
+        "workflows": 29
+      }
+    },
+    {
+      "id": "GPT-WO30-07",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "CsWinRT 기존 64개 오류 위치 및 워크플로 비교. 탐지율과 누락 측정; 동일 소스 Windows A/B 시험 절차 준비.",
+      "acceptance": "실제 소스 및 오류 위치 매칭; 인과 가설 유지",
+      "evidence": "docs/development/WO30_CSWINRT_SDK_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "Controlled same-source Windows A/B with verified restore graph",
+        "Roslyn semantic resolution and targeted approved product correction if needed",
+        "Full Windows product regression; COD-WO30-E pending"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "UI 정적 접근성·디자인 토큰·오류 상태 검사 및 실제 GUI 시험 매트릭스 준비.",
+      "acceptance": "실제 GUI/DPI/스크린리더 시험과 정적 결과 분리",
+      "evidence": "docs/development/WO30_UI_ACCESSIBILITY_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "32 actual interactive GUI scenarios",
+        "Remaining 27 view XAML paths and effective UIA tree",
+        "Approved design token, motion, progress and recovery corrections if qualified"
+      ]
+    },
+    {
+      "id": "GPT-WO30-09",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "goal": "경쟁 분석 PR #4 보완 및 A01~A12 실제 코드 격차 원장. 성능 실험 원본 수치 분석.",
+      "acceptance": "277 및 344 기록 구분; 제안과 구현 검증 분리; 외부 근거 및 라이선스",
+      "evidence": "docs/development/WO30_COMPETITIVE_GAP_AUDIT_20261130.md",
+      "remainingProductVerification": [
+        "No competitor runtime or binary analysis",
+        "Actual controlled Windows performance and qualification",
+        "Component-specific licensing and separate authorization before reuse"
+      ]
+    },
+    {
+      "id": "GPT-WO30-10",
+      "owner": "GPT",
+      "status": "PARTIAL",
+      "dependsOn": [
+        "GPT-WO30-02",
+        "GPT-WO30-04",
+        "GPT-WO30-05",
+        "GPT-WO30-06",
+        "GPT-WO30-07",
+        "GPT-WO30-08",
+        "GPT-WO30-09"
+      ],
+      "goal": "GPT 작업 종합 검수, 증거 대조, 코덱스 전달 문서. 독립적으로 가능해진 제품 작업 이관 후보 확정.",
+      "acceptance": "부정 시험 포함; 미실행 표시; 통합 HOLD 유지",
+      "evidence": "docs/development/WO30_CONSOLIDATED_HANDOFF_20261130.md",
+      "remaining": [
+        "02 full authenticated checkout and strict QA",
+        "06 actual evaluated restore/advisory/SBOM/artifact provenance/trusted evidence ingestion",
+        "Qualified owner submissions and independent acceptance"
+      ]
+    },
+    {
+      "id": "COD-WO30-A",
+      "owner": "Codex-or-qualified-Windows-owner",
+      "status": "BLOCKED_PENDING_ENVIRONMENT",
+      "dependsOn": [],
+      "goal": "실제 비서명 설치·신뢰·ACL·UAC·관리자 복원 검증",
+      "acceptance": "격리 guest 및 SID, 안전한 지원 경로. 미인증 권한 상승 금지"
+    },
+    {
+      "id": "COD-WO30-B",
+      "owner": "product-owner",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-03",
+        "GPT-WO30-04"
+      ],
+      "goal": "제품 진단 및 실행 계약 구현·제품 회귀",
+      "acceptance": "파일 소유권 확정, 기존 제품 회귀 유지, 30+ 골든 사례"
+    },
+    {
+      "id": "COD-WO30-C",
+      "owner": "qualified-Windows-owner",
+      "status": "BLOCKED_PENDING_ENVIRONMENT",
+      "dependsOn": [],
+      "goal": "체크포인트, UAC, 재부팅, v5 추출, 실제 GUI·물리 장애 검증",
+      "acceptance": "실제 Windows guest/하드웨어 증거"
+    },
+    {
+      "id": "COD-WO30-D",
+      "owner": "product-owner",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-08"
+      ],
+      "goal": "제품 UI/UX 개선 및 실제 접근성 시험",
+      "acceptance": "실제 DPI·포커스·스크린리더·모션 감소"
+    },
+    {
+      "id": "COD-WO30-E",
+      "owner": "qualified-Windows-owner",
+      "status": "PENDING",
+      "dependsOn": [
+        "GPT-WO30-07"
+      ],
+      "goal": "동일 소스 SDK A/B 및 4096 이력 실험 검증",
+      "acceptance": "실제 compiler/SDK/generator와 비교 측정; 원인 미확정 시 유지"
+    },
+    {
+      "id": "GPT-WO30-06-R01",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-01"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "남은 27개 프로젝트 manifest 및 26개 역사 워크플로 공급망 정적 검토. 기존 WO30-02 line-level 기록 대조.",
+      "acceptance": "정확한 blob·범위·미검증 기록. 실제 restore/취약점/배포 검증 전 부모 PARTIAL 유지. 제품 변경 금지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R01_20261130.md",
+      "remainingProductVerification": [
+        "Evaluated build graph and actual artifacts NOT TESTED"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R02",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-06-R01"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "SC07–SC10/SC12 배포 스크립트의 정적 호출·스테이징·패키징 경로 추적 및 테스트용 키·프로필·도구의 제외 계약 검토.",
+      "acceptance": "실제 소스 및 경계 증거, 불명/실환경 미검증 표시; 제품 수정·키 출력·배포 금지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R02_20261130.md",
+      "remainingProductVerification": [
+        "Actual final artifact inspection",
+        "Aegis production trust boundary caller/ACL tests",
+        "Current-run package selection and final signature verification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R03",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-06-R02"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "합성 배포 증거 기록 검토 오라클 및 부정 fixture 작성. 실제 파일 검사와 별도.",
+      "acceptance": "AF01–AF14와 추가 경계; 자동 출시/실행 승인 금지. 실제 배포 검증 전 부모 PARTIAL 유지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R03_20261130.md",
+      "remainingProductVerification": [
+        "Actual independent artifact scanner, trusted evidence issuer and current-run binding",
+        "Actual release artifacts and Windows qualification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R04",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-06-R03"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "기존 QA 배포 증거 검사기·매니페스트 검사와 R03 오라클 계약 중복/격차 대조, 실제 증거 입력 계약 준비.",
+      "acceptance": "정확한 소스 경로 및 기존 검사 범위, 누락/중복, 실제 실행 미검증 표시. 제품 및 기존 QA 수정 금지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R04_20261130.md",
+      "remainingProductVerification": [
+        "Actual independently authenticated evidence and recursive collector",
+        "Existing QA integration under approved ownership",
+        "Actual Windows and final artifact qualification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R05",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-06-R04"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "실제 합성 파일 및 ZIP 바이트 기반 읽기 전용 인벤토리 후보 구현/실행 시험. 경로, 링크, 중복, 크기, 중첩, 검사 불가를 차단.",
+      "acceptance": "격리 합성 자료만, 실제 바이트/해시 및 부정 시험, 미지원 포맷 명시, 제품/기존 QA 변경 금지. 생산 승인 금지.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R05_20261130.md",
+      "remainingProductVerification": [
+        "Independent adversarial review and actual trusted evidence adapter",
+        "Windows filesystem and real final installer/update qualification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-06-R06",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-06-R05"
+      ],
+      "continuationOf": "GPT-WO30-06",
+      "goal": "R05 독립 부정 시험 및 증거 재현성 보완. 압축 스트림·중앙/로컬 헤더 불일치·결과 입력 경계 확인. 잔여 실환경 작업 인계.",
+      "acceptance": "실제 합성 바이트 재현, 기존 49개 유지, 결함 있으면 docs 범위에서 최소 수정. 생산 검증·자동 승인 금지. 종료 범위 명시.",
+      "evidence": "docs/development/WO30_SUPPLY_CHAIN_R06_20261130.md",
+      "remainingProductVerification": [
+        "Trusted evidence ingestion and binding to actual artifact/run",
+        "Actual Windows, release artifacts and restore/advisory/SBOM qualification"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R01",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-08"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "기존 UI 감사에서 미검토한 27개 View XAML 정적 감사 및 기존 UX01–10과 중복 제거. 실제 제품 수정 금지.",
+      "acceptance": "실제 원격 blob 및 근거, 정적 검토와 GUI 시험 분리, 신규 발견만 기록; docs/development/** 범위. 기존 GUI 시험과 통합 HOLD 유지.",
+      "evidence": "docs/development/WO30_UI_ACCESSIBILITY_R01_20261130.md",
+      "remainingProductVerification": [
+        "Actual GUI01–40; UX11–18 qualified reproduction and product fixes"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R02",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-08-R01"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX14 Aegis 무결성 화면의 관찰/변경 호출 경계 정적 추적 및 읽기 전용 계약·독립 fixture 준비. 기존 공급망 감사와 중복 제거.",
+      "acceptance": "실제 source pin과 호출 경계, 합성 검증과 제품 구분, 기존 trust 유지. docs/development/**만 수정. 생산 실행·신뢰 변경 금지.",
+      "evidence": "docs/development/WO30_AEGIS_OBSERVATION_R02_20261201.md",
+      "remainingProductVerification": [
+        "UX14 product correction, native observation adapter and GUI36 qualified guest"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R03",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-08-R02"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX15 복구 동의 대상 변경 및 UX16 작업 식별·취소 경계 정적 추적과 기존 진단/복구 계약 재사용. 독립 부정 fixture 준비.",
+      "acceptance": "기존 DG/복구 계약 중복 제거, 실제 소스 근거와 합성 검증 구분, 제품 변경·실행·승인 금지; docs/development/**.",
+      "evidence": "docs/development/WO30_REPAIR_CONSENT_R03_20261201.md",
+      "remainingProductVerification": [
+        "UX15/16 native authorization and progress fixes; GUI37–38"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R04",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-08-R03"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX17 오류 번들의 개인정보 수집 경계 및 충돌 안전 staging 검토. 기존 공급망 검사기와 중복 제거, 합성 파일 기반 검증 계약.",
+      "acceptance": "실제 소스 근거 및 합성 시험, 실제 사용자 데이터·제품 변경·전송 금지. docs/development/**만 수정.",
+      "evidence": "docs/development/WO30_ERROR_BUNDLE_R04_20261201.md",
+      "remainingProductVerification": [
+        "UX17 native privacy adapter, actual ZIP, staging, Windows GUI39"
+      ]
+    },
+    {
+      "id": "GPT-WO30-08-R05",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-08-R04"
+      ],
+      "continuationOf": "GPT-WO30-08",
+      "goal": "UX11/12/13/18 잔여 레이아웃·스캔 모드·버전 표시 구현 계약 및 제한된 독립 시험. 기존 GUI01–40 재사용, UI 준비 종결.",
+      "acceptance": "제품 코드 변경 금지, 실제 근거와 합성 시험 구분, 기존 UI·보안·출시 게이트 유지. docs/development/**만 수정.",
+      "evidence": "docs/development/WO30_UI_CLOSEOUT_R05_20261201.md",
+      "remainingProductVerification": [
+        "UX01–18 product corrections and GUI01–40 qualified Windows"
+      ]
+    },
+    {
+      "id": "GPT-WO30-10-R01",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-08-R05"
+      ],
+      "continuationOf": "GPT-WO30-10",
+      "goal": "독립 공급망/UI 후속 작업 증거·원장·인계 일관성 대조 및 잔여 통합 차단 항목 정리. 기존 QA와 제품 증거 구분.",
+      "acceptance": "기존 기록 보존, 실제 원격 근거 및 명확한 미검증 범위, 중복 감사 금지, 02/06/10 미해제 시 PARTIAL 유지. docs/development/**만 수정.",
+      "evidence": "docs/development/WO30_EVIDENCE_RECONCILIATION_R01_20261201.md",
+      "remainingProductVerification": [
+        "02/06/10 remain PARTIAL; qualified owner evidence and independent acceptance"
+      ]
+    },
+    {
+      "id": "GPT-WO30-07-R01",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-07",
+        "GPT-WO30-10-R01"
+      ],
+      "continuationOf": "GPT-WO30-07",
+      "goal": "실제 CsWinRT 오류 좌표 64개 중 누락 28개 근거로 독립 탐지 후보 및 부정 대조 검토. 기존 검사기 소스 고정·비교.",
+      "acceptance": "정확한 원본 스캐너와 좌표 기반 비교, 기존 HIGH/REVIEW 및 부정 대조 보존, 실제 실행 결과 및 한계 명시. docs/development/** 후보만, QA/제품/CI 변경 금지. Windows A/B 미검증 유지.",
+      "evidence": "docs/development/WO30_CSWINRT_CANDIDATE_R01_20261201.md",
+      "remainingProductVerification": [
+        "Semantic validation, generalization and full QA; Windows A/B NOT RUN"
+      ]
+    },
+    {
+      "id": "GPT-WO30-07-R02",
+      "owner": "GPT",
+      "status": "COMPLETE",
+      "dependsOn": [
+        "GPT-WO30-07-R01"
+      ],
+      "continuationOf": "GPT-WO30-07",
+      "goal": "CsWinRT 후보의 독립 적대적 대조 및 일반화 한계 검증, 유형 섀도잉·오버로드·타깃 추론·전처리·비정상 구문, 기존 64좌표 및 32 대조 유지 검토.",
+      "acceptance": "실제 전후 결과와 오탐 후보, 부정 대조 기록. 검증되지 않은 타입을 HIGH로 승격 금지. docs/development/**만 변경; QA/제품/CI 미변경. 더 이상 개선 근거 없으면 종결, 실제 Windows A/B는 미검증 유지.",
+      "evidence": "docs/development/WO30_CSWINRT_ADVERSARIAL_R02_20261202.md",
+      "remainingProductVerification": [
+        "Candidate advisory only; semantic compilation, full checkout and Windows SDK A/B NOT RUN"
+      ]
+    }
+  ]
+}

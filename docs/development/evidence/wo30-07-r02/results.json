@@ -1,0 +1,343 @@
+{
+  "pin": "da464256fdfa64a6d36636b8ff1056e2f241b37e",
+  "node": "v22.16.0",
+  "deterministic": true,
+  "counts": {
+    "MATCH": 6,
+    "EXCESS": 8,
+    "MISS": 9,
+    "UNRESOLVED": 5
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "category": "shadowed type",
+      "source": "class PickerRequest { public PickerRequest(int a,int b,int c,int d,int[] e){} } class C { object M()=>new PickerRequest(1,2,3,4,[5]); }",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          129
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A02",
+      "category": "alias",
+      "source": "using PickerRequest = Other.Request; class C { object M()=>new PickerRequest(1,2,3,4,[5]); }",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          86
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A03",
+      "category": "shadowed property",
+      "source": "class IntelligenceSummary { public int[] Actions {get;set;} } class C { object M()=>new IntelligenceSummary { Actions=[1] }; }",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          119
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A04",
+      "category": "nested local function",
+      "source": "CleanupPreview M(){ Other Local(){return new(a,b,c,d,e,f,g,h,[1],j);} return null; }",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          62
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A05",
+      "category": "lambda return",
+      "source": "CleanupPreview M(){ Func<Other> f=()=>{return new(a,b,c,d,e,f,g,h,[1],j);}; return null; }",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          67
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A06",
+      "category": "inactive branch",
+      "source": "#if false\nvar x = new PickerRequest(a,b,c,d,[1]);\n#endif",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          2,
+          35
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A07",
+      "category": "wrong arity",
+      "source": "var x = new PickerRequest(a,b,c,d,[1],extra,extra2);",
+      "expected": null,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          35
+        ]
+      ],
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "A08",
+      "category": "overload ambiguity",
+      "source": "var x = new PickerRequest(a,b,c,d,[1]); // overload could bind to an array",
+      "expected": null,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          35
+        ]
+      ],
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "A09",
+      "category": "qualified type",
+      "source": "var x = new Contracts.PickerRequest(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A10",
+      "category": "global qualified type",
+      "source": "var x = new global::Contracts.PickerRequest(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A11",
+      "category": "generic spacing",
+      "source": "IEnumerable <EngineDescriptor> Engines => [new(a,b,c,d,[1])];",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A12",
+      "category": "target-typed local",
+      "source": "PickerRequest x = new(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A13",
+      "category": "expression-bodied cleanup",
+      "source": "CleanupPreview M()=>new(a,b,c,d,e,f,g,h,[1],j);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A14",
+      "category": "nested inferred element",
+      "source": "IEnumerable<EngineDescriptor> Engines => [Make(new(a,b,c,d,[1]))];",
+      "expected": null,
+      "actual": 0,
+      "positions": [],
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "A15",
+      "category": "interpolation expression",
+      "source": "var s = $\"{new PickerRequest(a,b,c,d,[1])}\";",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A16",
+      "category": "unclosed outer scope",
+      "source": "class C { object M()=>new PickerRequest(a,b,c,d,[1]);",
+      "expected": 0,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          49
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A17",
+      "category": "mismatched delimiter",
+      "source": "var x = new PickerRequest(a,b,c,d,[1});",
+      "expected": 0,
+      "actual": 0,
+      "positions": [],
+      "result": "MATCH"
+    },
+    {
+      "id": "A18",
+      "category": "comment negative",
+      "source": "// new PickerRequest(a,b,c,d,[1]);",
+      "expected": 0,
+      "actual": 0,
+      "positions": [],
+      "result": "MATCH"
+    },
+    {
+      "id": "A19",
+      "category": "unrelated concrete",
+      "source": "var x = new Concrete { Actions = [1] };",
+      "expected": 0,
+      "actual": 0,
+      "positions": [],
+      "result": "MATCH"
+    },
+    {
+      "id": "A20",
+      "category": "normal catalog constructor",
+      "source": "var x = new PickerRequest(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          35
+        ]
+      ],
+      "result": "MATCH"
+    },
+    {
+      "id": "A21",
+      "category": "normal property",
+      "source": "var x = new IntelligenceSummary { Actions=[1], RootCauses=[2] };",
+      "expected": 2,
+      "actual": 2,
+      "positions": [
+        [
+          1,
+          43
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "result": "MATCH"
+    },
+    {
+      "id": "A22",
+      "category": "nested generic preceding arg",
+      "source": "var x = new PickerRequest(F<A,B>(),b,c,d,[1]);",
+      "expected": null,
+      "actual": 0,
+      "positions": [],
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "A23",
+      "category": "comparison preceding arg",
+      "source": "var x = new PickerRequest(a < b,c,d,e,[1]);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A24",
+      "category": "directive-dependent target",
+      "source": "#if FEATURE\nvar x=new PickerRequest(a,b,c,d,[1]);\n#else\nvar x=new Other(a,b,c,d,[1]);\n#endif",
+      "expected": null,
+      "actual": 1,
+      "positions": [
+        [
+          2,
+          33
+        ]
+      ],
+      "result": "UNRESOLVED"
+    },
+    {
+      "id": "A25",
+      "category": "direct return plus nested return",
+      "source": "CleanupPreview M(){ Other L(){return new(a,b,c,d,e,f,g,h,[1],j);} return new(a,b,c,d,e,f,g,h,[2],j);}",
+      "expected": 1,
+      "actual": 2,
+      "positions": [
+        [
+          1,
+          58
+        ],
+        [
+          1,
+          94
+        ]
+      ],
+      "result": "EXCESS"
+    },
+    {
+      "id": "A26",
+      "category": "unknown alias target",
+      "source": "using Alias=Contracts.PickerRequest; var x=new Alias(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A27",
+      "category": "escaped identifier",
+      "source": "var x=new @PickerRequest(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 0,
+      "positions": [],
+      "result": "MISS"
+    },
+    {
+      "id": "A28",
+      "category": "comment separated tokens",
+      "source": "var x=new /* comment */ PickerRequest(a,b,c,d,[1]);",
+      "expected": 1,
+      "actual": 1,
+      "positions": [
+        [
+          1,
+          47
+        ]
+      ],
+      "result": "MATCH"
+    }
+  ]
+}

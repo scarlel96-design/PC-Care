@@ -1,0 +1,100 @@
+{
+  "schema": "pc-care-artifact-evidence-proposal-v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "scope": "read-only observations; no authorization",
+  "records": [
+    {
+      "type": "expectedPolicy",
+      "authority": "independent qualified reviewer",
+      "required": [
+        "policyId",
+        "policyRevision",
+        "policySha256",
+        "repository",
+        "productSourceSha",
+        "approvedRunId",
+        "approvedRunAttempt",
+        "artifactRole",
+        "distributionRoute",
+        "expectedArtifactSha256",
+        "expectedMembershipRef",
+        "allowedParserProfiles",
+        "resourceBudgetPolicyRef"
+      ]
+    },
+    {
+      "type": "artifactObservation",
+      "authority": "isolated collector",
+      "required": [
+        "repository",
+        "sourceSha",
+        "runId",
+        "runAttempt",
+        "workflowRef",
+        "builderIdentity",
+        "artifactRole",
+        "artifactSha256",
+        "artifactBytes",
+        "collectorSha256",
+        "toolVersions",
+        "observedAt",
+        "completionStatus",
+        "entryInventoryRef",
+        "rawEvidenceSha256",
+        "limits",
+        "errors"
+      ]
+    },
+    {
+      "type": "entryObservation",
+      "authority": "collector",
+      "required": [
+        "containerSha256",
+        "entryId",
+        "parentEntryId",
+        "relativeName",
+        "kind",
+        "measuredSha256",
+        "measuredBytes",
+        "observedDepth",
+        "readStatus",
+        "credentialScanStatus",
+        "profileScanStatus",
+        "toolMembershipStatus",
+        "linkStatus",
+        "parserStatus"
+      ]
+    },
+    {
+      "type": "verification",
+      "authority": "independent trusted verifier",
+      "required": [
+        "subjectArtifactSha256",
+        "policySha256",
+        "observationSha256",
+        "runId",
+        "runAttempt",
+        "verifiedAt",
+        "provenanceStatus",
+        "publisherStatus",
+        "finalSignatureStatus",
+        "aegisTrustIsolationStatus",
+        "av3Status",
+        "resolvedGraphStatus",
+        "sbomStatus",
+        "datedAdvisoryStatus",
+        "reviewDisposition",
+        "limitations"
+      ]
+    }
+  ],
+  "invariants": [
+    "Never accept self-reported true as authenticity. Independently fetch expected policy and bind observed evidence digests.",
+    "No real secret content in output; record classification and opaque entry reference.",
+    "For every container, require observed entry count, duplicate/name checks, parser status, parent digest and complete coverage. Unknown/encrypted/unsupported/unreadable entries BLOCKED or NOT TESTED.",
+    "Bind signature verification to exact final artifact digest; content hash is not publisher authentication.",
+    "Separate historical QA results from current qualification. Preserve existing strict runner semantics and mandatory external review.",
+    "Only BLOCKED, NOT_TESTED, REVIEW_ELIGIBLE dispositions; never execution, publication, merge or release permission."
+  ],
+  "limitations": "No schema implementation, actual collector or authenticated issuer in R04. Resource bounds and accepted formats require owner approval."
+}

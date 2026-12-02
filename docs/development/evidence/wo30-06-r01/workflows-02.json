@@ -1,0 +1,873 @@
+[
+  {
+    "path": ".github/workflows/wo15-windows-validation.yml",
+    "blob": "35c4f9e2106df89d029d85bdb241c92948cb334f",
+    "lines": 193,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 162,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 165,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo16-windows-validation.yml",
+    "blob": "a004a092e0e2d9f6b6232df21daade451974207b",
+    "lines": 204,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 171,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 174,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo17-windows-validation.yml",
+    "blob": "af1269b5e28f241bd77fa97e1c0c713ca4d21b11",
+    "lines": 221,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 186,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 189,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo18-windows-validation.yml",
+    "blob": "1a8f31d26bcf64fc18f1de0d2ba34cbc1357f366",
+    "lines": 246,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 209,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 212,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo19-windows-validation.yml",
+    "blob": "82d8d5ed0b583b91c08f59db62a60546959d8e0e",
+    "lines": 258,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 220,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 223,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo20-windows-validation.yml",
+    "blob": "30a4c4e598f4de8d150c0e3b797940758e7504b4",
+    "lines": 275,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 234,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 237,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo21-windows-validation.yml",
+    "blob": "82092c72d52304c099e61c0947d37883e833b3e8",
+    "lines": 299,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 251,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 254,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo22-windows-validation.yml",
+    "blob": "a5317856ee1fcf031ac069a4e9ed0d41cee0f920",
+    "lines": 308,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 256,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 259,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo23-windows-validation.yml",
+    "blob": "42b96c277fc3d714620183002f5cbcb3d253bcda",
+    "lines": 329,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 272,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 275,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo24-windows-validation.yml",
+    "blob": "23fefa313a6068708ada9f84d2dda48d756c02eb",
+    "lines": 346,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 287,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 290,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo25-windows-validation.yml",
+    "blob": "e9d8450ecfd1cfbc8667b2c5eec648f6ac760664",
+    "lines": 356,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 295,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 298,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo26-windows-validation.yml",
+    "blob": "f47f39b396e00d275dfbf249afaa681e9e79f95d",
+    "lines": 366,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 20,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 302,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 22,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 24,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 305,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  },
+  {
+    "path": ".github/workflows/wo27-windows-validation.yml",
+    "blob": "58d6bf98f3dd75627622f6d7f80db8036bec15b2",
+    "lines": 387,
+    "uses": [
+      {
+        "line": 19,
+        "text": "- uses: actions/checkout@v4"
+      },
+      {
+        "line": 22,
+        "text": "- uses: actions/setup-dotnet@v4"
+      },
+      {
+        "line": 320,
+        "text": "uses: actions/upload-artifact@v4"
+      }
+    ],
+    "permissions": [
+      {
+        "line": 16,
+        "text": "permissions:"
+      },
+      {
+        "line": 17,
+        "text": "contents: read"
+      }
+    ],
+    "triggers": [
+      {
+        "line": 4,
+        "text": "push:"
+      },
+      {
+        "line": 7,
+        "text": "paths-ignore:"
+      },
+      {
+        "line": 10,
+        "text": "pull_request:"
+      }
+    ],
+    "runner": [
+      {
+        "line": 14,
+        "text": "runs-on: windows-latest"
+      }
+    ],
+    "toolchain": [
+      {
+        "line": 24,
+        "text": "dotnet-version: '10.0.x'"
+      },
+      {
+        "line": 26,
+        "text": "run: dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64"
+      }
+    ],
+    "sensitive": [],
+    "artifact": [
+      {
+        "line": 323,
+        "text": "path: |"
+      }
+    ],
+    "release": []
+  }
+]

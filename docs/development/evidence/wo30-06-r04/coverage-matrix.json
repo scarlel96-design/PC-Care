@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "qaSha": "e61db33834770e42940f39ccb6c1714944925c0c",
+  "qaTree": "a7588a354a07feb473cc507c7c36acbcfe6211bb",
+  "sources": [
+    {
+      "path": "tools/chatgpt-qa/core.mjs",
+      "blob": "5bc347cafa22f45c805d32d2d6a342921215f52f"
+    },
+    {
+      "path": "tools/chatgpt-qa/integrated-runner.mjs",
+      "blob": "cd7d985676489c5214203a2f503530fcf0331899"
+    },
+    {
+      "path": "tools/chatgpt-qa/build-env-provenance.mjs",
+      "blob": "57627003167cdb73f9603e8d848b0b74dc6dfb7a"
+    },
+    {
+      "path": "tools/chatgpt-qa/ci-observability.mjs",
+      "blob": "88fa6d740bdc48e615e9d477e0950e6ebc71df36"
+    },
+    {
+      "path": "tools/chatgpt-qa/cli.mjs",
+      "blob": "394528b25e7cecaabf313ad4971a861208cfdcc7"
+    },
+    {
+      "path": "tools/chatgpt-qa/README.md",
+      "blob": "23fe759e20c8036b33e454081f1cdfc303011aaf"
+    },
+    {
+      "path": "docs/qa/WO30_QA_INTEGRATION.md",
+      "blob": "f1b6de150e9f09017ac68c491e211c38f0ecd24d"
+    },
+    {
+      "path": "docs/qa/WO30_QA_HARDENING.md",
+      "blob": "1662c44e8eee007697cecaca249dcba704c135c4"
+    },
+    {
+      "path": "docs/qa/WO30_QA_TASK_MANIFEST.json",
+      "blob": "de2e494d8517c6d89392c6361dcb26ce586d852a"
+    },
+    {
+      "path": "tests/chatgpt-qa/hardening-boundaries.test.mjs",
+      "blob": "a13b5c7b1a63d659622a7b026b14e1000fab270b"
+    },
+    {
+      "path": "tests/chatgpt-qa/integrated-runner.test.mjs",
+      "blob": "c3d8aa204c8306bd2f2ad09e469d6e791323b97c"
+    },
+    {
+      "path": "tests/chatgpt-qa/core.test.mjs",
+      "blob": "388c19d946b043ab278f330d676e06d9a51d5492"
+    },
+    {
+      "path": "tests/chatgpt-qa/adversarial-regression.test.mjs",
+      "blob": "02f63f41cbb1039804024b34f9f0ca049a24d9a3"
+    },
+    {
+      "path": ".github/workflows/chatgpt-qa-integration.yml",
+      "blob": "f515822012acc3af6ab998fad1dae208dbfa638a"
+    },
+    {
+      "path": ".github/workflows/chatgpt-qa.yml",
+      "blob": "9abe4bf9ee2c0c19d0e0c227b6b26f6f8e2a7117"
+    }
+  ],
+  "r03ModelBlob": "119c1fc8a6997e95f7fbeb4c06ab89e6bf025879",
+  "r03ResultsBlob": "31e00c3ec05a66ee5d46d4c8baffc194c32ce516",
+  "r03StoredPass": 58,
+  "rows": [
+    {
+      "id": "IC01",
+      "disposition": "REUSE",
+      "area": "Local SHA-256",
+      "source": "core.mjs L28; cli.mjs L31–34",
+      "current": "Hashes one local file; no expected external digest comparison or stable-handle evidence.",
+      "proposal": "Use existing hash primitive after bounded safe open. Bind to independently authenticated expected digest; no second hashing algorithm.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC02",
+      "disposition": "REUSE_LIMITED",
+      "area": "Path validation",
+      "source": "core.mjs L31–49; integrated-runner.mjs L33–54",
+      "current": "Rejects traversal/root escape; runner checks regular final file. Not full archive namespace, all link/reparse checks or race-resistant access.",
+      "proposal": "Reuse lexical validation where appropriate; separate archive namespace and handle-based collector.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC03",
+      "disposition": "REUSE",
+      "area": "Historical evidence consistency",
+      "source": "core.mjs L97–137,285–314",
+      "current": "WO29 counts and common source; hashes:null; fixed baseline.",
+      "proposal": "Keep historical check separate. New evidence binds product SHA, run/attempt, artifact identity and raw evidence digests.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC04",
+      "disposition": "REUSE_LIMITED",
+      "area": "Build environment",
+      "source": "build-env-provenance.mjs L149–176",
+      "current": "Static workflow, central declarations, app project. No actual evaluated graph or provenance.",
+      "proposal": "Use inventory; require resolved restore/binlogs, toolchain and artifact-specific trusted attestation.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC05",
+      "disposition": "REUSE_LIMITED",
+      "area": "Dependency review",
+      "source": "core.mjs L200–215",
+      "current": "Literal package declarations; always PARTIAL absent errors; no advisory/license scan.",
+      "proposal": "Use existing static review and qualified resolved dependency SBOM/advisory evidence.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC06",
+      "disposition": "REUSE_LIMITED",
+      "area": "CI observation",
+      "source": "ci-observability.mjs L238–269",
+      "current": "Bounded head_sha run fetch and jobs; no artifact byte or signature verification.",
+      "proposal": "Use independently observed run IDs/attempts and expected builder identity; verify artifact digest and evidence separately.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC07",
+      "disposition": "REUSE",
+      "area": "Premerge safety",
+      "source": "core.mjs L245–281; cli.mjs L26–29",
+      "current": "Caller flags not authenticated; structurally complete still BLOCKED and ready=false.",
+      "proposal": "Keep guard unchanged; never turn new evidence review into QA10 approval.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC08",
+      "disposition": "ADAPT",
+      "area": "Integrated runner mapping",
+      "source": "integrated-runner.mjs L112–132,151–155,198–204",
+      "current": "REVIEW_ELIGIBLE unknown -> ERROR; generic PASS/COMPLETE/MATCH -> PASS; no new artifact check in registry.",
+      "proposal": "Use explicit future adapter mapping: review eligible -> REVIEW/WARN, blocked -> BLOCKED/exit1, malformed -> ERROR. No generic success from synthetic result.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC09",
+      "disposition": "EXTEND",
+      "area": "Source and run binding",
+      "source": "integrated-runner.mjs L72,198–204",
+      "current": "Source SHA syntax and report label, not actual HEAD proof; remote CI not observed by this run.",
+      "proposal": "Independently compare checked-out source and clean state; bind subject, run attempt and final artifact digest.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC10",
+      "disposition": "NEW_COLLECTOR",
+      "area": "Recursive final bytes",
+      "source": "R03 oracle and R02 source map",
+      "current": "No selected existing QA module scans nested artifact bytes for forbidden material/test profile or links.",
+      "proposal": "Use isolated read-only collector; no execution/extraction to user directories; explicit parser coverage, budgets, fail closed.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC11",
+      "disposition": "NEW_TRUST_VERIFIER",
+      "area": "Final signature / v2 / Aegis",
+      "source": "R02 SC07-R02,SC15,SC17; R03 oracle",
+      "current": "Oracle consumes claimed route booleans and synthetic hashes only.",
+      "proposal": "Use actual independently verified final Authenticode or supported unsigned manual route; v2 publisher authorization; Aegis production trust tests.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC12",
+      "disposition": "EXTEND",
+      "area": "Hosted evidence retention",
+      "source": "chatgpt-qa-integration.yml; chatgpt-qa.yml",
+      "current": "Manual integration without strict; if-no-files-found warn; QA workflow targeted check, not release gate.",
+      "proposal": "Keep observational workflow distinct; require exact scoped check IDs, strict status and independently retained evidence for qualification.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC13",
+      "disposition": "NEW_BINDING",
+      "area": "Nested container topology",
+      "source": "R03 reference-model.mjs",
+      "current": "Flat expected entry path/digest and claimed depth; cannot prove container ancestry, byte source or extraction completeness.",
+      "proposal": "Use parent container digest + member identity, verified parser observations; no flattened path ambiguity; derive completeness from actual counts.",
+      "status": "PROPOSED; no product change"
+    },
+    {
+      "id": "IC14",
+      "disposition": "NEW_BINDING",
+      "area": "Evidence authority and freshness",
+      "source": "R03 reference-model.mjs; core.mjs L245–281",
+      "current": "Expected policy and claims are caller data; no authenticated authority, expiry or one-run binding beyond string equality.",
+      "proposal": "Trusted policy source separate from observation; bind issuer, policy revision, run attempt, tool and subject digests. No approval token generation.",
+      "status": "PROPOSED; no product change"
+    }
+  ]
+}

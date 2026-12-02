@@ -1,0 +1,857 @@
+{
+  "schema": 1,
+  "execution": "JS_ISOLATE",
+  "source": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "total": 46,
+  "pass": 46,
+  "fail": 0,
+  "skip": 0,
+  "replay": true,
+  "results": [
+    {
+      "id": "C01",
+      "expected": "SELECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "expected": "PREVIEWED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED"
+        ],
+        "phase": "PREVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "expected": "REVIEWED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "expected": "MOCK_STARTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "expected": "VERIFIED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "VERIFIED"
+        ],
+        "phase": "VERIFIED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "expected": "CONSENT_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "CONSENT_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "expected": "CONSENT_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "CONSENT_REJECTED"
+        ],
+        "phase": "PREVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "expected": "PREVIEW_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEW_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "expected": "PREVIEW_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEW_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "expected": "PREVIEW_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEW_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C11",
+      "expected": "PREVIEW_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEW_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "expected": "PREVIEW_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEW_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C13",
+      "expected": "PREVIEW_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEW_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C14",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "SELECTED",
+          "START_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C15",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "SELECTED",
+          "START_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C16",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "SELECTED",
+          "START_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C17",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "SELECTED",
+          "START_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C18",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "SELECTED",
+          "START_REJECTED"
+        ],
+        "phase": "SELECTED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C19",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "START_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C20",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "START_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C21",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "START_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C22",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "START_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C23",
+      "expected": "BUSY",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "BUSY"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C24",
+      "expected": "BUSY",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "BUSY"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C25",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "VERIFIED",
+          "START_REJECTED"
+        ],
+        "phase": "VERIFIED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C26",
+      "expected": "CANCEL_REQUESTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "CANCEL_REQUESTED"
+        ],
+        "phase": "CANCEL_REQUESTED",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C27",
+      "expected": "ALREADY_REQUESTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "CANCEL_REQUESTED",
+          "ALREADY_REQUESTED"
+        ],
+        "phase": "CANCEL_REQUESTED",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C28",
+      "expected": "CANCEL_UNSUPPORTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "CANCEL_UNSUPPORTED"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C29",
+      "expected": "STALE_EVENT",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "STALE_EVENT"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C30",
+      "expected": "STALE_EVENT",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "STALE_EVENT"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C31",
+      "expected": "STALE_EVENT",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "STALE_EVENT"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C32",
+      "expected": "STALE_EVENT",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "PROGRESS",
+          "STALE_EVENT"
+        ],
+        "phase": "RUNNING",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C33",
+      "expected": "STALE_EVENT",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "VERIFIED",
+          "STALE_EVENT"
+        ],
+        "phase": "VERIFIED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C34",
+      "expected": "RECONCILIATION_REQUIRED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "RECONCILIATION_REQUIRED"
+        ],
+        "phase": "RECONCILIATION_REQUIRED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C35",
+      "expected": "RECONCILIATION_REQUIRED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "RECONCILIATION_REQUIRED"
+        ],
+        "phase": "RECONCILIATION_REQUIRED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C36",
+      "expected": "CANCELLED_NO_CHANGE",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "CANCEL_REQUESTED",
+          "CANCELLED_NO_CHANGE"
+        ],
+        "phase": "CANCELLED_NO_CHANGE",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C37",
+      "expected": "RECONCILIATION_REQUIRED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "CANCEL_REQUESTED",
+          "RECONCILIATION_REQUIRED"
+        ],
+        "phase": "RECONCILIATION_REQUIRED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C38",
+      "expected": "RECONCILIATION_REQUIRED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "RECONCILIATION_REQUIRED"
+        ],
+        "phase": "RECONCILIATION_REQUIRED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C39",
+      "expected": "RECONCILIATION_REQUIRED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "RECONCILIATION_REQUIRED"
+        ],
+        "phase": "RECONCILIATION_REQUIRED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C40",
+      "expected": "FAILED_NO_CHANGE",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "FAILED_NO_CHANGE"
+        ],
+        "phase": "FAILED_NO_CHANGE",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C41",
+      "expected": "RECONCILIATION_REQUIRED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "RECONCILIATION_REQUIRED"
+        ],
+        "phase": "RECONCILIATION_REQUIRED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C42",
+      "expected": "PROGRESS",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "CANCEL_REQUESTED",
+          "PROGRESS"
+        ],
+        "phase": "CANCEL_REQUESTED",
+        "active": true,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C43",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "START_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C44",
+      "expected": "START_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "PREVIEW_REJECTED",
+          "START_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C45",
+      "expected": "CONSENT_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "CONSENT_REJECTED"
+        ],
+        "phase": "REVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C46",
+      "expected": "CONSENT_REJECTED",
+      "actual": {
+        "outputs": [
+          "SELECTED",
+          "PREVIEWED",
+          "REVIEWED",
+          "MOCK_STARTED",
+          "VERIFIED",
+          "PREVIEWED",
+          "CONSENT_REJECTED"
+        ],
+        "phase": "PREVIEWED",
+        "active": false,
+        "executionAuthorized": false,
+        "publicationAuthorized": false,
+        "mutationRequests": 0
+      },
+      "passed": true
+    }
+  ],
+  "production": "NOT TESTED"
+}

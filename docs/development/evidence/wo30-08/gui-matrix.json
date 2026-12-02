@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "sourceSha": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+  "environment": "qualified isolated Windows guest",
+  "status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "GUI01",
+      "area": "Shell",
+      "procedure": "Start standard-user isolated app; inspect home and title controls",
+      "acceptance": "Correct initial page; meaningful names for minimize/maximize/close and status; keyboard operation",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI02",
+      "area": "Shell",
+      "procedure": "Tab and Shift+Tab across sidebar, content, custom title bar",
+      "acceptance": "Visible focus; logical order; no trap; decorative glyph not sole name",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI03",
+      "area": "Shell",
+      "procedure": "Navigate via sidebar, dashboard, history and return",
+      "acceptance": "Selected item and page agree; preserve safe context; focus moves to meaningful target",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI04",
+      "area": "Shell",
+      "procedure": "Open invalid/unavailable module via test adapter",
+      "acceptance": "Accessible failure message; current valid page remains usable",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI05",
+      "area": "Shell",
+      "procedure": "Resize repeatedly and maximize/restore",
+      "acceptance": "No obscured safety controls; reachable scrolling; no content overlap",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI06",
+      "area": "Theme",
+      "procedure": "Change light/dark OS setting, then reopen and switch live",
+      "acceptance": "Supported theme behavior explicit; no unreadable content; no misleading dark-mode claim",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI07",
+      "area": "Theme",
+      "procedure": "Activate Windows contrast theme",
+      "acceptance": "Text and control state remain legible; focus and warnings distinguishable",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI08",
+      "area": "Motion",
+      "procedure": "Toggle Windows animation effects off/on; navigate and run synthetic read-only scan",
+      "acceptance": "Respect reduced-motion preference; no forced custom animation; final state unchanged",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI09",
+      "area": "Motion",
+      "procedure": "Rapidly navigate and cancel during progress animation",
+      "acceptance": "No stale timer or stale result; no focus theft or duplicate action",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI10",
+      "area": "UnifiedCare",
+      "procedure": "Start, stop, restart read-only scan twice",
+      "acceptance": "No duplicate run; cancel request distinct from terminal cancel; new run identity",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI11",
+      "area": "UnifiedCare",
+      "procedure": "Inject partial failure and unavailable observation",
+      "acceptance": "Progress and terminal outcome distinct; partial/unknown not healthy or success",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI12",
+      "area": "UnifiedCare",
+      "procedure": "Navigate away during read-only scan and return",
+      "acceptance": "Cancellation or explicit continued state; no stale callbacks or new execution consent",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI13",
+      "area": "SystemCare",
+      "procedure": "Select storage candidates and dry run",
+      "acceptance": "Selection, scope, estimated effect and risk announced; no mutation; production action stays disabled",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI14",
+      "area": "SystemCare",
+      "procedure": "Change selection after review",
+      "acceptance": "Stale approval invalidated; no automatic apply",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI15",
+      "area": "Performance",
+      "procedure": "Use existing GuiProbe start/stop on qualified guest",
+      "acceptance": "Capture structured result and verify no mutation; PARTIAL probe not full GUI PASS",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI16",
+      "area": "Performance",
+      "procedure": "Complete read-only measurement with intentional load and missing evidence",
+      "acceptance": "Explain evidence coverage and uncertainty; result and plan separated",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI17",
+      "area": "Vault",
+      "procedure": "Open synthetic v5 copy read-only and inspect existing UIA IDs",
+      "acceptance": "Status and format accessible; original bytes preserved; AV3 production write disabled",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI18",
+      "area": "Vault",
+      "procedure": "Keyboard-only enter/cancel password and recovery code using synthetic values",
+      "acceptance": "Persistent accessible field label; no secret in UIA logs, screenshot or clipboard",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI19",
+      "area": "Vault",
+      "procedure": "Cancel import/export file picker in test guest",
+      "acceptance": "Focus returns; no unintended writes; selection state consistent",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI20",
+      "area": "Vault",
+      "procedure": "Auto-lock during navigation/idle using synthetic fixture",
+      "acceptance": "Lock state announced; no secret retained in visible history; safe focus",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI21",
+      "area": "SecureDelete",
+      "procedure": "Use synthetic target, preview only, change target and cancel",
+      "acceptance": "Exact targets and irreversibility announced; no action without current approval",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI22",
+      "area": "DevicePurge",
+      "procedure": "Open support analysis against synthetic/mock result; do not execute purge",
+      "acceptance": "Unsupported/blocked status explicit; execute gate remains disabled when unqualified",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI23",
+      "area": "Update",
+      "procedure": "Cancel file picker; select untrusted package for inspection only",
+      "acceptance": "Focus restored; content verification distinguished from publisher authentication",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI24",
+      "area": "Update",
+      "procedure": "Test cancellation before mutation with isolated fixture",
+      "acceptance": "Preparation cancel distinct from recovery pending; no false success",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI25",
+      "area": "Recovery",
+      "procedure": "Use existing read-only recovery window probe",
+      "acceptance": "UIA status/refresh/close present; refresh not execution; preserve data",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI26",
+      "area": "Recovery",
+      "procedure": "Inject unknown content, sharing violation and failed reconciliation",
+      "acceptance": "No unsafe restore; request control blocked when evidence invalid; manual/deferred distinct",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI27",
+      "area": "Recovery",
+      "procedure": "Decline UAC in checkpointed guest with approved fixture",
+      "acceptance": "No unintended mutation; accessible cancelled status; pending evidence preserved",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI28",
+      "area": "Recovery",
+      "procedure": "Simulate original verified and restored result separately",
+      "acceptance": "No-copy state distinct from actual restoration and update success",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI29",
+      "area": "History",
+      "procedure": "Inspect partial failure, cancelled, original preserved and restored records",
+      "acceptance": "Accurate terminal states, keyboard navigation, no secret export",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI30",
+      "area": "Settings",
+      "procedure": "Toggle permitted settings in isolated profile then close/reopen",
+      "acceptance": "State persists; focus and labels clear; background/exit distinction",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI31",
+      "area": "Cross-cutting",
+      "procedure": "Narrator and UIA inspect all critical flows",
+      "acceptance": "Name, role, state, value, focus and live announcements verified; no repeated announcement flood",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "GUI32",
+      "area": "Cross-cutting",
+      "procedure": "Repeat critical flows at 100/125/150/200% DPI and narrow logical widths",
+      "acceptance": "No clipping or unreachable controls; text enlargement and monitor switch tested; screenshots and UIA evidence",
+      "status": "NOT TESTED"
+    }
+  ]
+}
