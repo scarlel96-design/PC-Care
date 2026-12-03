@@ -1,0 +1,29 @@
+# 전체 연구 문서 색인
+기준일 2026-12-03 | 문서화 및 사전 연구 | 제품 실행 검증 아님.
+## 원본 (불변)
+- [DR 첨부 원본](original-research/deep-research/REPORT.md)
+- [GPT R01 보고서](20261203/README.md), [후보/점수](20261203/CANDIDATES.md), [출처](20261203/SOURCES.md), [검증](20261203/VALIDATION.md), [상태](20261203/STATE.json).
+- [원본 지시서 등록부](instructions/README.md), [통합 지시서](instructions/03-INTEGRATED-RESEARCH.md), [보존 지시서](instructions/04-DOCUMENTATION.md).
+
+## 정리 문서
+- [CHANGELOG.md](CHANGELOG.md)
+- [REQUIREMENTS.md](REQUIREMENTS.md)
+- [RESEARCH-STATUS.md](RESEARCH-STATUS.md)
+- [architecture/RECOMMENDED-ARCHITECTURE.md](architecture/RECOMMENDED-ARCHITECTURE.md)
+- [decisions/DECISION-REGISTER.md](decisions/DECISION-REGISTER.md)
+- [decisions/UNRESOLVED-ISSUES.md](decisions/UNRESOLVED-ISSUES.md)
+- [evaluation/EVALUATION-MATRIX.md](evaluation/EVALUATION-MATRIX.md)
+- [evaluation/TECHNOLOGY-CATALOG.md](evaluation/TECHNOLOGY-CATALOG.md)
+- [evidence/EVIDENCE-INDEX.md](evidence/EVIDENCE-INDEX.md)
+- [evidence/WORK-RECORD.md](evidence/WORK-RECORD.md)
+- [integrated-research/CONSOLIDATED-REPORT.md](integrated-research/CONSOLIDATED-REPORT.md)
+- [integrated-research/CROSS-VALIDATION.md](integrated-research/CROSS-VALIDATION.md)
+- [planning/DEVELOPMENT-ROADMAP.md](planning/DEVELOPMENT-ROADMAP.md)
+- [planning/ENTRYPOINT-PROPOSAL.md](planning/ENTRYPOINT-PROPOSAL.md)
+- [planning/VERIFICATION-PLAN.md](planning/VERIFICATION-PLAN.md)
+- [references/SOURCE-REGISTER.md](references/SOURCE-REGISTER.md)
+- [security/SUPPLY-CHAIN-REGISTER.md](security/SUPPLY-CHAIN-REGISTER.md)
+- [security/THREAT-MODEL.md](security/THREAT-MODEL.md)
+- [후보별 개별 평가 문서](evaluation/TECHNOLOGY-CATALOG.md): 67개. 개별 TECH 파일에서 판정·근거를 갱신한다.
+
+원본 위치를 복사하지 않고 직접 연결했다. 미완료 자료는 [누락 원장](decisions/UNRESOLVED-ISSUES.md)에서 추적한다. 기존 START_HERE 변경은 [별도 제안](planning/ENTRYPOINT-PROPOSAL.md).

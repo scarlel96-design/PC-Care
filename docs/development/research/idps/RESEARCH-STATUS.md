@@ -1,0 +1,14 @@
+# IDPS 연구 상태
+기준일 2026-12-03 | 문서화 및 사전 연구 | 제품 실행 검증 아님.
+작업 GPT-IDPS-DOC-01: PARTIAL (원본 누락 및 전체 기술 검증 미완료). R01 PARTIAL, DR 사전 타당성. 통합 연구 초기 보존판 PARTIAL. 기술 채택 HOLD / 기존 제품 Phase 1 NO-GO / 통합 HOLD. 신규 제품 작업 승인 없음.
+
+완료: R01 5개 원본 보존, 첨부 DR·통합 지시 blob 확보, 이번 채팅 지시 전사, 67개 TECH 후보 문서와 출처·요구·검증·결정 색인. 최근 확정 이전 연구 SHA aa28d60b4967f5b5e0e37c851120edaccafd3a81. 이번 문서의 커밋 SHA는 현재 Git HEAD와 [작업 기록](evidence/WORK-RECORD.md)의 후속 원격 검증 증거로 확인한다. 자기 커밋 SHA를 같은 커밋 파일에 삽입하지 않는다.
+
+다음 연구 (각각 착수 전 live refs, owner, allowlist 기록):
+- GPT-IDPS-R02 READY (문서/공개 소스): 후보 최신 release/commit, 원본 라이선스, 전이 의존성, CVE·서명·독립 감사·CI; 미검증만 조사.
+- GPT-IDPS-R03 PENDING: PC-Care call graph, 데이터/권한/정책 경계, 합성 fixture.
+- GPT-IDPS-R04 PENDING: 두 원본의 독립 교차 검증 및 후보 재평가; 현재 예비 대조와 구분.
+- GPT-IDPS-R05 PENDING: 독립 실증 계약·환경 및 적격 owner 증거 검토; 제품 승인 전.
+- 원본 확보 작업은 병행 가능; ISSUE-01~03/08/09.
+
+후보: H/A+ 공통 OS+기존 PC-Care+관찰 우선. YARA-X/Sigma, 선택 센서·격리는 검증 후 판단. 신규 kernel/AV/TLS MITM/상시 클라우드 기본 제외. [후보 원장](evaluation/TECHNOLOGY-CATALOG.md), [미해결](decisions/UNRESOLVED-ISSUES.md), [색인](MASTER-INDEX.md). WO30 큐는 별도이며 COD-WO30-B 유지.
