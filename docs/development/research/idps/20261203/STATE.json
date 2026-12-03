@@ -1,0 +1,46 @@
+{
+  "id": "GPT-IDPS-R01",
+  "owner": "GPT",
+  "observedOn": "2026-12-03",
+  "status": "PARTIAL",
+  "recommendation": "PROPOSED_H_STAGED_HYBRID",
+  "deepResearchUsed": false,
+  "codexUsed": false,
+  "baseline": {
+    "main": "5e0875e06e617841d0f8854a2151d169cbbffb65",
+    "product": "f1d4e7a4872aca8d1114183840441d687a8b5c5e",
+    "qa": "e61db33834770e42940f39ccb6c1714944925c0c",
+    "docs": "aba4a06e6cf328b159b1ebca867e2b732aacc0e9",
+    "openPrs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "nextExistingTask": "COD-WO30-B"
+  },
+  "allowedPaths": [
+    "docs/development/research/idps/20261203/**"
+  ],
+  "productPhase1": "NO-GO",
+  "mergeApproval": "HOLD",
+  "productChanges": false,
+  "osChanges": false,
+  "dependenciesAdded": false,
+  "productionGateChanges": false,
+  "testsExecuted": 0,
+  "externalCandidateRows": 30,
+  "scoreStatus": "PROVISIONAL_PARTIAL_NO_FINAL_TOTAL",
+  "evidence": "GITHUB_READS_AND_WEB_DOCUMENTS_ONLY",
+  "blocked": [
+    "full source/call graph audit",
+    "full chat archive",
+    "complete worldwide search and Codeberg robots",
+    "per-candidate license dependency CVE audit and signed binary verification",
+    "Windows qualification and independent performance",
+    "service-specific session support"
+  ],
+  "nextResearch": "GPT-IDPS-R02",
+  "notes": "Separate research branch based on handoff docs; existing queue/state untouched. No final adoption."
+}
