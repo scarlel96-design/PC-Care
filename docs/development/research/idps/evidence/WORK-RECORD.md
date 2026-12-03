@@ -3,3 +3,5 @@
 담당 GPT. 사용자 명시 승인: 연구 문서만 보존. 기준 aa28d60b4967f5b5e0e37c851120edaccafd3a81 (docs/gpt-idps-research-20261203). 허용 경로 docs/development/research/idps/** 신규 파일만. 원본 20261203/** 불변. main 5e0875e06e617841d0f8854a2151d169cbbffb65, 제품 f1d4e7a4872aca8d1114183840441d687a8b5c5e, QA e61db33834770e42940f39ccb6c1714944925c0c, 문서 aba4a06e6cf328b159b1ebca867e2b732aacc0e9, PR #1~5 draft. AGENTS 및 필수 개발 문서 조회. WORK_QUEUE COD-WO30-B 유지.
 
 목표: 원본 확보 범위 보존, 독립 TECH 문서, 요구/ADR/RISK/ISSUE/EVID/TEST/SRC 색인, 변경 범위·민감정보 검사. Python UTF-8 파일 읽기 및 hashlib.sha256/Git blob SHA-1 대조, GitHub create_blob 2건 일치. 정규식 점검: 실제 key 형식·private-key header·email (알려진 패턴만). 원문 외부 자료 재배포 금지. 코드/CI/OS/의존성/제품 게이트 변경 없음. Codex 사용 없음. 실제 Windows 시험 0. 제출 결과 및 원격 대조는 후속 불변 검증 기록에서 확인한다. 최종 PARTIAL: ISSUE-01~10. [증거](EVIDENCE-INDEX.md).
+
+게시 후 실제 검증: [REMOTE-VERIFICATION](REMOTE-VERIFICATION.md).

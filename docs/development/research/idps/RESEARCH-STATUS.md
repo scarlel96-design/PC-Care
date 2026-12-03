@@ -2,7 +2,7 @@
 기준일 2026-12-03 | 문서화 및 사전 연구 | 제품 실행 검증 아님.
 작업 GPT-IDPS-DOC-01: PARTIAL (원본 누락 및 전체 기술 검증 미완료). R01 PARTIAL, DR 사전 타당성. 통합 연구 초기 보존판 PARTIAL. 기술 채택 HOLD / 기존 제품 Phase 1 NO-GO / 통합 HOLD. 신규 제품 작업 승인 없음.
 
-완료: R01 5개 원본 보존, 첨부 DR·통합 지시 blob 확보, 이번 채팅 지시 전사, 67개 TECH 후보 문서와 출처·요구·검증·결정 색인. 최근 확정 이전 연구 SHA aa28d60b4967f5b5e0e37c851120edaccafd3a81. 이번 문서의 커밋 SHA는 현재 Git HEAD와 [작업 기록](evidence/WORK-RECORD.md)의 후속 원격 검증 증거로 확인한다. 자기 커밋 SHA를 같은 커밋 파일에 삽입하지 않는다.
+완료: R01 5개 원본 보존, 첨부 DR·통합 지시 blob 확보, 이번 채팅 지시 전사, 67개 TECH 후보 문서와 출처·요구·검증·결정 색인. 최근 확정 이전 연구 SHA aa28d60b4967f5b5e0e37c851120edaccafd3a81. 문서화 본편 게시 SHA 8bbc537c475e42245a66550a7db6c9c4ac88e217. [원격 게시 검증](evidence/REMOTE-VERIFICATION.md)에서 실제 대조 결과를 확인한다. 자기 커밋 SHA를 같은 커밋 파일에 삽입하지 않는다.
 
 다음 연구 (각각 착수 전 live refs, owner, allowlist 기록):
 - GPT-IDPS-R02 READY (문서/공개 소스): 후보 최신 release/commit, 원본 라이선스, 전이 의존성, CVE·서명·독립 감사·CI; 미검증만 조사.
