@@ -45,3 +45,6 @@
 
 ## 2026-12-06 — R02K
 [R02K 검토](evidence/R02K-REPORT-20261206.md), [착수 기록](evidence/R02K-PREFLIGHT-20261206.md). Fibratus 고정 릴리스/개발 소스, 선택 Go 공지 8개 범위 검사(6 일치, 2 범위 외), HTML 의존성 내부 호출 및 HTTP API·권한·규칙 경계 확인. 실제 도달성/바이너리 미검증; 기본 내장 제외 및 조건부 HOLD 유지. 합성 사례 14개 NOT RUN, 누적 130. R02 PARTIAL, ISSUE-04/05/07 미해결. 다음 R02L YARA-X/Sigma 출처 및 규칙 라이선스, 이후 R03–05. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02L
+[R02L 검토](evidence/R02L-REPORT-20261206.md), [착수 기록](evidence/R02L-PREFLIGHT-20261206.md). YARA-X 1.25.0 직렬화 변경/신뢰·자원 경계, Sigma 3769 YAML 파일 및 표본 5개 메타데이터, DRL1.1 표시 조건, pySigma 2.4.0 LGPL/보안 수정 확인. 실제 합성 판단 함수 20 PASS/0 FAIL(제품 시험 아님); 별도 16개 적격성 사례 NOT RUN, 누적 146. 외부 CI 5건 추가, 누적 352. R02 PARTIAL, 채택 HOLD, ISSUE-04/05/07 미해결. 다음 제안 R03A 실제 제품 경계 감사; krabsetw 비교는 측정 격차 확인 전 보류. WO30/AV3/출시 상태 유지.
