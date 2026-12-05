@@ -12,3 +12,6 @@
 - 원본 확보 작업은 병행 가능; ISSUE-01~03/08/09.
 
 후보: H/A+ 공통 OS+기존 PC-Care+관찰 우선. YARA-X/Sigma, 선택 센서·격리는 검증 후 판단. 신규 kernel/AV/TLS MITM/상시 클라우드 기본 제외. [후보 원장](evaluation/TECHNOLOGY-CATALOG.md), [미해결](decisions/UNRESOLVED-ISSUES.md), [색인](MASTER-INDEX.md). WO30 큐는 별도이며 COD-WO30-B 유지.
+
+## 2026-12-05 — R02A
+[R02A 추가 공급망 검토](evidence/R02A-REPORT-20261205.md), [착수 기록](evidence/R02A-PREFLIGHT-20261205.md). R02 PARTIAL: 3개 OSS 후보의 릴리스·커밋·라이선스·CI 및 선택 공지 확인; PC-Care 라이선스 경계 확인. 채택 HOLD, ISSUE-04 미해결. 다음 R02B 조건부 후보 및 미검증 공급망. WO30 별도 COD-WO30-B 유지. 이 기록은 별도 후속 연구 브랜치에만 존재하며 원본 상태 기록은 보존한다.
