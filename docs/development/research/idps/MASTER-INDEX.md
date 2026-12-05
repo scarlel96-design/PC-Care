@@ -29,3 +29,5 @@
 원본 위치를 복사하지 않고 직접 연결했다. 미완료 자료는 [누락 원장](decisions/UNRESOLVED-ISSUES.md)에서 추적한다. 기존 START_HERE 변경은 [별도 제안](planning/ENTRYPOINT-PROPOSAL.md).
 
 - [게시 후 원격 검증 및 최종 자체 감사](evidence/REMOTE-VERIFICATION.md).
+
+- [R02A PRE-FLIGHT](evidence/R02A-PREFLIGHT-20261205.md) 및 [R02A 공급망 검토](evidence/R02A-REPORT-20261205.md): 2026-12-05, PARTIAL; 원본 TECH 문서의 추가 증거.
