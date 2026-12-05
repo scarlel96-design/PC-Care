@@ -27,3 +27,6 @@
 
 ## 2026-12-06 — R02E
 [R02E 검토](evidence/R02E-REPORT-20261206.md), [착수 기록](evidence/R02E-PREFLIGHT-20261206.md). 제외 우선 검토 11/11 기록 완료; 원래 OSS 분류 후보 30/30 제한적 검토, 전체 30/67. R02 PARTIAL, 채택 HOLD, ISSUE-04 미해결. CI 129건(122 성공/3 실패/4 생략), 5개 저장소 0건. krabsetw 순수 .NET 5.x 비교 후보 기록; 기존 TraceEvent 변경 없음. 다음 R02F: Windows native/브라우저/추가 기술, 우선순위에 따라 분할. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02F
+[R02F 검토](evidence/R02F-REPORT-20261206.md), [착수 기록](evidence/R02F-PREFLIGHT-20261206.md). P0 Windows native 11/23 문서 검토 완료; 총 41/67 제한적 검토, R02 PARTIAL. SAC 배포 시점/문서 불일치, App Control 정책 소유권, DPAPI/CG/TPM 보호 한계, PPL 적격성 경계 확인. 합성 사례 20개 설계 NOT RUN; 문서 구조 검사만 실행. 채택 HOLD, ISSUE-04/07 미해결. 다음 R02G 잔여 native 12개, R02H 추가/브라우저 기술. WO30/AV3/출시 상태 유지.
