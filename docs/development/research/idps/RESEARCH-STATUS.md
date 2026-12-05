@@ -30,3 +30,6 @@
 
 ## 2026-12-06 — R02F
 [R02F 검토](evidence/R02F-REPORT-20261206.md), [착수 기록](evidence/R02F-PREFLIGHT-20261206.md). P0 Windows native 11/23 문서 검토 완료; 총 41/67 제한적 검토, R02 PARTIAL. SAC 배포 시점/문서 불일치, App Control 정책 소유권, DPAPI/CG/TPM 보호 한계, PPL 적격성 경계 확인. 합성 사례 20개 설계 NOT RUN; 문서 구조 검사만 실행. 채택 HOLD, ISSUE-04/07 미해결. 다음 R02G 잔여 native 12개, R02H 추가/브라우저 기술. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02G
+[R02G 검토](evidence/R02G-REPORT-20261206.md), [착수 기록](evidence/R02G-PREFLIGHT-20261206.md). Windows native 나머지 12/12 문서 검토, 누적 23/23 native 및 전체 53/67 제한적 검토. CFA 읽기 보호 한계, Network Protection QUIC/ECH, WFP 동적 세션, ETW 손실, Secure Boot 2026 CA 전환, 격리·driver 경계 기록. 합성 사례 30개 설계 NOT RUN; 문서 구조만 검사. R02 PARTIAL, 채택 HOLD, ISSUE-04/07 미해결. 다음 R02H browser/session EXT-001~007, 이후 R02I. WO30/AV3/출시 상태 유지.
