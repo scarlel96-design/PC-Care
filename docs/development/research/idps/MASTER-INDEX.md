@@ -45,3 +45,5 @@
 - [R02G PRE-FLIGHT](evidence/R02G-PREFLIGHT-20261206.md) 및 [R02G Windows 네이티브 보호 경계](evidence/R02G-REPORT-20261206.md): 잔여 12개, 합성 사례 30개 미실행, R02 PARTIAL.
 
 - [R02H PRE-FLIGHT](evidence/R02H-PREFLIGHT-20261206.md) 및 [R02H 브라우저·세션 보호 경계](evidence/R02H-REPORT-20261206.md): 7개, 합성 사례 26개 미실행, R02 PARTIAL.
+
+- [R02I PRE-FLIGHT](evidence/R02I-PREFLIGHT-20261206.md) 및 [R02I 추가 보안 기술 검토](evidence/R02I-REPORT-20261206.md): 잔여 7개, 전체 67/67 제한적 검토, 합성 사례 22개 미실행; R02 PARTIAL.

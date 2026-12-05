@@ -36,3 +36,6 @@
 
 ## 2026-12-06 — R02H
 [R02H 검토](evidence/R02H-REPORT-20261206.md), [착수 기록](evidence/R02H-PREFLIGHT-20261206.md). 브라우저/세션 7/7 제한적 문서 검토, 전체 60/67. Chrome 145 DBSC 및 서버 지원 조건, WebAuthn L3 2026-08-25 REC, Electron 45 safeStorage 변경 및 동일 사용자 한계, OpenAI 공개 passkey/세션 종료 기능 확인. 서비스별 DBSC/DPoP 배포 UNKNOWN. 합성 사례 26개 설계 NOT RUN, 구조 검사만 실행. R02 PARTIAL, 채택 HOLD, ISSUE-04/07 미해결. 다음 R02I EXT-008~014. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02I
+[R02I 검토](evidence/R02I-REPORT-20261206.md), [착수 기록](evidence/R02I-PREFLIGHT-20261206.md). 잔여 EXT 7/7, 전체 67/67 제한적 검토 완료(채택/적격성 완료 아님). Sysmon 내장/standalone 공존 불가, Purview Edge for Business의 관리형 AI 앱 DLP 경계, Falco Linux 중심, AkesoDLP MIT PoC 확인. 외부 CI 기록 21건 추가(성공 21, 이 중 18 의존성 작업); 누적 347건. 합성 사례 22개 설계 NOT RUN, 누적 98개 미실행. R02 PARTIAL, 채택 HOLD, ISSUE-04/07 미해결. 다음 제안 R02J 기존 TraceEvent 3.2.8/4.0.2 정적 비교, 이후 우선 잔여 공급망 및 R03–05. WO30/AV3/출시 상태 유지.
