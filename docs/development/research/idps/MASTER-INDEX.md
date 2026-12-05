@@ -39,3 +39,5 @@
 - [R02D PRE-FLIGHT](evidence/R02D-PREFLIGHT-20261205.md) 및 [R02D 공급망 검토](evidence/R02D-REPORT-20261205.md): EDR·탐지 6개, PARTIAL.
 
 - [R02E PRE-FLIGHT](evidence/R02E-PREFLIGHT-20261206.md) 및 [R02E 공급망 검토](evidence/R02E-REPORT-20261206.md): 나머지 11개 기본 제외 후보, 30/30 제한적 검토; 부모 R02 PARTIAL.
+
+- [R02F PRE-FLIGHT](evidence/R02F-PREFLIGHT-20261206.md) 및 [R02F Windows 네이티브 보호 경계](evidence/R02F-REPORT-20261206.md): P0 11개, 합성 사례 20개 미실행, R02 PARTIAL.
