@@ -37,3 +37,5 @@
 - [R02C PRE-FLIGHT](evidence/R02C-PREFLIGHT-20261205.md) 및 [R02C 공급망 검토](evidence/R02C-REPORT-20261205.md): 격리·네트워크·자격 증명 5개 후보, PARTIAL.
 
 - [R02D PRE-FLIGHT](evidence/R02D-PREFLIGHT-20261205.md) 및 [R02D 공급망 검토](evidence/R02D-REPORT-20261205.md): EDR·탐지 6개, PARTIAL.
+
+- [R02E PRE-FLIGHT](evidence/R02E-PREFLIGHT-20261206.md) 및 [R02E 공급망 검토](evidence/R02E-REPORT-20261206.md): 나머지 11개 기본 제외 후보, 30/30 제한적 검토; 부모 R02 PARTIAL.

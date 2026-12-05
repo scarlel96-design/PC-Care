@@ -24,3 +24,6 @@
 
 ## 2026-12-05 — R02D
 [R02D 검토](evidence/R02D-REPORT-20261205.md), [착수 기록](evidence/R02D-PREFLIGHT-20261205.md). R02 PARTIAL: 추가 6개, 누적 19/30 OSS 분류 후보의 제한적 근거(분류는 라이선스 승인 아님). CI 98건 성공 조회, 2개 프로젝트 0건 반환. Kestrel/Manara 최신 릴리스 미확인(404), OpenEDR CASL, Elkeid Windows 기업판 및 배포 제한, Wazuh GPLv2 경계, YARA 유지보수 모드 확인. 채택 HOLD; ISSUE-04 미해결. 다음 R02E. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02E
+[R02E 검토](evidence/R02E-REPORT-20261206.md), [착수 기록](evidence/R02E-PREFLIGHT-20261206.md). 제외 우선 검토 11/11 기록 완료; 원래 OSS 분류 후보 30/30 제한적 검토, 전체 30/67. R02 PARTIAL, 채택 HOLD, ISSUE-04 미해결. CI 129건(122 성공/3 실패/4 생략), 5개 저장소 0건. krabsetw 순수 .NET 5.x 비교 후보 기록; 기존 TraceEvent 변경 없음. 다음 R02F: Windows native/브라우저/추가 기술, 우선순위에 따라 분할. WO30/AV3/출시 상태 유지.
