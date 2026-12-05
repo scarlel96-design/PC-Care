@@ -42,3 +42,6 @@
 
 ## 2026-12-06 — R02J
 [R02J 검토](evidence/R02J-REPORT-20261206.md), [착수 기록](evidence/R02J-PREFLIGHT-20261206.md). TraceEvent 3.2.8/4.0.2 선택 소스 정적 비교 완료; 실제 숫자 필드 경계 검사 호출 경로 확인, 직접 의존성 7개 중 최소 버전 3개 변경, API 선언 패턴 25/25 양쪽 일치. 업데이트 적격성 PARTIAL/HOLD; 기존 pin 유지. 18개 검증 사례 NOT RUN, 누적 116개. R02 PARTIAL, 채택 HOLD, ISSUE-04/05/07 미해결. 다음 R02K Fibratus 공급망/도달성, 이후 규칙 출처/비교 및 R03–05. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02K
+[R02K 검토](evidence/R02K-REPORT-20261206.md), [착수 기록](evidence/R02K-PREFLIGHT-20261206.md). Fibratus 고정 릴리스/개발 소스, 선택 Go 공지 8개 범위 검사(6 일치, 2 범위 외), HTML 의존성 내부 호출 및 HTTP API·권한·규칙 경계 확인. 실제 도달성/바이너리 미검증; 기본 내장 제외 및 조건부 HOLD 유지. 합성 사례 14개 NOT RUN, 누적 130. R02 PARTIAL, ISSUE-04/05/07 미해결. 다음 R02L YARA-X/Sigma 출처 및 규칙 라이선스, 이후 R03–05. WO30/AV3/출시 상태 유지.
