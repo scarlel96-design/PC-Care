@@ -33,3 +33,6 @@
 
 ## 2026-12-06 — R02G
 [R02G 검토](evidence/R02G-REPORT-20261206.md), [착수 기록](evidence/R02G-PREFLIGHT-20261206.md). Windows native 나머지 12/12 문서 검토, 누적 23/23 native 및 전체 53/67 제한적 검토. CFA 읽기 보호 한계, Network Protection QUIC/ECH, WFP 동적 세션, ETW 손실, Secure Boot 2026 CA 전환, 격리·driver 경계 기록. 합성 사례 30개 설계 NOT RUN; 문서 구조만 검사. R02 PARTIAL, 채택 HOLD, ISSUE-04/07 미해결. 다음 R02H browser/session EXT-001~007, 이후 R02I. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02H
+[R02H 검토](evidence/R02H-REPORT-20261206.md), [착수 기록](evidence/R02H-PREFLIGHT-20261206.md). 브라우저/세션 7/7 제한적 문서 검토, 전체 60/67. Chrome 145 DBSC 및 서버 지원 조건, WebAuthn L3 2026-08-25 REC, Electron 45 safeStorage 변경 및 동일 사용자 한계, OpenAI 공개 passkey/세션 종료 기능 확인. 서비스별 DBSC/DPoP 배포 UNKNOWN. 합성 사례 26개 설계 NOT RUN, 구조 검사만 실행. R02 PARTIAL, 채택 HOLD, ISSUE-04/07 미해결. 다음 R02I EXT-008~014. WO30/AV3/출시 상태 유지.
