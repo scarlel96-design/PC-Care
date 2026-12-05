@@ -15,3 +15,6 @@
 
 ## 2026-12-05 — R02A
 [R02A 추가 공급망 검토](evidence/R02A-REPORT-20261205.md), [착수 기록](evidence/R02A-PREFLIGHT-20261205.md). R02 PARTIAL: 3개 OSS 후보의 릴리스·커밋·라이선스·CI 및 선택 공지 확인; PC-Care 라이선스 경계 확인. 채택 HOLD, ISSUE-04 미해결. 다음 R02B 조건부 후보 및 미검증 공급망. WO30 별도 COD-WO30-B 유지. 이 기록은 별도 후속 연구 브랜치에만 존재하며 원본 상태 기록은 보존한다.
+
+## 2026-12-05 — R02B
+[R02B 검토](evidence/R02B-REPORT-20261205.md), [착수 기록](evidence/R02B-PREFLIGHT-20261205.md). R02 PARTIAL: 추가 5개 OSS 후보, 누적 8/30 OSS 후보의 제한적 근거. CI 48건 조회(47 성공/1 생략, 재실행 아님). Fibratus 최신 릴리스의 의존성 후속 공지 버전 범위 일치(도달성 미확인); 기존 TraceEvent 3.2.8과 최신 4.0.2 검증 우선. 채택 HOLD, ISSUE-04 미해결, 다음 R02C. COD-WO30-B 별도, Phase 1 NO-GO 유지.
