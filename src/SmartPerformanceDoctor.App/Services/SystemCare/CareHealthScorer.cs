@@ -5,6 +5,7 @@ namespace SmartPerformanceDoctor.App.Services.SystemCare;
 public sealed class CareHealthReport
 {
     public int Score { get; init; }
+    public bool HasMeasuredScore { get; init; }
     public string Grade { get; init; } = "";
     public string Summary { get; init; } = "";
     public int SafeCount { get; init; }
@@ -17,13 +18,13 @@ public static class CareHealthScorer
 {
     public static CareHealthReport Score(IReadOnlyList<CareFinding> findings)
     {
-        if (findings.Count == 0)
+        if (!findings.Any(f => f.Confidence > 0 && f.RiskCode is ("safe" or "review" or "caution" or "highrisk" or "blocked")))
         {
             return new CareHealthReport
             {
                 Score = 100,
-                Grade = "우수",
-                Summary = "검사 항목에서 특이 사항이 없습니다.",
+                Grade = "판정 불가",
+                Summary = "점수를 계산할 수 있는 관찰값이 없습니다.",
                 SafeCount = 0
             };
         }
@@ -57,6 +58,7 @@ public static class CareHealthScorer
         return new CareHealthReport
         {
             Score = score,
+            HasMeasuredScore = true,
             Grade = grade,
             Summary = $"건강 점수 {score}점 ({grade}) · 안전 {safe} · 확인 {review} · 주의 {caution}",
             SafeCount = safe,

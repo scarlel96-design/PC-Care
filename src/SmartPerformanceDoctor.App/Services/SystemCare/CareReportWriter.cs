@@ -29,7 +29,7 @@ internal static class CareReportWriter
         html.AppendLine("<h1>시스템 케어 검사 보고서</h1>");
         html.Append("<p class=\"meta\"><b>모드:</b> ").Append(System.Net.WebUtility.HtmlEncode(result.ModuleTitle)).AppendLine("</p>");
         html.Append("<p class=\"meta\"><b>요약:</b> ").Append(System.Net.WebUtility.HtmlEncode(result.Summary)).AppendLine("</p>");
-        html.Append("<p class=\"meta\"><b>건강 점수:</b> ").Append(result.HealthScore).Append("점 (")
+        html.Append("<p class=\"meta\"><b>건강 점수:</b> ").Append(result.HealthScoreText).Append(" (")
             .Append(System.Net.WebUtility.HtmlEncode(result.HealthGrade)).AppendLine(")</p>");
         html.Append("<p class=\"meta\"><b>감사 체인:</b> ").Append(result.AuditChainValid ? "정상" : "주의").AppendLine("</p>");
         html.Append("<p class=\"meta\"><b>기록 폴더:</b> ").Append(System.Net.WebUtility.HtmlEncode(auditFolder)).AppendLine("</p>");

@@ -57,6 +57,8 @@ public sealed class CareScanResult
     public string ModuleTitle { get; init; } = "";
     public string Summary { get; init; } = "";
     public int HealthScore { get; init; }
+    public bool HasMeasuredScore { get; init; }
+    public string HealthScoreText => HasMeasuredScore ? HealthScore.ToString() : "--";
     public string HealthGrade { get; init; } = "";
     public bool AuditChainValid { get; init; }
     public IReadOnlyList<string> EnabledTasks { get; init; } = Array.Empty<string>();

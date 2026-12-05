@@ -171,7 +171,7 @@ public sealed class SystemCareViewModel : ObservableObject
 
             _lastScan = await _service.ScanByTasksAsync(mode, taskIds, progress, cancellationToken);
             SummaryLine = SimplifySummary(_lastScan.Summary);
-            HealthScoreText = _lastScan.HealthScore.ToString();
+            HealthScoreText = _lastScan.HealthScoreText;
             HealthLine = $"등급 {_lastScan.HealthGrade}";
             Progress = 100;
             ProgressPhaseTitle = "결과 · 100%";

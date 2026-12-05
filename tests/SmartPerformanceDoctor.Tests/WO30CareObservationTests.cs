@@ -6,6 +6,33 @@ namespace SmartPerformanceDoctor.Tests;
 public sealed class WO30CareObservationTests
 {
     [Theory]
+    [InlineData("[]", "safe")]
+    [InlineData("[{\"Name\":\"Fixture\",\"State\":\"Stopped\"}]", "review")]
+    [InlineData("[{\"Name\":\"Fixture\",\"State\":\"Start Pending\"}]", "review")]
+    [InlineData("[{\"Name\":\"Fixture\"}]", "unavailable")]
+    [InlineData("null", "unavailable")]
+    [InlineData("invalid", "unavailable")]
+    public void ServiceStateIsNotAStartFailure(string json, string expected)
+    {
+        var finding = CareSystemProbes.EvaluateStoppedServices(json);
+        Assert.Equal(expected, finding.RiskCode);
+        Assert.False(finding.CanAutoApply);
+    }
+
+    [Fact]
+    public void NoObservationsDoNotProduceAnExcellentGrade()
+    {
+        var empty = CareHealthScorer.Score([]);
+        var unreadable = CareHealthScorer.Score([CareStorageObservation.Space("fixture", 0, 0)]);
+        var measured = CareHealthScorer.Score([CareStorageObservation.Space("fixture", 100, 40)]);
+        Assert.False(empty.HasMeasuredScore);
+        Assert.False(unreadable.HasMeasuredScore);
+        Assert.Equal("판정 불가", unreadable.Grade);
+        Assert.True(measured.HasMeasuredScore);
+        Assert.Equal(100, measured.Score);
+    }
+
+    [Theory]
     [InlineData("", false, "unavailable")]
     [InlineData("[]", false, "unavailable")]
     [InlineData("null", false, "unavailable")]

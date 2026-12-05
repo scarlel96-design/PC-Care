@@ -172,7 +172,7 @@ public sealed class SystemCareService
             var health = CareHealthScorer.Score(evaluatedFindings);
             var suppressedActions = findings.Count(f => f.CanAutoApply) - evaluatedFindings.Count(f => f.CanAutoApply);
             CareAuditChain.Append(audit, "quality-gate", $"중복·오탐·자동 처리 차단 {Math.Max(0, suppressedActions)}개");
-            CareAuditChain.Append(audit, "scan-complete", $"발견 {evaluatedFindings.Count} · 점수 {health.Score}");
+            CareAuditChain.Append(audit, "scan-complete", $"발견 {evaluatedFindings.Count} · 점수 {(health.HasMeasuredScore ? health.Score.ToString() : "판정 불가")}");
             var result = new CareScanResult
             {
                 Mode = mode,
@@ -180,6 +180,7 @@ public sealed class SystemCareService
                 ModuleTitle = title,
                 Summary = $"{BuildSummary(evaluatedFindings)} · {health.Summary}",
                 HealthScore = health.Score,
+                HasMeasuredScore = health.HasMeasuredScore,
                 HealthGrade = health.Grade,
                 AuditChainValid = CareAuditChain.Verify(audit),
                 EnabledTasks = enabled,

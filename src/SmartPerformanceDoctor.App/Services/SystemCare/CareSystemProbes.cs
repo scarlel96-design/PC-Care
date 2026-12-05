@@ -77,42 +77,44 @@ public static class CareSystemProbes
 
     public static void AppendAutoServiceAnomalies(List<CareFinding> findings)
     {
-        try
-        {
-            var json = RunPowerShell(
+        var json = RunPowerShell(
                 "ConvertTo-Json -Compress -InputObject @(Get-CimInstance Win32_Service -ErrorAction Stop | Where-Object { $_.StartMode -eq 'Auto' -and $_.State -ne 'Running' -and $_.Name -notmatch 'MapsBroker|sppsvc|edgeupdate|GoogleUpdater|DoSvc|CDPSvc|OneSyncSvc|WSearch' } | Select-Object -First 12 Name,State)",
                 25000);
-            if (string.IsNullOrWhiteSpace(json)) throw new IOException();
-            if (json == "[]")
-            {
-                findings.Add(new CareFinding
-                {
-                    Id = "opt.service_anomaly",
-                    Title = "자동 시작 서비스",
-                    Detail = "조회한 범위에서 중지된 자동 시작 서비스를 찾지 못했습니다.",
-                    RiskLabel = "안전",
-                    RiskCode = "safe",
-                    CanAutoApply = false
-                });
-                return;
-            }
+        findings.Add(EvaluateStoppedServices(json));
+    }
 
-            var count = json.Split("\"Name\"", StringSplitOptions.None).Length - 1;
-            findings.Add(new CareFinding
-            {
-                Id = "opt.service_anomaly",
-                Title = "중지된 자동 시작 서비스",
-                Detail = $"{count}개 관찰(최대 12개). 중지 상태만으로 시작 실패를 판정하지 않습니다.",
-                RiskLabel = "확인 필요",
-                RiskCode = "review",
-                CanAutoApply = false
-            });
-        }
-        catch
+    public static CareFinding EvaluateStoppedServices(string json)
+    {
+        int? count = null;
+        try
         {
-            findings.Add(new CareFinding { Id = "opt.service_anomaly.error", Title = "자동 시작 서비스",
-                Detail = "서비스 조회를 완료하지 못했습니다.", RiskCode = "unavailable", Confidence = 0 });
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind == System.Text.Json.JsonValueKind.Array &&
+                doc.RootElement.EnumerateArray().All(row =>
+                    row.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                    row.TryGetProperty("Name", out var name) && name.ValueKind == System.Text.Json.JsonValueKind.String &&
+                    !string.IsNullOrWhiteSpace(name.GetString()) &&
+                    row.TryGetProperty("State", out var state) && state.ValueKind == System.Text.Json.JsonValueKind.String &&
+                    state.GetString() is ("Stopped" or "Paused" or "Start Pending" or "Stop Pending" or "Pause Pending" or "Continue Pending")))
+                count = doc.RootElement.GetArrayLength();
         }
+        catch (System.Text.Json.JsonException) { }
+        return new CareFinding
+        {
+            Id = count.HasValue ? "opt.service_anomaly" : "opt.service_anomaly.error",
+            Title = "자동 시작 서비스",
+            Detail = count switch
+            {
+                null => "서비스 상태를 확인할 자료가 부족합니다.",
+                0 => "조회 범위에서 실행 중이 아닌 자동 시작 서비스를 찾지 못했습니다.",
+                _ => $"{count}개 관찰(최대 12개). 이 값만으로 서비스 시작 실패를 판정하지 않습니다."
+            },
+            Evidence = count.HasValue ? $"Win32_Service · 필터 결과 {count}개" : "Win32_Service · 상태 판독 불가",
+            RiskLabel = count switch { null => "판정 불가", 0 => "정상 범위", _ => "확인 필요" },
+            RiskCode = count switch { null => "unavailable", 0 => "safe", _ => "review" },
+            Confidence = count.HasValue ? 0.9 : 0,
+            CanAutoApply = false
+        };
     }
 
     public static void AppendDownloadsFolder(List<CareFinding> findings, CancellationToken ct)
