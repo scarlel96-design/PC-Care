@@ -45,7 +45,7 @@ internal static class CareReportWriter
         var jsonPath = Path.Combine(auditFolder, "apply_report.json");
         File.WriteAllText(
             jsonPath,
-            JsonSerializer.Serialize(new { result.AppliedCount, result.SkippedCount, includeReview, result.Message }, JsonOptions),
+            JsonSerializer.Serialize(new { result.Success, result.Cancelled, result.RemainingCount, result.AppliedCount, result.SkippedCount, includeReview, result.Message }, JsonOptions),
             Encoding.UTF8);
 
         var html = new StringBuilder();

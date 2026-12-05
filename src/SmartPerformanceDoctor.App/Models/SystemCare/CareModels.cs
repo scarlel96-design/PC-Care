@@ -67,6 +67,8 @@ public sealed class CareScanResult
 public sealed class CareApplyResult
 {
     public bool Success { get; init; }
+    public bool Cancelled { get; init; }
+    public int RemainingCount { get; init; }
     public string Message { get; init; } = "";
     public int AppliedCount { get; init; }
     public int SkippedCount { get; init; }

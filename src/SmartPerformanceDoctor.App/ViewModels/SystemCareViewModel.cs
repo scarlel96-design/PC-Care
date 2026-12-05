@@ -237,11 +237,15 @@ public sealed class SystemCareViewModel : ObservableObject
             // Auto-ack when applying from the single-opt-in flow.
             var result = await _service.ApplySafeItemsAsync(_lastScan, includeReview, progress, cancellationToken);
             StatusLine = result.Message;
-            SummaryLine = $"정리 완료 · 적용 {result.AppliedCount}개 · 건너뜀 {result.SkippedCount}개";
-            Progress = 100;
-            ProgressPhaseTitle = "정리 완료 · 100%";
+            SummaryLine = result.Message;
+            if (result.Success) Progress = 100;
+            ProgressPhaseTitle = result.Cancelled ? "정리 취소" : result.Success ? "처리 완료" : "미적용 항목 있음";
             ProgressLine = result.Message;
-            ProgressDetailLine = "모든 처리 단계 완료";
+            ProgressDetailLine = $"적용 {result.AppliedCount} · 건너뜀 {result.SkippedCount} · 미처리 {result.RemainingCount}";
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            StatusLine = SummaryLine = "정리 시작 전 취소됨";
         }
         catch (Exception ex)
         {

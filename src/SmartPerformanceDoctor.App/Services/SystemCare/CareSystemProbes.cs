@@ -14,63 +14,17 @@ public static class CareSystemProbes
 {
     public static void AppendPhysicalDiskHealth(List<CareFinding> findings)
     {
-        try
+        var json = RunPowerShell(
+            "Get-PhysicalDisk -ErrorAction Stop | Select-Object @{n='HealthStatus';e={[string]$_.HealthStatus}} | ConvertTo-Json -Compress",
+            20000);
+        if (!string.IsNullOrWhiteSpace(json) && json != "[]")
         {
-            var json = RunPowerShell(
-                "try { Get-PhysicalDisk | Select-Object FriendlyName,MediaType,HealthStatus,OperationalStatus,@{n='SizeGB';e={[math]::Round($_.Size/1GB,2)}} | ConvertTo-Json -Compress -Depth 4 } catch { '[]' }",
-                20000);
-            if (string.IsNullOrWhiteSpace(json) || json == "[]")
-            {
-                AppendDiskDriveFallback(findings);
-                return;
-            }
-
-            var unhealthy = json.Contains("Unhealthy", StringComparison.OrdinalIgnoreCase)
-                || json.Contains("Warning", StringComparison.OrdinalIgnoreCase)
-                || json.Contains("Pred Fail", StringComparison.OrdinalIgnoreCase);
-
-            findings.Add(new CareFinding
-            {
-                Id = "disk.health",
-                Title = unhealthy ? "저장장치 상태 주의" : "저장장치 상태",
-                Detail = unhealthy
-                    ? "PhysicalDisk HealthStatus가 정상이 아닙니다. SMART/백업을 권장합니다."
-                    : "PhysicalDisk 상태가 정상으로 보고됩니다.",
-                RiskLabel = unhealthy ? "주의" : "안전",
-                RiskCode = unhealthy ? "caution" : "safe",
-                CanAutoApply = false
-            });
+            findings.Add(CareStorageObservation.DiskHealth(json, false));
+            return;
         }
-        catch
-        {
-            AppendDiskDriveFallback(findings);
-        }
-    }
-
-    private static void AppendDiskDriveFallback(List<CareFinding> findings)
-    {
-        try
-        {
-            var json = RunPowerShell(
-                "Get-CimInstance Win32_DiskDrive | Select-Object Model,Status,InterfaceType | ConvertTo-Json -Compress -Depth 3",
-                15000);
-            var bad = !string.IsNullOrWhiteSpace(json)
-                && (json.Contains("Pred Fail", StringComparison.OrdinalIgnoreCase)
-                    || json.Contains("Error", StringComparison.OrdinalIgnoreCase));
-            findings.Add(new CareFinding
-            {
-                Id = "disk.health",
-                Title = bad ? "디스크 상태 주의" : "디스크 상태",
-                Detail = bad ? "Win32_DiskDrive Status에 이상이 있습니다." : "디스크 상태 확인 완료.",
-                RiskLabel = bad ? "주의" : "안전",
-                RiskCode = bad ? "caution" : "safe",
-                CanAutoApply = false
-            });
-        }
-        catch
-        {
-            // Skip.
-        }
+        var fallback = RunPowerShell(
+            "Get-CimInstance Win32_DiskDrive -ErrorAction Stop | Select-Object Status | ConvertTo-Json -Compress", 15000);
+        findings.Add(CareStorageObservation.DiskHealth(fallback, true));
     }
 
     public static void AppendPendingReboot(List<CareFinding> findings)
@@ -126,15 +80,16 @@ public static class CareSystemProbes
         try
         {
             var json = RunPowerShell(
-                "Get-CimInstance Win32_Service | Where-Object { $_.StartMode -eq 'Auto' -and $_.State -ne 'Running' -and $_.Name -notmatch 'MapsBroker|sppsvc|edgeupdate|GoogleUpdater|DoSvc|CDPSvc|OneSyncSvc|WSearch' } | Select-Object -First 12 Name,DisplayName,State | ConvertTo-Json -Compress -Depth 3",
+                "ConvertTo-Json -Compress -InputObject @(Get-CimInstance Win32_Service -ErrorAction Stop | Where-Object { $_.StartMode -eq 'Auto' -and $_.State -ne 'Running' -and $_.Name -notmatch 'MapsBroker|sppsvc|edgeupdate|GoogleUpdater|DoSvc|CDPSvc|OneSyncSvc|WSearch' } | Select-Object -First 12 Name,State)",
                 25000);
-            if (string.IsNullOrWhiteSpace(json) || json is "[]" or "null")
+            if (string.IsNullOrWhiteSpace(json)) throw new IOException();
+            if (json == "[]")
             {
                 findings.Add(new CareFinding
                 {
                     Id = "opt.service_anomaly",
                     Title = "자동 시작 서비스",
-                    Detail = "중요한 자동 시작 서비스가 모두 실행 중입니다.",
+                    Detail = "조회한 범위에서 중지된 자동 시작 서비스를 찾지 못했습니다.",
                     RiskLabel = "안전",
                     RiskCode = "safe",
                     CanAutoApply = false
@@ -147,15 +102,16 @@ public static class CareSystemProbes
             {
                 Id = "opt.service_anomaly",
                 Title = "중지된 자동 시작 서비스",
-                Detail = $"약 {Math.Max(1, count)}개 · 시작 실패·비활성·의존성 문제 가능",
-                RiskLabel = count >= 3 ? "주의" : "확인 필요",
-                RiskCode = count >= 3 ? "caution" : "review",
+                Detail = $"{count}개 관찰(최대 12개). 중지 상태만으로 시작 실패를 판정하지 않습니다.",
+                RiskLabel = "확인 필요",
+                RiskCode = "review",
                 CanAutoApply = false
             });
         }
         catch
         {
-            // Skip.
+            findings.Add(new CareFinding { Id = "opt.service_anomaly.error", Title = "자동 시작 서비스",
+                Detail = "서비스 조회를 완료하지 못했습니다.", RiskCode = "unavailable", Confidence = 0 });
         }
     }
 
@@ -298,41 +254,33 @@ public static class CareSystemProbes
 
     private static string RunPowerShell(string script, int timeoutMs)
     {
-        var temp = Path.Combine(Path.GetTempPath(), $"pccare-probe-{Guid.NewGuid():N}.ps1");
         try
         {
-            File.WriteAllText(temp, script, Encoding.UTF8);
-            using var process = Process.Start(new ProcessStartInfo
+            var start = new ProcessStartInfo
             {
-                FileName = "powershell.exe",
-                Arguments = $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{temp}\"",
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true,
-                StandardOutputEncoding = Encoding.UTF8
-            });
-            if (process is null)
+                FileName = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
+                UseShellExecute = false, RedirectStandardOutput = true,
+                RedirectStandardError = true, CreateNoWindow = true, StandardOutputEncoding = Encoding.UTF8
+            };
+            start.ArgumentList.Add("-NoProfile");
+            start.ArgumentList.Add("-NonInteractive");
+            start.ArgumentList.Add("-Command");
+            start.ArgumentList.Add("[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; " + script);
+            using var process = Process.Start(start);
+            if (process is null) return "";
+            var output = process.StandardOutput.ReadToEndAsync();
+            var errors = process.StandardError.ReadToEndAsync();
+            if (!process.WaitForExit(timeoutMs))
             {
+                process.Kill(entireProcessTree: true);
                 return "";
             }
-
-            var output = process.StandardOutput.ReadToEnd();
-            process.WaitForExit(timeoutMs);
-            if (!process.HasExited)
-            {
-                try { process.Kill(entireProcessTree: true); } catch { /* ignore */ }
-            }
-
-            return output.Trim();
+            return process.ExitCode == 0 && errors.GetAwaiter().GetResult().Length == 0
+                ? output.GetAwaiter().GetResult().Trim() : "";
         }
-        catch
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
             return "";
-        }
-        finally
-        {
-            try { File.Delete(temp); } catch { /* ignore */ }
         }
     }
 

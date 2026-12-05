@@ -91,7 +91,7 @@ public sealed class SystemCareService
         CancellationToken cancellationToken = default) =>
         Task.Run(() =>
         {
-            progress?.Report((5, "검사 준비 중…"));
+            progress?.Report((0, "검사 준비 중…"));
             cancellationToken.ThrowIfCancellationRequested();
 
             var enabled = taskIds.Where(id => ScanTasks.Any(t => t.Id == id)).Distinct().ToArray();
@@ -110,19 +110,21 @@ public sealed class SystemCareService
             var stabilityIds = enabled.Where(id => id.StartsWith("stability.", StringComparison.Ordinal)).ToArray();
             var otherIds = enabled.Where(id => !id.StartsWith("stability.", StringComparison.Ordinal)).ToArray();
 
+            var completed = 0;
+            var stages = enabled.Length + 1; // Include result verification and persistence.
             if (stabilityIds.Length > 0)
             {
-                progress?.Report((8, "시스템 안정성 이벤트 조회…"));
+                progress?.Report((0, "시스템 안정성 이벤트 조회…"));
                 stabilityReport = SystemStabilityProbe.Analyze(cancellationToken);
                 foreach (var taskId in stabilityIds)
                 {
                     AppendStabilityFindings(findings, taskId, stabilityReport);
+                    progress?.Report((++completed * 100 / stages, $"검사 {completed}/{enabled.Length}"));
                 }
             }
 
             // Parallel independent probes (thread-local finding bags merged under lock).
             var bagLock = new object();
-            var completed = 0;
             var degree = Math.Clamp(Environment.ProcessorCount, 2, 6);
             Parallel.ForEach(
                 otherIds,
@@ -160,8 +162,8 @@ public sealed class SystemCareService
                     {
                         findings.AddRange(local);
                         completed++;
-                        var pct = 10 + (int)(completed / (double)Math.Max(1, otherIds.Length) * 82);
-                        progress?.Report((pct, $"{task.Title} 완료 ({completed}/{otherIds.Length})"));
+                        var pct = completed * 100 / stages;
+                        progress?.Report((pct, $"{task.Title} 완료 ({completed}/{enabled.Length})"));
                     }
                 });
 
@@ -212,7 +214,7 @@ public sealed class SystemCareService
 
             for (var i = 0; i < targets.Length; i++)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                if (cancellationToken.IsCancellationRequested) break;
                 var item = targets[i];
                 var pct = 10 + (int)((i + 1) / (double)Math.Max(1, targets.Length) * 80);
                 progress?.Report((pct, $"적용 중: {item.Title}"));
@@ -228,20 +230,25 @@ public sealed class SystemCareService
                 }
             }
 
-            CareAuditChain.Append(scan.AuditFolder, "apply-complete", $"적용 {applied} · 건너뜀 {skipped}");
+            var remaining = targets.Length - applied - skipped;
+            var cancelled = remaining > 0 && cancellationToken.IsCancellationRequested;
+            CareAuditChain.Append(scan.AuditFolder, cancelled ? "apply-cancelled" : skipped > 0 ? "apply-incomplete" : "apply-complete", $"적용 {applied} · 건너뜀 {skipped}");
             File.WriteAllText(
                 Path.Combine(scan.AuditFolder, "apply_result.json"),
-                JsonSerializer.Serialize(new { applied, skipped, includeReviewItems }, JsonOptions),
+                JsonSerializer.Serialize(new { applied, skipped, remaining, cancelled, includeReviewItems }, JsonOptions),
                 Encoding.UTF8);
 
-            progress?.Report((100, "적용 완료"));
             var applyResult = new CareApplyResult
             {
-                Success = true,
+                Success = !cancelled && skipped == 0,
+                Cancelled = cancelled,
+                RemainingCount = remaining,
                 AppliedCount = applied,
                 SkippedCount = skipped,
                 AuditFolder = scan.AuditFolder,
-                Message = applied > 0
+                Message = cancelled ? $"취소됨 · 적용 {applied}개 · 건너뜀 {skipped}개 · 미처리 {remaining}개"
+                    : skipped > 0 ? $"일부 항목 미적용 · 적용 {applied}개 · 건너뜀 {skipped}개"
+                    : applied > 0
                     ? $"적용 {applied}개 · 건너뜀 {skipped}개"
                     : "적용할 수 있는 항목이 없습니다."
             };
@@ -301,16 +308,7 @@ public sealed class SystemCareService
                 foreach (var drive in DriveInfo.GetDrives().Where(d => d.IsReady && d.DriveType == DriveType.Fixed))
                 {
                     ct.ThrowIfCancellationRequested();
-                    var freePct = drive.TotalSize == 0 ? 100 : drive.AvailableFreeSpace * 100.0 / drive.TotalSize;
-                    findings.Add(new CareFinding
-                    {
-                        Id = $"disk.free.{drive.Name}",
-                        Title = $"{drive.Name} 여유 {freePct:F1}%",
-                        Detail = $"남은 용량 {drive.AvailableFreeSpace / 1024 / 1024 / 1024:F1} GB",
-                        RiskLabel = freePct < 10 ? "주의" : "안전",
-                        RiskCode = freePct < 10 ? "caution" : "safe",
-                        CanAutoApply = false
-                    });
+                    findings.Add(CareStorageObservation.Space(drive.Name, drive.TotalSize, drive.AvailableFreeSpace));
                 }
                 break;
             case "disk.temp.user":
@@ -888,16 +886,7 @@ public sealed class SystemCareService
         foreach (var drive in DriveInfo.GetDrives().Where(d => d.IsReady && d.DriveType == DriveType.Fixed))
         {
             ct.ThrowIfCancellationRequested();
-            var freePct = drive.TotalSize == 0 ? 100 : drive.AvailableFreeSpace * 100.0 / drive.TotalSize;
-            list.Add(new CareFinding
-            {
-                Id = $"disk.free.{drive.Name}",
-                Title = $"{drive.Name} 여유 {freePct:F1}%",
-                Detail = $"남은 용량 {drive.AvailableFreeSpace / 1024 / 1024 / 1024:F1} GB",
-                RiskLabel = freePct < 10 ? "주의" : "안전",
-                RiskCode = freePct < 10 ? "caution" : "safe",
-                CanAutoApply = false
-            });
+            list.Add(CareStorageObservation.Space(drive.Name, drive.TotalSize, drive.AvailableFreeSpace));
         }
 
         progress?.Report((60, "임시 폴더 크기 확인 중…"));
@@ -2038,11 +2027,11 @@ public sealed class SystemCareService
                 Id = "opt.standby_trim",
                 Title = "대기 메모리 정리",
                 Detail = memory.UsedPercent > 80
-                    ? $"메모리 사용 {memory.UsedPercent:F0}% — 작업 집합 정리로 여유 RAM 확보 가능"
+                    ? $"메모리 사용 {memory.UsedPercent:F0}% (단일 표본). 성능 진단에서 지속 여부를 확인하세요."
                     : "메모리 사용이 양호합니다. 필요 시에만 정리하세요.",
                 RiskLabel = memory.UsedPercent > 80 ? "확인 필요" : "안전",
                 RiskCode = memory.UsedPercent > 80 ? "review" : "safe",
-                CanAutoApply = memory.UsedPercent > 80
+                CanAutoApply = false
             });
         }
         catch
