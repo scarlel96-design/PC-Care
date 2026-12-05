@@ -1,0 +1,7 @@
+diff --git a/tools/chatgpt-qa/integrated-runner.mjs b/tools/chatgpt-qa/integrated-runner.mjs
+index cd7d985..a96b97b 100644
+--- a/tools/chatgpt-qa/integrated-runner.mjs
++++ b/tools/chatgpt-qa/integrated-runner.mjs
+@@ -135 +135 @@ export function executeNode(root, entry, timeoutMs=120000) {
+-  const args=entry.kind==='tests'?['--test',...entry.args]:[entry.tool,...entry.args];
++  const args=entry.kind==='tests'?['--test','--test-reporter=tap',...entry.args]:[entry.tool,...entry.args];

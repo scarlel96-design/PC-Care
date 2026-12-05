@@ -1,0 +1,21 @@
+Source SHA: 18b3c47df69d0340c8889580ef0b759262868f60
+Source tree: 35f2da24756c12e4b4b922b705c12e18b21c0125
+Input: Release source and isolated qualification fixtures.
+Environment: GitHub windows-latest, x64, SDK 10.0.402, Node 24.16.0.
+Run: https://github.com/scarlel96-design/PC-Care/actions/runs/47493194341
+Job 145590350207: completed, success.
+Evidence commands: gh run view 47493194341 --json status,conclusion,headSha,jobs; gh run view 47493194341 --log (both exit 0).
+
+dotnet restore SmartPerformanceDoctor.sln -p:Platform=x64
+Success; exit 0.
+dotnet build SmartPerformanceDoctor.sln -c Release -p:Platform=x64 --no-restore -m:1 -v:minimal
+Success; exit 0. 0 Warning(s); 0 Error(s).
+./scripts/wo21-qualification.ps1 -FixtureRoot (Join-Path $env:RUNNER_TEMP 'wo21-wo30-full') -OutputDirectory artifacts/wo30-full
+Success; exit 0.
+Passed!  - Failed:     0, Passed:  1486, Skipped:   111, Total:  1597, Duration: 8 m 45 s - SmartPerformanceDoctor.Tests.dll (net10.0)
+dotnet test tests/SmartPerformanceDoctor.SecurityLab.Tests -c Release -p:Platform=x64 --no-restore -m:1 -v:minimal
+Success; exit 0.
+Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 1 m 8 s - SmartPerformanceDoctor.SecurityLab.Tests.dll (net10.0)
+
+WO-29 baseline: https://github.com/scarlel96-design/PC-Care/actions/runs/45535219952
+Source e638ca51ca0e12082df0d00dffb037a583e097c0: app 1445/0/111; SecurityLab 36/0/0.

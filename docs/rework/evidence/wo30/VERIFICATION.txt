@@ -1,0 +1,31 @@
+Scope: independent QA source copies only. No installation, vault or product rollback.
+QA source: e61db33834770e42940f39ccb6c1714944925c0c
+Input: tools/chatgpt-qa/integrated-runner.mjs
+Original SHA-256: bc19b40828a66df64e1ae89d008ee7e559bc74c0c695fe61615def81338be7fe
+Modified SHA-256: 45aa62296ded4d0646fff8ea281e28fb86e58e7f3721a73c9020489bf0bf5032
+Artifacts: ORIGINAL_FILE, MODIFIED_FILE, DIFF_FILE, VERIFICATION.txt, ROLLBACK.sh
+Host: Windows; Node v24.16.0
+BASELINE: node --test --test-reporter=tap tests/chatgpt-qa/*.test.mjs
+# tests 344
+# pass 343
+# fail 1
+# skipped 0
+not ok 21 - R14 test inventory: one passing test must not qualify the entire required test inventory
+exit=1
+MODIFIED: node --test --test-reporter=tap tests/chatgpt-qa/*.test.mjs
+# tests 344
+# pass 344
+# fail 0
+# skipped 0
+exit=0
+ROLLBACK: Git for Windows bash ./ROLLBACK.sh <independent temp checkout>/tools/chatgpt-qa/integrated-runner.copy.mjs
+RESTORED_SHA256=bc19b40828a66df64e1ae89d008ee7e559bc74c0c695fe61615def81338be7fe
+
+exit=0
+RESTORED_BEHAVIOR: node --test --test-reporter=tap tests/chatgpt-qa/*.test.mjs
+# tests 344
+# pass 343
+# fail 1
+# skipped 0
+not ok 21 - R14 test inventory: one passing test must not qualify the entire required test inventory
+exit=1
