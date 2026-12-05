@@ -39,3 +39,6 @@
 
 ## 2026-12-06 — R02I
 [R02I 검토](evidence/R02I-REPORT-20261206.md), [착수 기록](evidence/R02I-PREFLIGHT-20261206.md). 잔여 EXT 7/7, 전체 67/67 제한적 검토 완료(채택/적격성 완료 아님). Sysmon 내장/standalone 공존 불가, Purview Edge for Business의 관리형 AI 앱 DLP 경계, Falco Linux 중심, AkesoDLP MIT PoC 확인. 외부 CI 기록 21건 추가(성공 21, 이 중 18 의존성 작업); 누적 347건. 합성 사례 22개 설계 NOT RUN, 누적 98개 미실행. R02 PARTIAL, 채택 HOLD, ISSUE-04/07 미해결. 다음 제안 R02J 기존 TraceEvent 3.2.8/4.0.2 정적 비교, 이후 우선 잔여 공급망 및 R03–05. WO30/AV3/출시 상태 유지.
+
+## 2026-12-06 — R02J
+[R02J 검토](evidence/R02J-REPORT-20261206.md), [착수 기록](evidence/R02J-PREFLIGHT-20261206.md). TraceEvent 3.2.8/4.0.2 선택 소스 정적 비교 완료; 실제 숫자 필드 경계 검사 호출 경로 확인, 직접 의존성 7개 중 최소 버전 3개 변경, API 선언 패턴 25/25 양쪽 일치. 업데이트 적격성 PARTIAL/HOLD; 기존 pin 유지. 18개 검증 사례 NOT RUN, 누적 116개. R02 PARTIAL, 채택 HOLD, ISSUE-04/05/07 미해결. 다음 R02K Fibratus 공급망/도달성, 이후 규칙 출처/비교 및 R03–05. WO30/AV3/출시 상태 유지.
