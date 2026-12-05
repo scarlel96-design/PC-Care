@@ -57,3 +57,5 @@
 - R02L 보고서 L-F05: 합성 누락 경계 결함 재현 및 정정, 최종 32/32 PASS. L-F04 초기 결과 보존.
 
 - [R03A PRE-FLIGHT](evidence/R03A-PREFLIGHT-20261206.md) 및 [R03A 제품 진입점·수명주기 감사](evidence/R03A-REPORT-20261206.md): 17개 blob 비교, 기존 Aegis 위험 3개 재확인, AV3 선언 12/12, 14개 적격성 사례 미실행. R03 PARTIAL.
+
+- [R03B PRE-FLIGHT](evidence/R03B-PREFLIGHT-20261206.md) 및 [R03B 진단·데이터·실행 경계 감사](evidence/R03B-REPORT-20261206.md): 선택 소스 패턴 10/10, 18개 적격성 사례 미실행, R03 PARTIAL.
