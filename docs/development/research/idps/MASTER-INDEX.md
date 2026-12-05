@@ -51,3 +51,7 @@
 - [R02J PRE-FLIGHT](evidence/R02J-PREFLIGHT-20261206.md) 및 [R02J TraceEvent 정적 감사](evidence/R02J-REPORT-20261206.md): 실제 선택 호출 경로, API 패턴 25/25, 18개 미실행 사례, 업데이트 HOLD.
 
 - [R02K PRE-FLIGHT](evidence/R02K-PREFLIGHT-20261206.md) 및 [R02K Fibratus 정적 감사](evidence/R02K-REPORT-20261206.md): 선택 공지 8개, 6 범위 일치, 14개 미실행 사례, 채택 HOLD.
+
+- [R02L PRE-FLIGHT](evidence/R02L-PREFLIGHT-20261206.md) 및 [R02L 규칙 출처·라이선스 감사](evidence/R02L-REPORT-20261206.md): YARA-X/Sigma/pySigma, 합성 판단 20 PASS, 적격성 16 NOT RUN, 채택 HOLD.
+
+- R02L 보고서 L-F05: 합성 누락 경계 결함 재현 및 정정, 최종 32/32 PASS. L-F04 초기 결과 보존.

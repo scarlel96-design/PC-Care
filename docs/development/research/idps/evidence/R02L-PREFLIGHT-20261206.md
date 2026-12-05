@@ -1,0 +1,5 @@
+# GPT-IDPS-R02L PRE-FLIGHT
+
+2026-12-06 KST. GPT owner. Base PR #17 `bc25dec30fc9ebe2acd70a2a2c39fe3c6397b94d`; branch `docs/gpt-idps-r02l-20261206`. Main 515dcf93caaf764a3b926adff71e37571d729bdd; product c9b84397f0dee2a3dc5f68888a7fa93304913aed; QA e61db33834770e42940f39ccb6c1714944925c0c; original research 9cf4dfa20ecfb735b0747eba4eb203a216c388f9. PRs #1–17 open draft. AGENTS and required development documents retrieved (selected extracts), ledger, R02A and TECH-OSS-022/024 read. COD-WO30-B remains separate.
+
+Scope: selected YARA-X and Sigma source/release, licensing and rule provenance, representative rule metadata and supported mapping requirements, default-deny qualification contract. No rule copying into product, scanning real data, installing engines, compiling or executing external rules, automatic response, product/QA/CI changes. Allowlist evidence/R02L-PREFLIGHT-20261206.md, evidence/R02L-REPORT-20261206.md, RESEARCH-STATUS.md, MASTER-INDEX.md under IDPS root. Verify exact source and license evidence, report unknowns and remote compare/readback. No Codex or merge; all existing gates unchanged. R02 PARTIAL, adoption HOLD, Phase 1 NO-GO.
