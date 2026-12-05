@@ -35,3 +35,5 @@
 - [R02B PRE-FLIGHT](evidence/R02B-PREFLIGHT-20261205.md) 및 [R02B 공급망 검토](evidence/R02B-REPORT-20261205.md): 추가 5개 후보, 기존 TraceEvent pin 및 의존성 위험; PARTIAL.
 
 - [R02C PRE-FLIGHT](evidence/R02C-PREFLIGHT-20261205.md) 및 [R02C 공급망 검토](evidence/R02C-REPORT-20261205.md): 격리·네트워크·자격 증명 5개 후보, PARTIAL.
+
+- [R02D PRE-FLIGHT](evidence/R02D-PREFLIGHT-20261205.md) 및 [R02D 공급망 검토](evidence/R02D-REPORT-20261205.md): EDR·탐지 6개, PARTIAL.
