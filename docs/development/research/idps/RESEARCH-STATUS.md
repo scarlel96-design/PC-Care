@@ -18,3 +18,6 @@
 
 ## 2026-12-05 — R02B
 [R02B 검토](evidence/R02B-REPORT-20261205.md), [착수 기록](evidence/R02B-PREFLIGHT-20261205.md). R02 PARTIAL: 추가 5개 OSS 후보, 누적 8/30 OSS 후보의 제한적 근거. CI 48건 조회(47 성공/1 생략, 재실행 아님). Fibratus 최신 릴리스의 의존성 후속 공지 버전 범위 일치(도달성 미확인); 기존 TraceEvent 3.2.8과 최신 4.0.2 검증 우선. 채택 HOLD, ISSUE-04 미해결, 다음 R02C. COD-WO30-B 별도, Phase 1 NO-GO 유지.
+
+## 2026-12-05 — R02C
+[R02C 검토](evidence/R02C-REPORT-20261205.md), [착수 기록](evidence/R02C-PREFLIGHT-20261205.md). R02 PARTIAL: 추가 5개, 누적 13/30 OSS 후보의 제한적 근거. CI 조회 10건(8 성공/2 취소), 3개 프로젝트 0건 반환. Sandboxie Plus 상업 사용 조건, WFP 전역 설정, Fort report 개인정보 경계, GCM 자격 증명 관찰 범위, KeePassXC 수정 공지 확인. 신규 채택 HOLD. ISSUE-04 미해결. 다음 R02D. WO30/AV3/출시 상태 유지.
