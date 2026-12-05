@@ -49,3 +49,5 @@
 - [R02I PRE-FLIGHT](evidence/R02I-PREFLIGHT-20261206.md) 및 [R02I 추가 보안 기술 검토](evidence/R02I-REPORT-20261206.md): 잔여 7개, 전체 67/67 제한적 검토, 합성 사례 22개 미실행; R02 PARTIAL.
 
 - [R02J PRE-FLIGHT](evidence/R02J-PREFLIGHT-20261206.md) 및 [R02J TraceEvent 정적 감사](evidence/R02J-REPORT-20261206.md): 실제 선택 호출 경로, API 패턴 25/25, 18개 미실행 사례, 업데이트 HOLD.
+
+- [R02K PRE-FLIGHT](evidence/R02K-PREFLIGHT-20261206.md) 및 [R02K Fibratus 정적 감사](evidence/R02K-REPORT-20261206.md): 선택 공지 8개, 6 범위 일치, 14개 미실행 사례, 채택 HOLD.
