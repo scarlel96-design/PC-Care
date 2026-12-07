@@ -35,3 +35,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R08 — reviewed integration candidate
 [Review](R08-REVIEW.md), [reviewed patch](prototypes/r08/PC-Care-R03-R08-reviewed.patch), [evidence](R08-RESULT.json), [handoff](R08-HANDOFF.md). 12 exact structural checks, six reference recomputations matched, migration synthetic mismatch observed; unsafe-to-assume live-key retirement deferred. 36 C# cases NOT RUN; PARTIAL/HOLD.
+
+## R09 — G01 independent intake
+[Review](R09-REVIEW.md), [evidence](R09-RESULT.json), [proposed G02](R09-HANDOFF.md). G01 #43 received; 59 submitted xUnit PASS + 1 expected baseline FAIL, 31 manifest entries reconciled (16 raw, 15 CRLF), 4 exact normalized hunks, 0 R08 target overlaps. R03 evidence accepted within scope; V5 adoption HOLD (receipt, rollback identity, revocation, harness gaps). ProfileHint separate candidate. Actual independent C#/Windows NOT RUN. No product/gate changes.
