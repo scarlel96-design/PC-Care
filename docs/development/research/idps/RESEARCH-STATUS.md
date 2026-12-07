@@ -77,3 +77,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-07 — IDPS-W0 개발 준비
 [W0 기준선 및 게이트](evidence/W0-READINESS-20261207.md), [owner 승인 양식](planning/W0-OWNER-ACCEPTANCE.md), [착수](evidence/W0-PREFLIGHT-20261207.md). Live 제품/QA/main 및 열린 PR 26개, 3 비절단 tree, 제품/QA blob 차이 82개, 소스 pin 5/5, AV3 선언 12/12, 구조 7/7 확인. W0 PARTIAL, W1 BLOCKED: owner/라이선스/격리 Windows/복구/실측/승인 미확정. 실제 198 NOT RUN. 기존 COD-WO30-B와 NO-GO/HOLD 유지. 다음 실제 승인 및 환경 증거 확보; 무조건 추가 문서 연구 반복 금지.
+
+## 2026-12-07 — W0 구현 범위 보완
+[소스 범위 검수](evidence/W0-SCOPE-REVIEW-20261207.md), [W1 최초 5개 신규 파일 제안](planning/W1-SCOPE-PROPOSAL.md), [착수](evidence/W0-SCOPE-PREFLIGHT-20261207.md). 8/8 pin, 11/11 정적 검사; ETW 관리자·유한 수명·unknown loss, VM 복원 증거 한계 확인. 5개 신규 경로 제품/QA에 없음. W0 PARTIAL/W1 BLOCKED, 실제 198 NOT RUN. 다음 owner 권리·소유권 승인 및 실제 격리 Windows 증거; 새 근거 없이 준비 문서 반복 금지. 기존 COD-WO30-B/NO-GO/HOLD 유지.

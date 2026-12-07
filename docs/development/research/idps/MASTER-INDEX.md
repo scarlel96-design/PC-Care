@@ -73,3 +73,5 @@
 - [R05C PRE-FLIGHT](evidence/R05C-PREFLIGHT-20261207.md), [최종 통합 연구 보고서](integrated-research/FINAL-RESEARCH-REPORT-20261207.md), [최종 자체 감사](evidence/R05C-SELF-AUDIT-20261207.md): 19 산출물/17 감사/20 보고 항목, 11/11 구조 검사, 사전 설계 문서 종결·연구 PARTIAL. 다음 [W0 인계](planning/R05B-HANDOFF.md), 승인 대기.
 
 - [W0 PRE-FLIGHT](evidence/W0-PREFLIGHT-20261207.md), [W0 기준선 및 게이트](evidence/W0-READINESS-20261207.md), [owner 승인 양식](planning/W0-OWNER-ACCEPTANCE.md): W0 PARTIAL / W1 BLOCKED; 실제 환경 및 승인 필요.
+
+- [W0 범위 검수](evidence/W0-SCOPE-REVIEW-20261207.md), [W1 최초 범위 제안](planning/W1-SCOPE-PROPOSAL.md), [착수](evidence/W0-SCOPE-PREFLIGHT-20261207.md): ETW 권한/수명과 VM 증거 한계, 5개 신규 파일 제안; 승인 대기.
