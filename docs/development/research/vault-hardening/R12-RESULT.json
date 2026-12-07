@@ -1,0 +1,549 @@
+{
+  "base": "be7ec64ae1f38bcb50035b88fb33e60b14cef843",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "pins": {
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs": "c57c8c707068c2ff5a7367e67a0b5753301a6114",
+    "src/SmartPerformanceDoctor.App/Services/Security/VaultSessionLockCoordinator.cs": "f87d5cfba5072f959d14b4589e958a71ccdb4f47",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs": "f9be60518f97f155c433a492f1a05c9927146346",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Transactions.cs": "62dec0e479b069e53016088d439268f6a0c560b4",
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs": "b476b69788b8ff429198754f6d209d1d64f0c3e6"
+  },
+  "model": {
+    "pass": 28,
+    "fail": 0,
+    "results": [
+      {
+        "name": "open",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "lock_idle",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "lock_active",
+        "expected": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "drain",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "no_publish_after_lock",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "publish_before_lock",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 1
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "dispose_active",
+        "expected": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "dispose_idle",
+        "expected": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "lock_during_open",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "dispose_during_open",
+        "expected": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "open_failure",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "rotation",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k2",
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k2",
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "rotate_no_exclusivity",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "rotate_no_durability",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "rotate_after_lock",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "rotate_then_lock",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1",
+            "k2"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1",
+            "k2"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "duplicate_release",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "foreign_release",
+        "expected": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "new_open_during_drain",
+        "expected": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "disposed_no_reopen",
+        "expected": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Disposed",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "stale_timer",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k2",
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k2",
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "not_expired_timer",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "current_timer",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "wrong_epoch_publish",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "wrong_epoch_release",
+        "expected": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Closing",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "reentrant_begin",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "repeated_lock",
+        "expected": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Locked",
+          "keys": null,
+          "retired": [
+            "k1"
+          ],
+          "publish": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "cancelled_work_release",
+        "expected": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "actual": {
+          "phase": "Unlocked",
+          "keys": "k1",
+          "retired": [],
+          "publish": 0
+        },
+        "pass": true
+      }
+    ],
+    "traces": 16807,
+    "transitions": 19607,
+    "violations": 0,
+    "depth": 5,
+    "alphabet": [
+      "begin",
+      "end",
+      "publish",
+      "lock",
+      "dispose",
+      "idle",
+      "idle"
+    ],
+    "scope": "JS isolate, fixed synthetic token, unlocked start, no rotation in enumeration; no actual threads/keys/files"
+  },
+  "nodeReplay": "NOT RUN",
+  "csharp": "NOT RUN",
+  "windows": "NOT RUN",
+  "gates": "Phase 1 NO-GO / integration HOLD"
+}

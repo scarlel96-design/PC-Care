@@ -44,3 +44,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R11 — strict R08 verification tooling
 [Review](R11-REVIEW.md), [results](R11-RESULT.json), [handoff](R11-HANDOFF.md), [tool](prototypes/r11/). Actual pure core 50 forward + 50 reverse and 13 negative cases PASS. Node CLI / git apply / C# NOT RUN; G02 scope reserved; adoption HOLD.
+
+## R12 — session lifetime review
+[Review](R12-REVIEW.md), [results](R12-RESULT.json), [model](prototypes/r12/session-lifetime-model.mjs), [handoff](R12-HANDOFF.md). 28/28 targeted model PASS; 16807 sequences, 19607 transitions, zero invariant violations in bounded synthetic scope. No product patch; runtime NOT RUN; G02 separate; HOLD.
