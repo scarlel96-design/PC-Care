@@ -41,3 +41,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R10 — receipt-before-publication candidate
 [R10 design](R10-DESIGN.md), [model](prototypes/r10/receipt-model.mjs), [results](R10-RESULT.json), [G02 work order](parallel/GROK-VAULT-G02.md). 35/35 synthetic transitions PASS; C#/Windows NOT RUN. V5 reissue only; pre-confirmation, identity/session validation, no blind backup rollback; adoption HOLD.
+
+## R11 — strict R08 verification tooling
+[Review](R11-REVIEW.md), [results](R11-RESULT.json), [handoff](R11-HANDOFF.md), [tool](prototypes/r11/). Actual pure core 50 forward + 50 reverse and 13 negative cases PASS. Node CLI / git apply / C# NOT RUN; G02 scope reserved; adoption HOLD.
