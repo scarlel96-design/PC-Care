@@ -1,0 +1,18 @@
+  복원할 프로젝트를 확인하는 중...
+  C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\SmartPerformanceDoctor.SecurityLab.Tests.csproj을(를) 369밀리초 동안 복원했습니다.
+  복원할 2 프로젝트의 1이(가) 최신 상태입니다.
+  SmartPerformanceDoctor.SecurityLab -> C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\src\SmartPerformanceDoctor.SecurityLab\bin\Debug\net10.0-windows\SmartPerformanceDoctor.SecurityLab.dll
+  SmartPerformanceDoctor.SecurityLab.Tests -> C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\bin\Debug\net10.0-windows\SmartPerformanceDoctor.SecurityLab.Tests.dll
+C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\bin\Debug\net10.0-windows\SmartPerformanceDoctor.SecurityLab.Tests.dll(.NETCoreApp,Version=v10.0)에 대한 테스트 실행
+지정된 패턴과 일치한 총 테스트 파일 수는 1개입니다.
+[xUnit.net 00:00:04.32]     SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock [FAIL]
+  실패 SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock [3 s]
+  오류 메시지:
+   즉시 재발급은 비활성화되었습니다. 준비, 보관 확인, 게시 순서를 사용하세요.
+  스택 추적:
+     at SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock() in C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\VaultV4IntegrationTests.cs:line 535
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+결과 파일: C:\Users\scarl\.pwragent\profiles\default\projects\2026-12-07-6bba5f\docs\development\research\vault-hardening\parallel\grok-g02\evidence\06-product-reissue.trx
+
+실패!  - 실패:     1, 통과:     0, 건너뜀:     0, 전체:     1, 기간: 3 s - SmartPerformanceDoctor.SecurityLab.Tests.dll (net10.0)

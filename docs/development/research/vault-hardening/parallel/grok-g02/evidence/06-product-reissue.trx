@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="cbded2f2-b35a-47eb-94ac-4804aaaeeeea" name="scarl@서브컴퓨터 2026-12-07 23:24:34" runUser="서브컴퓨터\scarl" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-07T23:24:34.8396149+09:00" queuing="2026-12-07T23:24:34.8396154+09:00" start="2026-12-07T23:24:29.0318851+09:00" finish="2026-12-07T23:24:34.8494157+09:00" />
+  <TestSettings name="default" id="44c1da5a-6945-40c1-b166-4dfca9c7a783">
+    <Deployment runDeploymentRoot="scarl_서브컴퓨터_2026-12-07_23_24_34" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="43b77032-95af-42da-b18c-5106f032574e" testId="8b5adbbb-b131-3960-0dbb-45f08405a7ac" testName="SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock" computerName="서브컴퓨터" duration="00:00:03.4164518" startTime="2026-12-07T23:24:34.6606725+09:00" endTime="2026-12-07T23:24:34.6607336+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43b77032-95af-42da-b18c-5106f032574e">
+      <Output>
+        <ErrorInfo>
+          <Message>즉시 재발급은 비활성화되었습니다. 준비, 보관 확인, 게시 순서를 사용하세요.</Message>
+          <StackTrace>   at SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock() in C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\VaultV4IntegrationTests.cs:line 535&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock" storage="c:\users\scarl\appdata\local\temp\g02-product-c9b84397\tests\smartperformancedoctor.securitylab.tests\bin\debug\net10.0-windows\smartperformancedoctor.securitylab.tests.dll" id="8b5adbbb-b131-3960-0dbb-45f08405a7ac">
+      <Execution id="43b77032-95af-42da-b18c-5106f032574e" />
+      <TestMethod codeBase="C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\bin\Debug\net10.0-windows\SmartPerformanceDoctor.SecurityLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests" name="Phase2_legacy_password_change_blocked_and_readonly_unlock" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8b5adbbb-b131-3960-0dbb-45f08405a7ac" executionId="43b77032-95af-42da-b18c-5106f032574e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="목록에 없는 결과" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="로드된 모든 결과" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.76]   Discovering: SmartPerformanceDoctor.SecurityLab.Tests&#xD;
+[xUnit.net 00:00:00.82]   Discovered:  SmartPerformanceDoctor.SecurityLab.Tests&#xD;
+[xUnit.net 00:00:00.82]   Starting:    SmartPerformanceDoctor.SecurityLab.Tests&#xD;
+[xUnit.net 00:00:04.32]       즉시 재발급은 비활성화되었습니다. 준비, 보관 확인, 게시 순서를 사용하세요.&#xD;
+[xUnit.net 00:00:04.32]       Stack Trace:&#xD;
+[xUnit.net 00:00:04.32]         C:\Users\scarl\AppData\Local\Temp\g02-product-c9b84397\tests\SmartPerformanceDoctor.SecurityLab.Tests\VaultV4IntegrationTests.cs(535,0): at SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock()&#xD;
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:04.32]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:04.33]   Finished:    SmartPerformanceDoctor.SecurityLab.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="서브컴퓨터" outcome="Error" timestamp="2026-12-07T23:24:34.6563515+09:00">
+        <Text>[xUnit.net 00:00:04.32]     SmartPerformanceDoctor.SecurityLab.Tests.VaultV4IntegrationTests.Phase2_legacy_password_change_blocked_and_readonly_unlock [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
