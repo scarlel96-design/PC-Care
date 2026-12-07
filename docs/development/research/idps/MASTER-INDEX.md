@@ -67,3 +67,5 @@
 - [R04B PRE-FLIGHT](evidence/R04B-PREFLIGHT-20261207.md) 및 [R04B 기능별 선택·공통 평가](evidence/R04B-REPORT-20261207.md): 10 기능, 31 요구, 67 후보, V01–15, 4×9 증거 행렬, 7 논리 책임; R04 PARTIAL, 점수 미확정.
 
 - [R05A PRE-FLIGHT](evidence/R05A-PREFLIGHT-20261207.md), [검증 계약](evidence/R05A-REPORT-20261207.md), [198개 사례 매핑](evidence/R05A-CASE-MAP-20261207.md): V01–15 연결 및 실증 환경·증거 기준; R05 PARTIAL, NOT RUN.
+
+- [R05B PRE-FLIGHT](evidence/R05B-PREFLIGHT-20261207.md), [보고서](evidence/R05B-REPORT-20261207.md), [적용 범위](planning/R05B-APPLICABILITY.md), [증거 oracle](planning/R05B-EVIDENCE-ORACLE.md), [개발 인계](planning/R05B-HANDOFF.md): 198 ID 분류, 합성 46/46, W0–W6 제안; R05 PARTIAL.

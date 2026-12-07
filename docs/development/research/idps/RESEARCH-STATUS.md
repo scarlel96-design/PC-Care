@@ -68,3 +68,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-07 — R05A
 [R05A 검증 계약](evidence/R05A-REPORT-20261207.md), [198 사례 매핑](evidence/R05A-CASE-MAP-20261207.md), [착수 기록](evidence/R05A-PREFLIGHT-20261207.md). 10개 고정 보고서에서 198개 ID 추출, V01–15 단일 주 분류, 구조 검사 6/6. 환경·owner·격리·복구·증거·중단 계약 제안; 실제 환경/성능 임계값 미확정. R05 PARTIAL; 모든 실증 NOT RUN. 다음 R05B 적용 범위·증거 검증 및 인계 준비. 기존 NO-GO/HOLD 유지.
+
+## 2026-12-07 — R05B
+[R05B 검수](evidence/R05B-REPORT-20261207.md), [사례 적용 범위](planning/R05B-APPLICABILITY.md), [합성 증거 oracle](planning/R05B-EVIDENCE-ORACLE.md), [인계](planning/R05B-HANDOFF.md). 198 ID 단일 범위 분류 {"O":67,"N":54,"E":64,"X":13}, 구조 6/6, 합성 판단 46/46 기대값 일치(제품 시험 아님). W0–W6 인계 제안, 승인/환경/성능 허용치 미확정. 실제 198 NOT RUN, R05/R04/R03/R02 PARTIAL, NO-GO/HOLD. 다음 R05C 최종 통합 연구 보고 및 자체 감사.
