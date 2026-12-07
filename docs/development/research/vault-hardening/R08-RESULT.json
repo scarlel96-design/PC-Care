@@ -1,0 +1,120 @@
+{
+  "schema": "vault-r08-v1",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "reviewedOriginalPatchBlob": "ae23b942725d1b5f9e385b95b506ecf0225b25f0",
+  "pins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "blob": "d1b989437ee6fe5998528269de5b319c570a722a"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "blob": "f9be60518f97f155c433a492f1a05c9927146346"
+    }
+  ],
+  "structural": {
+    "pins": true,
+    "originalStrictReverse": true,
+    "originalPaths": true,
+    "correctedForward": true,
+    "correctedReverse": true,
+    "correctedPaths": true,
+    "onlyOneSourceChanged": true,
+    "onlySixLinesRemoved": true,
+    "allTestsUnchanged": true,
+    "definitions": true,
+    "knownTransferRetained": true,
+    "noNewTarget": true
+  },
+  "strictReplay": {
+    "method": "Independent zero-offset unified hunk parser; exact old/new header and context; forward and reverse against fetched full source texts; no Git executable invocation on source",
+    "oldHunks": 50,
+    "newHunks": 50,
+    "paths": [
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs"
+    ],
+    "patchLines": 1669
+  },
+  "referenceReplay": {
+    "environment": "Linux Python 3.13.5; cryptography 46.0.4; argon2.low_level; system libsodium via ctypes",
+    "exit": 0,
+    "outputs": [
+      [
+        310000,
+        "3f0c6ce4566b5f254a175635ec88558c6f7dca2f4601a081361f3aca447e715e"
+      ],
+      [
+        600000,
+        "ea308bfc830f028f9722e7366e687e9987604f73222e29125dbd519371ca7f1d"
+      ],
+      [
+        "argon",
+        "498135461e19c44e25e9527bb3ded08c377b8b7819a9a69e4d42417ad0479aa9"
+      ],
+      [
+        3,
+        56,
+        "3109a4622f56afe8432fd1f784c038ab589f4e182e081c7684aea62cbccb51e5"
+      ],
+      [
+        4,
+        4151,
+        "512f44c9bf5cbc16aa5c068c36d7df3ced82333323766ec688e4179bff80752d"
+      ],
+      [
+        5,
+        4151,
+        "f2bc2e644cefd4fbedf056598895aa3265650acfc1143faea30e5cc82d401124"
+      ]
+    ],
+    "scope": "Actual independent reference recomputation with R03/R04 synthetic inputs; six values matched, not product execution. Initial PyNaCl import attempt exit 1, no package installed; rerun using existing ctypes/libsodium exit 0."
+  },
+  "migrationModel": {
+    "command": "python - synthetic PBKDF2/Argon2id/HKDF/AESGCM comparison",
+    "password": "R08-synthetic-migration",
+    "oldSalt": "bytes 0..31",
+    "newSalt": "bytes 32..63",
+    "old": "PBKDF2-SHA512 310000",
+    "new": "Argon2id v19 3/262144/4",
+    "hkdf": "SHA256 32 bytes, labels spd-vault-metadata and spd-vault-mac",
+    "fixture": "synthetic manifest, zero 12-byte nonce, model only",
+    "exit": 0,
+    "metadataDifferent": true,
+    "macDifferent": true,
+    "oldDecrypt": true,
+    "newReject": true,
+    "scope": "Primitive-level synthetic model, not actual DPAPI/manifest migration or data loss reproduction."
+  },
+  "local": {
+    "git": "2.47.3",
+    "dotnet": "not found",
+    "network": "curl raw.githubusercontent.com DNS failure",
+    "gitApply": "NOT RUN",
+    "csharp": "36 definitions NOT RUN"
+  },
+  "correction": "Remove three saved old session references and three immediate Zero calls from R07 candidate only, until exclusive operation ownership is proven. Baseline old live-key cleanup remains unresolved.",
+  "codex": 0,
+  "grok": "not observed",
+  "adoption": "HOLD"
+}

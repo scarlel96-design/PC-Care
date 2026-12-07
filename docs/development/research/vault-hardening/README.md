@@ -31,3 +31,7 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R07 — consolidated low-complexity candidate
 [Report](R07-IMPLEMENTATION.md), [combined patch](prototypes/r07/PC-Care-R03-R07-combined.patch), [results](R07-RESULT.json), [handoff](R07-HANDOFF.md). 16 structural checks; 36 combined C# definitions NOT RUN, separate R02 8. Migration compatibility risk recorded, product unchanged. PARTIAL/HOLD; stop overlapping uncompiled patch growth.
+
+
+## R08 — reviewed integration candidate
+[Review](R08-REVIEW.md), [reviewed patch](prototypes/r08/PC-Care-R03-R08-reviewed.patch), [evidence](R08-RESULT.json), [handoff](R08-HANDOFF.md). 12 exact structural checks, six reference recomputations matched, migration synthetic mismatch observed; unsafe-to-assume live-key retirement deferred. 36 C# cases NOT RUN; PARTIAL/HOLD.
