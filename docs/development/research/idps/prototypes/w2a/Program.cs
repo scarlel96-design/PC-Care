@@ -5,7 +5,7 @@ var end = start.AddMinutes(2);
 var now = end.AddSeconds(1);
 var window = new ObservationWindow(start, end, end.AddMinutes(1));
 var good = new ObservationInput(window, ProviderAccess.Available, IntervalCoverage.Complete,
-    CleanupState.VerifiedAbsent, 0, 0, 0, 2, 2, 0, 0, false);
+    CleanupState.VerifiedAbsent, 0, 0, 0, 4, 4, 0, 0, false);
 Guid Id(int n) => new(n, 0, 0, new byte[8]);
 var assets = new AssetMetadata?[] { new(Id(1), AssetKind.Browser), new(Id(2), AssetKind.AiClient) };
 var a = new Signal(Id(10), Id(100), Id(200), Id(1), 42, start.AddMinutes(-1),
@@ -72,5 +72,6 @@ bool stable = first.Findings.Count == 1 && first.Findings.SequenceEqual(second.F
     && first.Findings[0].AccessEventId == a.EventId && first.Findings[0].EgressEventId == b.EventId;
 Console.WriteLine($"T41_determinism: {(stable ? "PASS" : "FAIL")}");
 if (stable) pass++; else fail++;
+Check("T42_processed_budget", ReviewState.Invalid, 0, good with { Accepted = 1, Processed = 1 }, assets, [a,b]);
 Console.WriteLine($"PASS={pass} FAIL={fail} SKIP=0");
-return fail == 0 && pass == 41 ? 0 : 1;
+return fail == 0 && pass == 42 ? 0 : 1;

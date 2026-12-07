@@ -13,10 +13,11 @@
     "identity": true,
     "bounds": true,
     "ordered": true,
-    "noAuthority": true
+    "noAuthority": true,
+    "processedBudget": true
   },
   "syntheticModel": {
-    "pass": 39,
+    "pass": 40,
     "fail": 0,
     "skip": 0,
     "results": [
@@ -448,12 +449,23 @@
           "Invalid",
           0
         ]
+      },
+      {
+        "name": "processed-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
       }
     ]
   },
   "csharp": {
     "compile": "NOT RUN",
-    "testsDefined": 41,
+    "testsDefined": 42,
     "testsExecuted": 0
   },
   "qualification": {
@@ -464,5 +476,6 @@
     "integration": "HOLD",
     "phase1": "NO-GO"
   },
-  "notes": "Model cases executed in isolate; committed oracle reproduces the model. Node replay NOT RUN. No C# or Windows execution."
+  "notes": "Model cases executed in isolate; committed oracle reproduces the model. Node replay NOT RUN. No C# or Windows execution.",
+  "revisionNote": "Self-review: constrain normalized signal subset by W1A Processed count. This is a numerical bound, not evidence provenance. Initial 39 synthetic outcomes preserved in previous commit; reran final 40 cases."
 }

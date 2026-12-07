@@ -40,7 +40,8 @@ public static class ThreatCorrelation
             return Empty(ReviewState.Unknown);
         var w = observation.Window;
         if (w.End - w.Start > MaxWindow || assets.Length > MaxAssets
-            || signals.Length > MaxSignals)
+            || signals.Length > MaxSignals || observation.Processed is not long processed
+            || signals.Length > processed)
             return Empty(ReviewState.Invalid);
 
         var assetIds = new HashSet<Guid>();

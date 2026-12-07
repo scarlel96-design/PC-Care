@@ -2,7 +2,7 @@
 function model(health, assets, events, opts={}){
  if(opts.cancel)return ["Cancelled",0]; if(health!=="Observed")return [health,0];
  if(assets===null||events===null)return ["Unknown",0];
- if(opts.duration>300||assets.length>256||events.length>256)return ["Invalid",0];
+ if(opts.duration>300||assets.length>256||events.length>256||events.length>(opts.processed??4))return ["Invalid",0];
  const ids=new Set(); for(const a of assets){if(!a||!a.id||!["Browser","AiClient","Application","ProtectedFile"].includes(a.kind)||ids.has(a.id))return ["Invalid",0];ids.add(a.id);}
  const seen=new Set(); for(const e of events){if(!e||!e.id||!e.src||!e.boot||!ids.has(e.asset)||e.pid<=0||e.birth>e.at||e.at<0||e.at>=120||!["A","E"].includes(e.kind)||seen.has(e.id))return ["Invalid",0];seen.add(e.id);}
  const found=new Set();for(const a of events.filter(x=>x.kind==="A"))for(const b of events.filter(x=>x.kind==="E"))if(a.src!==b.src&&a.asset===b.asset&&a.boot===b.boot&&a.pid===b.pid&&a.birth===b.birth&&b.at>=a.at&&b.at-a.at<=30)found.add(JSON.stringify([a.asset,a.boot,a.pid,a.birth]));
@@ -2055,6 +2055,49 @@ const cases = [
     ],
     "opts": {
       "duration": 301
+    }
+  },
+  {
+    "name": "processed-budget",
+    "expected": [
+      "Invalid",
+      0
+    ],
+    "health": "Observed",
+    "assets": [
+      {
+        "id": 1,
+        "kind": "Browser"
+      },
+      {
+        "id": 2,
+        "kind": "AiClient"
+      }
+    ],
+    "events": [
+      {
+        "id": 10,
+        "src": 100,
+        "boot": 200,
+        "asset": 1,
+        "pid": 42,
+        "birth": -60,
+        "at": 10,
+        "kind": "A"
+      },
+      {
+        "id": 11,
+        "src": 101,
+        "boot": 200,
+        "asset": 1,
+        "pid": 42,
+        "birth": -60,
+        "at": 20,
+        "kind": "E"
+      }
+    ],
+    "opts": {
+      "processed": 1
     }
   }
 ];

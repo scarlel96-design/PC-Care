@@ -114,4 +114,4 @@ P0 완료. C: 여유 75.47 GiB, 가용 RAM 7.73 GiB. 전용 VM 구축은 보류�
 
 
 ## 2026-12-07 — W2A pure correlation candidate
-[보고서](evidence/W2A-REPORT-20261207.md), [착수](evidence/W2A-PREFLIGHT-20261207.md), [증거](evidence/W2A-RESULT-20261207.json), [구현 후보](prototypes/w2a/). W1A 계약 재사용, 41 C# 시험 정의 NOT RUN, 정적 12/12, 독립 JS 합성 모델 39/39 PASS. 실제 W1/W2 단계 진입 아님. W1A PURE-VERIFY 선행 및 W2A 실제 C# 시험 필요. W0 PARTIAL/W1·W2 BLOCKED/198 NOT RUN/NO-GO/HOLD 유지. COD-WO30-B 변경 없음.
+[보고서](evidence/W2A-REPORT-20261207.md), [착수](evidence/W2A-PREFLIGHT-20261207.md), [증거](evidence/W2A-RESULT-20261207.json), [구현 후보](prototypes/w2a/). W1A 계약 재사용, 42 C# 시험 정의 NOT RUN, 정적 13/13, 독립 JS 합성 모델 40/40 PASS. 실제 W1/W2 단계 진입 아님. W1A PURE-VERIFY 선행 및 W2A 실제 C# 시험 필요. W0 PARTIAL/W1·W2 BLOCKED/198 NOT RUN/NO-GO/HOLD 유지. COD-WO30-B 변경 없음.
