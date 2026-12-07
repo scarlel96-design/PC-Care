@@ -77,3 +77,5 @@
 - [W0 범위 검수](evidence/W0-SCOPE-REVIEW-20261207.md), [W1 최초 범위 제안](planning/W1-SCOPE-PROPOSAL.md), [착수](evidence/W0-SCOPE-PREFLIGHT-20261207.md): ETW 권한/수명과 VM 증거 한계, 5개 신규 파일 제안; 승인 대기.
 
 - [W0 환경 실행](evidence/W0-ENVIRONMENT-REPORT-20261207.md), [실행 결과](evidence/W0-ENVIRONMENT-RESULT-20261207.json), [NuGet 목록](evidence/W0-RESOLVED-NUGET-20261207.json), [독립 검수](evidence/W0-ENV-INDEPENDENT-REVIEW-20261207.md), [검수 착수](evidence/W0-ENV-REVIEW-PREFLIGHT-20261207.md): 호스트 빌드 증거 및 해시 표현 대조; W0 PARTIAL, 실제 게스트 대기.
+
+- [W0 게스트 실행](evidence/W0-GUEST-REPORT-20261207.md), [실행 결과](evidence/W0-GUEST-RESULT-20261207.json), [합성 입력](evidence/w0-guest-fixture-v1.bin), [독립 검수](evidence/W0-GUEST-INDEPENDENT-REVIEW-20261207.md), [착수](evidence/W0-GUEST-REVIEW-PREFLIGHT-20261207.md): 입력 digest 확인, Q1/Q2 BLOCKED; 실제 운영자 결정 필요.

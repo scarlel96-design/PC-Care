@@ -96,3 +96,6 @@ W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO. 제품 기준 체크아웃과 NuGet 의�
 [실행 보고서](evidence/W0-GUEST-REPORT-20261207.md)와 [명령 및 결과](evidence/W0-GUEST-RESULT-20261207.json)를 참조한다.
 승인된 체크포인트 지원 게스트 미확보. Q1·Q2 BLOCKED, W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO.
 빌드 증거를 재사용했다. 198개 실제 사례는 NOT RUN이다. 기존 COD-WO30-B 담당과 순서를 유지한다.
+
+## 2026-12-07 — IDPS-W0-GUEST 독립 검수
+[검수](evidence/W0-GUEST-INDEPENDENT-REVIEW-20261207.md), [착수](evidence/W0-GUEST-REVIEW-PREFLIGHT-20261207.md). Codex 제출 7개 변경 blob 일치, 합성 원본/역순 SHA-256 정확히 일치, 정적 대조 10/10. 게스트 검증은 미실행. Q1/Q2/Q5 BLOCKED, Q0/Q3/Q4/Q6 PARTIAL, W0 PARTIAL/W1 BLOCKED, 198 NOT RUN, Phase 1 NO-GO. 다음: 기존 폐기형 VM 지정·범위 승인 또는 신규 전용 VM 준비 계획에 대한 사용자 결정. 환경 변화 없이 동일 조회 반복 금지.
