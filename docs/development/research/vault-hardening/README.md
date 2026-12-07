@@ -8,3 +8,6 @@
 - [Handoff](R01-HANDOFF.md)
 
 No runtime defect exploitation, runtime qualification, new dependency, source or storage format change. Product Phase 1 NO-GO; AV3 six production gates false. Existing IDPS W0 PARTIAL/W1 product BLOCKED, VM deferred, W1A 44 C# tests pending. R01 covers all six requested themes at initial triage level; remaining full call graph, compatible fixtures, fault and platform tests, external vectors and rights verification are explicitly pending. No claim of full audit or adoption.
+
+## R02 — ownership and recovery path audit
+[R02 report](R02-AUDIT.md), [evidence](R02-RESULT.json), [handoff](R02-HANDOFF.md), [preflight](R02-PREFLIGHT.md). 7 source pins, 12 static checks, 8 actual Python ownership-model cases, 8 C# cases NOT RUN. R02 PARTIAL; no product or gate change. Next R03 precise caller/fixture review; no Codex.
