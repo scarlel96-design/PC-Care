@@ -15,3 +15,8 @@ Codex는 자동 검증을 수행했다. 운영자 지정, 라이선스 선택, �
 
 [착수](W0-GUEST-PREFLIGHT-20261207.md) · [실행 보고서](W0-GUEST-REPORT-20261207.md) · [명령·결과](W0-GUEST-RESULT-20261207.json).
 호스트 읽기 전용 조회 및 합성 시험 입력 준비를 완료했다. 게스트와 운영 승인이 미확정이므로 Q1·Q2는 BLOCKED다.
+
+## IDPS-W0-VM-PREP P0 — 2026-12-07 KST
+
+[착수](W0-VM-PREP-PREFLIGHT-20261207.md)와 [실행 보고서](W0-VM-PREP-REPORT-20261207.md).
+읽기 전용 확인과 승인안 작성 완료. 운영자와 실제 변경 승인은 미확정이다.

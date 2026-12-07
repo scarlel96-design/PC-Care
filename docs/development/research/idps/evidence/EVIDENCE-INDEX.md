@@ -11,5 +11,6 @@
 | EVID-07 | [작업 기록](WORK-RECORD.md) | 작업 범위 및 preflight |
 | EVID-W0-ENV | [실행 보고서](W0-ENVIRONMENT-REPORT-20261207.md), [실제 명령 및 상태](W0-ENVIRONMENT-RESULT-20261207.json), [NuGet 목록](W0-RESOLVED-NUGET-20261207.json) | Windows 호스트 관찰과 빌드 환경 증거. 게스트·복구·W1 실행 증거 아님. |
 | EVID-W0-GUEST | [게스트 실행 보고서](W0-GUEST-REPORT-20261207.md), [호스트 명령 결과](W0-GUEST-RESULT-20261207.json), [시험 입력](w0-guest-fixture-v1.bin) | 호스트 조회 및 합성 입력. Q1·Q2 BLOCKED. |
+| EVID-W0-VM-PREP | [P0 보고서](W0-VM-PREP-REPORT-20261207.md), [호스트 조회 증거](W0-VM-PREP-RESULT-20261207.json) | 실제 호스트 조회. 기능 활성화와 VM 시험 미실행. |
 
 증거 분류: D 공식 문서, S 고정 공개 소스, M 메타데이터, X 독립 자료, R 공개 시험 주장, A 실제 실행, E 기술적 추정, U 미검증. A 신규 Windows 시험 0. 시험 V01~15 NOT RUN. raw chat/session export 및 외부 자료 본문 미게시. 원본 보고서 안의 기술 주장에 대해 EVID-01/02 보존 성공을 실증 성공으로 해석하지 않는다.

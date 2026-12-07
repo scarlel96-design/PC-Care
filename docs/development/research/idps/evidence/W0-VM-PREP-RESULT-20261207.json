@@ -1,0 +1,167 @@
+{
+  "schema": "pccare-idps-vm-prep-p0-v1",
+  "runId": "IDPS-W0-VM-PREP-20261207-KST-01",
+  "base": "8971c3a890ace5cd12ecad478ad9c9a0ad7f6315",
+  "baseTree": "ec96dc7eae576e7948236a24ac928f1fd3c62697",
+  "priorBuild": "d3f51a48fbc437cde52e148011d61e25de99a3d0",
+  "buildRerun": false,
+  "edition": {
+    "EditionID": "Professional",
+    "DisplayVersion": "26H2",
+    "CurrentBuildNumber": "26300",
+    "UBR": 10075,
+    "architecture": "X64"
+  },
+  "probeMode": "Host read-only PowerShell; Windows administrator token absent; wrapper exit 0 for both detailed inventory calls",
+  "queries": [
+    {
+      "cmd": "Get-ItemProperty HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion (selected fields)",
+      "exit": null,
+      "out": "Professional 26H2 26300.10075"
+    },
+    {
+      "cmd": "Get-CimInstance Win32_Processor",
+      "exit": null,
+      "out": {
+        "Name": "13th Gen Intel(R) Core(TM) i7-13700T",
+        "Architecture": 9,
+        "NumberOfCores": 16,
+        "NumberOfLogicalProcessors": 24,
+        "VMMonitorModeExtensions": false,
+        "SecondLevelAddressTranslationExtensions": false,
+        "VirtualizationFirmwareEnabled": false
+      }
+    },
+    {
+      "cmd": "Get-CimInstance Win32_ComputerSystem; Get-CimInstance Win32_OperatingSystem",
+      "exit": null,
+      "out": {
+        "TotalPhysicalMemory": 34028429312,
+        "TotalVisibleMemorySizeKiB": 33230888,
+        "FreePhysicalMemoryKiB": 8109484,
+        "HypervisorPresent": true,
+        "DataExecutionPrevention_Available": true
+      }
+    },
+    {
+      "cmd": "Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3'; Get-Partition -DriveLetter C | Get-Disk; Get-PhysicalDisk",
+      "exit": null,
+      "out": {
+        "device": "C:",
+        "FileSystem": "NTFS",
+        "FreeSpaceBytes": 81030987776,
+        "FileSystemSizeBytes": 2047022723072,
+        "diskNumber": 0,
+        "media": "SSD",
+        "bus": "NVMe",
+        "diskBytes": 2048408248320,
+        "other": [
+          "Unspecified USB medium, 1050624 bytes, not a candidate for VM data"
+        ]
+      }
+    },
+    {
+      "cmd": "sc.exe query vmms",
+      "exit": 1060,
+      "out": "OpenService FAILED 1060"
+    },
+    {
+      "cmd": "sc.exe query vmcompute",
+      "exit": 0,
+      "out": "STATE : 4 RUNNING"
+    },
+    {
+      "cmd": "sc.exe query hns",
+      "exit": 0,
+      "out": "STATE : 4 RUNNING"
+    },
+    {
+      "cmd": "sc.exe query LxssManager",
+      "exit": 1060,
+      "out": "OpenService FAILED 1060"
+    },
+    {
+      "cmd": "sc.exe query WslService",
+      "exit": 0,
+      "out": "STATE : 4 RUNNING"
+    },
+    {
+      "cmd": "sc.exe query com.docker.service",
+      "exit": 0,
+      "out": "STATE : 1 STOPPED"
+    },
+    {
+      "cmd": "sc.exe query VMAuthdService",
+      "exit": 1060,
+      "out": "OpenService FAILED 1060"
+    },
+    {
+      "cmd": "sc.exe query VBoxSDS",
+      "exit": 1060,
+      "out": "OpenService FAILED 1060"
+    },
+    {
+      "cmd": "Get-Process -Name <selected providers>; Get-Command Get-VM,vmrun,VBoxManage,wsl.exe,docker.exe,WindowsSandbox.exe",
+      "exit": null,
+      "out": "Zero selected Docker, WSL VM, Hyper-V worker, VMware and VirtualBox processes; wsl.exe, docker.exe, WindowsSandbox.exe visible; management cmdlets not found"
+    },
+    {
+      "cmd": "wsl.exe --list --verbose",
+      "exit": 0,
+      "out": "Version2Rows=2; DockerDesktopRegistration=True; RunningRows=0; names omitted"
+    },
+    {
+      "cmd": "Get-CimInstance -Namespace root/Microsoft/Windows/DeviceGuard -ClassName Win32_DeviceGuard",
+      "exit": null,
+      "out": {
+        "VirtualizationBasedSecurityStatus": 2,
+        "SecurityServicesRunning": [
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "cmd": "Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All",
+      "exit": null,
+      "exception": "요청한 작업을 수행하려면 권한 상승이 필요합니다.",
+      "status": "NOT VERIFIED"
+    },
+    {
+      "cmd": "Test-Path -LiteralPath <proposed candidate roots>",
+      "exit": null,
+      "out": {
+        "C:\\PC-Care-IDPS-Lab": false,
+        "D:\\PC-Care-IDPS-Lab": false,
+        "C:\\ProgramData\\PC-Care-IDPS-Lab": false
+      },
+      "note": "Absence only; D: not qualified as local SSD."
+    }
+  ],
+  "calculated": {
+    "installedGiB": 31.69,
+    "availableRamGiB": 7.73,
+    "ssdFreeGiB": 75.47,
+    "minInitialSsdFreeGiB": 150,
+    "freeSpaceShortfallGiB": 74.53,
+    "proposedFreeRamBeforeStartGiB": 14
+  },
+  "state": {
+    "p0": "COMPLETE",
+    "p1": "NOT AUTHORIZED; BLOCKED BY RESOURCE GATE",
+    "p2": "NOT AUTHORIZED; BLOCKED",
+    "p3": "NOT AUTHORIZED; NOT RUN",
+    "q1": "BLOCKED",
+    "q2": "BLOCKED",
+    "w0": "PARTIAL",
+    "w1": "BLOCKED",
+    "phase1": "NO-GO",
+    "actualQualificationCasesNotRun": 198
+  },
+  "commandPlanCheck": {
+    "exit": 0,
+    "command": "System.Management.Automation.Language.Parser.ParseInput on PowerShell blocks in W0-VM-PREP-REPORT-20261207.md",
+    "output": "3 blocks, 0 errors; no execution",
+    "scope": "Syntax only; Hyper-V action semantics not tested"
+  }
+}
