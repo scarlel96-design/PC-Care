@@ -1,0 +1,416 @@
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs
+@@ -32,22 +32,30 @@
+     public static byte[] DeriveKekWithIterations(string password, byte[] salt, int iterations) =>
+         DeriveKekWithParameters(password, salt, VaultKdfParameters.LegacyPbkdf2(iterations));
+ 
+-    public static byte[] DeriveKekWithParameters(string password, byte[] salt, VaultKdfParameters parameters) =>
+-        parameters.Algorithm switch
+-        {
+-            VaultKdfAlgorithm.Argon2id => DeriveArgon2id(
+-                password,
+-                salt,
+-                parameters.Iterations,
+-                parameters.MemoryKb,
+-                parameters.Parallelism),
+-            _ => Rfc2898DeriveBytes.Pbkdf2(
+-                password,
+-                salt,
+-                parameters.Iterations,
+-                HashAlgorithmName.SHA512,
+-                KeySize)
+-        };
++    public static VaultKdfAlgorithm ParseKdfAlgorithm(int id) => id switch
++    {
++        (int)VaultKdfAlgorithm.Pbkdf2Sha512 => VaultKdfAlgorithm.Pbkdf2Sha512,
++        (int)VaultKdfAlgorithm.Argon2id => VaultKdfAlgorithm.Argon2id,
++        _ => throw new CryptographicException("지원하지 않는 KDF 알고리즘입니다.")
++    };
++
++    public static byte[] DeriveKekWithParameters(string password, byte[] salt, VaultKdfParameters parameters) =>
++        parameters.Algorithm switch
++        {
++            VaultKdfAlgorithm.Argon2id => DeriveArgon2id(
++                password,
++                salt,
++                parameters.Iterations,
++                parameters.MemoryKb,
++                parameters.Parallelism),
++            VaultKdfAlgorithm.Pbkdf2Sha512 => Rfc2898DeriveBytes.Pbkdf2(
++                password,
++                salt,
++                parameters.Iterations,
++                HashAlgorithmName.SHA512,
++                KeySize),
++            _ => throw new CryptographicException("지원하지 않는 KDF 알고리즘입니다.")
++        };
+ 
+     private static byte[] DeriveArgon2id(string password, byte[] salt, int iterations, int memoryKb, int parallelism)
+     {
+@@ -100,10 +108,18 @@
+ 
+     public static byte[] Decrypt(byte[] key, EncryptedBlob blob, byte[]? associatedData = null)
+     {
+-        var plaintext = new byte[blob.Ciphertext.Length];
+-        using var aes = new AesGcm(key, TagSize);
+-        aes.Decrypt(blob.Nonce, blob.Ciphertext, blob.Tag, plaintext, associatedData);
+-        return plaintext;
++        var plaintext = new byte[blob.Ciphertext.Length];
++        try
++        {
++            using var aes = new AesGcm(key, TagSize);
++            aes.Decrypt(blob.Nonce, blob.Ciphertext, blob.Tag, plaintext, associatedData);
++            return plaintext;
++        }
++        catch
++        {
++            CryptographicOperations.ZeroMemory(plaintext);
++            throw;
++        }
+     }
+ 
+     public static byte[] PadWithRandom(byte[] plaintext)
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+@@ -2490,7 +2490,7 @@
+         byte[] salt;
+         if (version >= 3)
+         {
+-            var algorithm = (VaultKdfAlgorithm)ms.ReadByte();
++            var algorithm = SecureVaultCrypto.ParseKdfAlgorithm(ms.ReadByte());
+             salt = new byte[32];
+             ms.ReadExactly(salt);
+             var iterBytes = new byte[4];
+@@ -2550,20 +2550,29 @@
+         VaultKdfParameters kdf)
+     {
+         var recoverySalt = SecureVaultCrypto.GenerateSalt();
+-        var recoveryKek = SecureVaultCrypto.DeriveRecoveryKek(recoveryKey, recoverySalt);
+-        var payload = JsonSerializer.SerializeToUtf8Bytes(new
+-        {
+-            salt = Convert.ToBase64String(envelopeSalt),
+-            vaultKey = Convert.ToBase64String(vaultKey),
+-            metadataKey = Convert.ToBase64String(metadataKey),
+-            macKey = Convert.ToBase64String(macKey),
+-            kdfAlgorithm = (int)kdf.Algorithm,
+-            kdfIterations = kdf.Iterations,
+-            kdfMemoryKb = kdf.MemoryKb,
+-            kdfParallelism = kdf.Parallelism
+-        });
+-        var encrypted = SecureVaultCrypto.Encrypt(recoveryKek, payload);
+-        SecureVaultCrypto.Zero(recoveryKek);
++        var recoveryKek = SecureVaultCrypto.DeriveRecoveryKek(recoveryKey, recoverySalt);
++        byte[]? payload = null;
++        EncryptedBlob encrypted;
++        try
++        {
++            payload = JsonSerializer.SerializeToUtf8Bytes(new
++            {
++                salt = Convert.ToBase64String(envelopeSalt),
++                vaultKey = Convert.ToBase64String(vaultKey),
++                metadataKey = Convert.ToBase64String(metadataKey),
++                macKey = Convert.ToBase64String(macKey),
++                kdfAlgorithm = (int)kdf.Algorithm,
++                kdfIterations = kdf.Iterations,
++                kdfMemoryKb = kdf.MemoryKb,
++                kdfParallelism = kdf.Parallelism
++            });
++            encrypted = SecureVaultCrypto.Encrypt(recoveryKek, payload);
++        }
++        finally
++        {
++            SecureVaultCrypto.Zero(payload);
++            SecureVaultCrypto.Zero(recoveryKek);
++        }
+ 
+         using var ms = new MemoryStream();
+         ms.Write(RecoveryMagic);
+@@ -2596,30 +2605,45 @@
+         var cipher = new byte[ms.Length - ms.Position];
+         ms.ReadExactly(cipher);
+ 
+-        var recoveryKek = SecureVaultCrypto.DeriveRecoveryKek(recoveryKey, recoverySalt);
+-        try
+-        {
+-            var json = SecureVaultCrypto.Decrypt(recoveryKek, new EncryptedBlob(cipher, nonce, tag));
+-            var doc = JsonSerializer.Deserialize<RecoveryPayloadDto>(json, RecoveryPayloadJsonOptions)
+-                ?? throw new CryptographicException("복구 데이터 파싱 실패");
+-            var kdf = doc.KdfAlgorithm >= 0
+-                ? new VaultKdfParameters(
+-                    (VaultKdfAlgorithm)doc.KdfAlgorithm,
+-                    doc.KdfIterations,
+-                    doc.KdfMemoryKb,
+-                    doc.KdfParallelism)
+-                : VaultKdfParameters.LegacyPbkdf2(doc.KdfIterations);
+-            return new RecoveryPayload(
+-                Convert.FromBase64String(doc.Salt),
+-                Convert.FromBase64String(doc.VaultKey),
+-                Convert.FromBase64String(doc.MetadataKey),
+-                Convert.FromBase64String(doc.MacKey),
+-                kdf);
+-        }
+-        finally
+-        {
+-            SecureVaultCrypto.Zero(recoveryKek);
+-        }
++        var recoveryKek = SecureVaultCrypto.DeriveRecoveryKek(recoveryKey, recoverySalt);
++        byte[]? json = null;
++        byte[]? salt = null;
++        byte[]? vaultKey = null;
++        byte[]? metadataKey = null;
++        byte[]? macKey = null;
++        var transferred = false;
++        try
++        {
++            json = SecureVaultCrypto.Decrypt(recoveryKek, new EncryptedBlob(cipher, nonce, tag));
++            var doc = JsonSerializer.Deserialize<RecoveryPayloadDto>(json, RecoveryPayloadJsonOptions)
++                ?? throw new CryptographicException("복구 데이터 파싱 실패");
++            var kdf = doc.KdfAlgorithm >= 0
++                ? new VaultKdfParameters(
++                    SecureVaultCrypto.ParseKdfAlgorithm(doc.KdfAlgorithm),
++                    doc.KdfIterations,
++                    doc.KdfMemoryKb,
++                    doc.KdfParallelism)
++                : VaultKdfParameters.LegacyPbkdf2(doc.KdfIterations);
++            salt = Convert.FromBase64String(doc.Salt);
++            vaultKey = Convert.FromBase64String(doc.VaultKey);
++            metadataKey = Convert.FromBase64String(doc.MetadataKey);
++            macKey = Convert.FromBase64String(doc.MacKey);
++            var result = new RecoveryPayload(salt, vaultKey, metadataKey, macKey, kdf);
++            transferred = true;
++            return result;
++        }
++        finally
++        {
++            SecureVaultCrypto.Zero(json);
++            SecureVaultCrypto.Zero(recoveryKek);
++            if (!transferred)
++            {
++                SecureVaultCrypto.Zero(salt);
++                SecureVaultCrypto.Zero(vaultKey);
++                SecureVaultCrypto.Zero(metadataKey);
++                SecureVaultCrypto.Zero(macKey);
++            }
++        }
+     }
+ 
+     private void ReencryptManifestMetadata(byte[] newMetadataKey, byte[] oldMetadataKey)
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+@@ -96,10 +96,18 @@
+     {
+         EnsureOpen();
+         var aad = Encoding.UTF8.GetBytes("dek:" + objectId);
+-        var plain = new byte[cipher.Length];
+-        using var gcm = new AesGcm(_wrapKey!, LabVaultCrypto.TagSize);
+-        gcm.Decrypt(nonce, cipher, tag, plain, aad);
+-        return plain;
++        var plain = new byte[cipher.Length];
++        try
++        {
++            using var gcm = new AesGcm(_wrapKey!, LabVaultCrypto.TagSize);
++            gcm.Decrypt(nonce, cipher, tag, plain, aad);
++            return plain;
++        }
++        catch
++        {
++            CryptographicOperations.ZeroMemory(plain);
++            throw;
++        }
+     }
+ 
+     public byte[] EncryptObject(
+@@ -141,10 +149,18 @@
+             throw new InvalidOperationException("broker: write not allowed");
+         }
+ 
+-        var dek = LabVaultCrypto.GenerateKey();
+-        var aad = BuildObjectAad(_vaultId, entryId, generation);
+-        var cipher = LabVaultCrypto.EncryptChunked(dek, plain, aad, suite, conceal);
+-        return (cipher, dek);
++        var dek = LabVaultCrypto.GenerateKey();
++        try
++        {
++            var aad = BuildObjectAad(_vaultId, entryId, generation);
++            var cipher = LabVaultCrypto.EncryptChunked(dek, plain, aad, suite, conceal);
++            return (cipher, dek);
++        }
++        catch
++        {
++            CryptographicOperations.ZeroMemory(dek);
++            throw;
++        }
+     }
+ 
+     public byte[] DecryptObject(
+@@ -186,12 +202,17 @@
+     {
+         var salt = new byte[32];
+         using var extract = new HMACSHA256(salt);
+-        var prk = extract.ComputeHash(vmk);
+-        using var expand = new HMACSHA256(prk);
+-        var infoBytes = Encoding.UTF8.GetBytes(info);
+-        var input = new byte[infoBytes.Length + 1];
+-        Buffer.BlockCopy(infoBytes, 0, input, 0, infoBytes.Length);
+-        input[^1] = 1;
+-        var okm = expand.ComputeHash(input);
+-        CryptographicOperations.ZeroMemory(prk);
+-        return okm;
++        var prk = extract.ComputeHash(vmk);
++        try
++        {
++            using var expand = new HMACSHA256(prk);
++            var infoBytes = Encoding.UTF8.GetBytes(info);
++            var input = new byte[infoBytes.Length + 1];
++            Buffer.BlockCopy(infoBytes, 0, input, 0, infoBytes.Length);
++            input[^1] = 1;
++            return expand.ComputeHash(input);
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(prk);
++        }
+diff --git a/tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs
+@@ -0,0 +1,136 @@
++using System.Security.Cryptography;
++using SmartPerformanceDoctor.App.Services.Security;
++using SmartPerformanceDoctor.SecurityLab.VaultV4;
++using Xunit;
++
++namespace SmartPerformanceDoctor.Tests;
++
++public sealed class VaultHardeningR03Tests
++{
++    private const string Password = "PC-Care-R03-synthetic-only";
++    private static byte[] Salt() => Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
++
++    [Theory]
++    [InlineData(0, VaultKdfAlgorithm.Pbkdf2Sha512)]
++    [InlineData(1, VaultKdfAlgorithm.Argon2id)]
++    public void Known_algorithm_ids_are_preserved(int id, VaultKdfAlgorithm expected)
++    {
++        Assert.Equal(expected, SecureVaultCrypto.ParseKdfAlgorithm(id));
++    }
++
++    [Theory]
++    [InlineData(-1)]
++    [InlineData(2)]
++    [InlineData(255)]
++    [InlineData(256)]
++    [InlineData(257)]
++    [InlineData(int.MaxValue)]
++    public void Unknown_algorithm_ids_are_rejected_before_cast(int id)
++    {
++        Assert.Throws<CryptographicException>(() => SecureVaultCrypto.ParseKdfAlgorithm(id));
++    }
++
++    [Theory]
++    [InlineData(2)]
++    [InlineData(255)]
++    public void Unknown_enum_is_not_pbkdf2(int id)
++    {
++        Assert.Throws<CryptographicException>(() => SecureVaultCrypto.DeriveKekWithParameters(
++            Password, Salt(), new VaultKdfParameters((VaultKdfAlgorithm)id, 1)));
++    }
++
++    [Theory]
++    [InlineData(310000, "3f0c6ce4566b5f254a175635ec88558c6f7dca2f4601a081361f3aca447e715e")]
++    [InlineData(600000, "ea308bfc830f028f9722e7366e687e9987604f73222e29125dbd519371ca7f1d")]
++    public void Known_legacy_pbkdf2_matches_independent_reference(int iterations, string expected)
++    {
++        var key = SecureVaultCrypto.DeriveKekWithIterations(Password, Salt(), iterations);
++        try { Assert.Equal(Convert.FromHexString(expected), key); }
++        finally { CryptographicOperations.ZeroMemory(key); }
++    }
++
++    [Fact]
++    public void Current_balanced_argon2id_matches_independent_reference()
++    {
++        var key = SecureVaultCrypto.DeriveKek(Password, Salt(),
++            VaultKdfParameters.FromProfile(VaultKdfProfile.Balanced));
++        try
++        {
++            Assert.Equal(Convert.FromHexString("498135461e19c44e25e9527bb3ded08c377b8b7819a9a69e4d42417ad0479aa9"), key);
++        }
++        finally { CryptographicOperations.ZeroMemory(key); }
++    }
++
++    [Fact]
++    public void Aead_success_and_bad_tag_preserve_caller_key_and_input()
++    {
++        var key = Salt();
++        var input = new byte[] { 1, 2, 3 };
++        var aad = new byte[] { 4, 5 };
++        try
++        {
++            var box = SecureVaultCrypto.Encrypt(key, input, aad);
++            var clear = SecureVaultCrypto.Decrypt(key, box, aad);
++            try { Assert.Equal(input, clear); }
++            finally { CryptographicOperations.ZeroMemory(clear); }
++            var invalid = (byte[])box.Tag.Clone();
++            invalid[0] ^= 1;
++            Assert.ThrowsAny<CryptographicException>(() =>
++                SecureVaultCrypto.Decrypt(key, box with { Tag = invalid }, aad));
++            Assert.Equal(Salt(), key);
++            Assert.Equal(new byte[] { 1, 2, 3 }, input);
++        }
++        finally { CryptographicOperations.ZeroMemory(key); }
++    }
++
++    [Fact]
++    public void Broker_derived_keys_match_hkdf_and_wrap_authenticates()
++    {
++        var vmk = Salt();
++        using var broker = new LabCryptoBroker();
++        broker.Unseal((byte[])vmk.Clone(), "synthetic-vault", true);
++        byte[]? meta = null, wrap = null, expectedMeta = null, expectedWrap = null, dek = null, clear = null;
++        try
++        {
++            meta = broker.BorrowMetaKeyCopy();
++            wrap = broker.BorrowWrapKeyCopy();
++            expectedMeta = HKDF.DeriveKey(HashAlgorithmName.SHA256, vmk, 32, new byte[32], "lab/v4/meta"u8.ToArray());
++            expectedWrap = HKDF.DeriveKey(HashAlgorithmName.SHA256, vmk, 32, new byte[32], "lab/v4/wrap"u8.ToArray());
++            Assert.Equal(expectedMeta, meta);
++            Assert.Equal(expectedWrap, wrap);
++            dek = SecureVaultCrypto.GenerateKey();
++            var box = broker.WrapDek(dek, "synthetic-object");
++            clear = broker.UnwrapDek(box.Nonce, box.Tag, box.Cipher, "synthetic-object");
++            Assert.Equal(dek, clear);
++            var tag = (byte[])box.Tag.Clone();
++            tag[0] ^= 1;
++            Assert.ThrowsAny<CryptographicException>(() =>
++                broker.UnwrapDek(box.Nonce, tag, box.Cipher, "synthetic-object"));
++        }
++        finally
++        {
++            foreach (var buffer in new[] { vmk, meta, wrap, expectedMeta, expectedWrap, dek, clear })
++                if (buffer is not null) CryptographicOperations.ZeroMemory(buffer);
++        }
++    }
++
++    [Fact]
++    public void Broker_dek_transfers_on_success_for_round_trip()
++    {
++        using var broker = new LabCryptoBroker();
++        broker.Unseal(Salt(), "synthetic-vault", true);
++        var input = new byte[] { 11, 22, 33 };
++        var result = broker.EncryptObjectWithDek(input, "entry", 1, LabContentSuite.XChaCha20Poly1305, false);
++        byte[]? clear = null;
++        try
++        {
++            clear = broker.DecryptObject(result.Cipher, result.Dek, "entry", 1);
++            Assert.Equal(input, clear);
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(result.Dek);
++            if (clear is not null) CryptographicOperations.ZeroMemory(clear);
++        }
++    }
++}
