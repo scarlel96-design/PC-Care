@@ -87,3 +87,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO. 제품 기준 체크아웃과 NuGet 의존성을 확인했다.
 격리 게스트, 체크포인트 복원, 소유자 승인, 제품 성능 기준과 독립 검토는 미충족이다.
 198개 IDPS 실환경 사례는 NOT RUN이다. 기존 COD-WO30-B 담당과 순서를 유지한다.
+
+## 2026-12-07 — IDPS-W0-ENV 독립 검수
+[독립 검수](evidence/W0-ENV-INDEPENDENT-REVIEW-20261207.md), [착수](evidence/W0-ENV-REVIEW-PREFLIGHT-20261207.md). Codex 제출 7/7 blob, 18/119 목록 정합, CI SDK 로그 대조. NuGet LF/CRLF 해시 차이 변환으로 정확히 설명; raw bytes 별도 보존. 호스트 Restore/Release 성공 기록 수용(독립 재실행 아님). Q0/Q3/Q4/Q6 PARTIAL, Q1/Q2/Q5 BLOCKED. W0 PARTIAL/W1 BLOCKED, 198 NOT RUN, NO-GO/HOLD. 다음 IDPS-W0-GUEST 승인 운영자 격리 및 실제 복원 증거. 기존 COD-WO30-B 유지.
