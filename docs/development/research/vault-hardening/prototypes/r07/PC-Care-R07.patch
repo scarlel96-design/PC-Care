@@ -1,0 +1,280 @@
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+@@ -179,14 +179,15 @@
+         SecureVaultPaths.EnsureLayout();
+         var salt = SecureVaultCrypto.GenerateSalt();
+         var kdf = VaultKdfParameters.DefaultNewVault;
+-        var kek = SecureVaultCrypto.DeriveKek(masterPassword, salt, kdf);
+-        var vaultKey = SecureVaultCrypto.GenerateKey();
+-        var metadataKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-metadata");
+-        var macKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-mac");
+-        var recoveryKey = SecureVaultCrypto.GenerateKey();
+-
++        byte[]? kek = null, vaultKey = null, metadataKey = null, macKey = null, recoveryKey = null;
++        var transferred = false;
+         try
+         {
++            kek = SecureVaultCrypto.DeriveKek(masterPassword, salt, kdf);
++            vaultKey = SecureVaultCrypto.GenerateKey();
++            metadataKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-metadata");
++            macKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-mac");
++            recoveryKey = SecureVaultCrypto.GenerateKey();
+             WriteKeyEnvelope(salt, kek, vaultKey, kdf);
+             var manifest = new SecureVaultManifestDocument
+             {
+@@ -205,6 +206,7 @@
+             _vaultKey = vaultKey;
+             _metadataKey = metadataKey;
+             _macKey = macKey;
++            transferred = true;
+             _kdfParameters = kdf;
+             _manifest = manifest;
+             _lastAuditVerification = new SecureVaultAuditVerificationResult
+@@ -228,6 +230,13 @@
+         {
+             SecureVaultCrypto.Zero(kek);
+             SecureVaultCrypto.Zero(recoveryKey);
++            if (!transferred)
++            {
++                SecureVaultCrypto.Zero(salt);
++                SecureVaultCrypto.Zero(vaultKey);
++                SecureVaultCrypto.Zero(metadataKey);
++                SecureVaultCrypto.Zero(macKey);
++            }
+         }
+     }
+ 
+@@ -398,21 +407,22 @@
+ 
+         try
+         {
+-            var (_, vaultKey, oldMetadataKey, oldMacKey, _) = ReadKeyEnvelope(currentPassword);
+-            if (!CryptographicOperations.FixedTimeEquals(vaultKey, _vaultKey!))
+-            {
+-                return Fail("현재 비밀번호가 올바르지 않습니다.");
+-            }
+-
+-            var newSalt = SecureVaultCrypto.GenerateSalt();
+-            var newKdf = VaultKdfParameters.DefaultNewVault;
+-            var newKek = SecureVaultCrypto.DeriveKek(newPassword, newSalt, newKdf);
+-            var newMetadataKey = SecureVaultCrypto.DeriveSubKey(newKek, newSalt, "spd-vault-metadata");
+-            var newMacKey = SecureVaultCrypto.DeriveSubKey(newKek, newSalt, "spd-vault-mac");
+-            var newRecoveryKey = SecureVaultCrypto.GenerateKey();
+-
++            var (proofSalt, vaultKey, oldMetadataKey, oldMacKey, _) = ReadKeyEnvelope(currentPassword);
++            byte[]? newSalt = null, newKek = null, newMetadataKey = null, newMacKey = null, newRecoveryKey = null;
++            var transferred = false;
+             try
+             {
++                if (!CryptographicOperations.FixedTimeEquals(vaultKey, _vaultKey!))
++                {
++                    return Fail("현재 비밀번호가 올바르지 않습니다.");
++                }
++
++                newSalt = SecureVaultCrypto.GenerateSalt();
++                var newKdf = VaultKdfParameters.DefaultNewVault;
++                newKek = SecureVaultCrypto.DeriveKek(newPassword, newSalt, newKdf);
++                newMetadataKey = SecureVaultCrypto.DeriveSubKey(newKek, newSalt, "spd-vault-metadata");
++                newMacKey = SecureVaultCrypto.DeriveSubKey(newKek, newSalt, "spd-vault-mac");
++                newRecoveryKey = SecureVaultCrypto.GenerateKey();
+                 ReencryptManifestMetadata(newMetadataKey, oldMetadataKey);
+                 ReencryptAuditLog(oldMetadataKey, oldMacKey, newMetadataKey, newMacKey);
+                 _manifest!.ManifestMac = "";
+@@ -421,10 +431,17 @@
+                 WriteMarker(newKdf);
+                 WriteRecoveryEnvelope(newRecoveryKey, newSalt, _vaultKey!, newMetadataKey, newMacKey, newKdf);
+ 
++                var priorSalt = _envelopeSalt;
++                var priorMetadataKey = _metadataKey;
++                var priorMacKey = _macKey;
+                 _envelopeSalt = newSalt;
+                 _metadataKey = newMetadataKey;
+                 _macKey = newMacKey;
++                transferred = true;
+                 _kdfParameters = newKdf;
++                SecureVaultCrypto.Zero(priorSalt);
++                SecureVaultCrypto.Zero(priorMetadataKey);
++                SecureVaultCrypto.Zero(priorMacKey);
+                 AppendAudit("password-changed", "마스터 비밀번호 변경", newMetadataKey, newMacKey);
+                 SecureVaultRateLimiter.ResetOnSuccess();
+ 
+@@ -439,10 +456,18 @@
+             }
+             finally
+             {
+-                SecureVaultCrypto.Zero(newKek);
++                SecureVaultCrypto.Zero(proofSalt);
++                SecureVaultCrypto.Zero(vaultKey);
+                 SecureVaultCrypto.Zero(oldMetadataKey);
+                 SecureVaultCrypto.Zero(oldMacKey);
++                SecureVaultCrypto.Zero(newKek);
+                 SecureVaultCrypto.Zero(newRecoveryKey);
++                if (!transferred)
++                {
++                    SecureVaultCrypto.Zero(newSalt);
++                    SecureVaultCrypto.Zero(newMetadataKey);
++                    SecureVaultCrypto.Zero(newMacKey);
++                }
+             }
+         }
+         catch (CryptographicException)
+@@ -467,9 +492,18 @@
+         EnsureUnlocked();
+         try
+         {
+-            var (_, vaultKey, _, _, currentKdf) = ReadKeyEnvelope(masterPassword);
+-            if (!CryptographicOperations.FixedTimeEquals(vaultKey, _vaultKey!))
++            var (proofSalt, vaultKey, proofMetadataKey, proofMacKey, currentKdf) = ReadKeyEnvelope(masterPassword);
++            bool matches;
++            try { matches = CryptographicOperations.FixedTimeEquals(vaultKey, _vaultKey!); }
++            finally
+             {
++                SecureVaultCrypto.Zero(proofSalt);
++                SecureVaultCrypto.Zero(vaultKey);
++                SecureVaultCrypto.Zero(proofMetadataKey);
++                SecureVaultCrypto.Zero(proofMacKey);
++            }
++            if (!matches)
++            {
+                 return Fail("비밀번호가 올바르지 않습니다.");
+             }
+ 
+@@ -2997,8 +3031,12 @@
+             createdAt = DateTimeOffset.Now.ToString("o"),
+             warning = "마스터 비밀번호는 저장되지 않습니다."
+         });
+-        var encrypted = SecureVaultCrypto.Encrypt(metadataKey, payload);
+-        WriteEncryptedBlob(SecureVaultPaths.RecoveryHintFile, encrypted);
++        try
++        {
++            var encrypted = SecureVaultCrypto.Encrypt(metadataKey, payload);
++            WriteEncryptedBlob(SecureVaultPaths.RecoveryHintFile, encrypted);
++        }
++        finally { SecureVaultCrypto.Zero(payload); }
+     }
+ 
+     private void ReencryptAuditLog(byte[] oldMetadataKey, byte[] oldMacKey, byte[] newMetadataKey, byte[] newMacKey)
+@@ -3056,8 +3094,7 @@
+             var cipher = bytes.AsSpan(offset, cipherLength).ToArray();
+             offset += cipherLength;
+ 
+-            var plaintext = SecureVaultCrypto.Decrypt(oldMetadataKey, new EncryptedBlob(cipher, nonce, tag));
+-            var text = Encoding.UTF8.GetString(plaintext);
++            var text = DecryptMetadataText(oldMetadataKey, new EncryptedBlob(cipher, nonce, tag));
+             var parts = text.Split('|');
+             if (parts.Length < 5)
+             {
+@@ -3066,11 +3103,11 @@
+ 
+             var line = string.Join('|', parts[..^1].Take(parts.Length - 2).Append(previousHash));
+             using var hmac = new HMACSHA256(newMacKey);
+-            var newHash = Convert.ToHexString(hmac.ComputeHash(Encoding.UTF8.GetBytes(line))).ToLowerInvariant();
++            var newHash = ComputeAuditTextHash(hmac, line);
+             _auditChain.Add(newHash);
+             previousHash = newHash;
+ 
+-            var encrypted = SecureVaultCrypto.Encrypt(newMetadataKey, Encoding.UTF8.GetBytes($"{line}|{newHash}"));
++            var encrypted = EncryptMetadataText(newMetadataKey, $"{line}|{newHash}");
+             var record = encrypted.Nonce
+                 .Concat(encrypted.Tag)
+                 .Concat(BitConverter.GetBytes(encrypted.Ciphertext.Length))
+@@ -3093,9 +3130,9 @@
+         var previous = _auditChain.Count == 0 ? "GENESIS" : _auditChain[^1];
+         var line = $"{DateTimeOffset.Now:O}|{action}|{detail}|{previous}";
+         using var hmac = new HMACSHA256(macKey);
+-        var hash = Convert.ToHexString(hmac.ComputeHash(Encoding.UTF8.GetBytes(line))).ToLowerInvariant();
++        var hash = ComputeAuditTextHash(hmac, line);
+         _auditChain.Add(hash);
+-        var encrypted = SecureVaultCrypto.Encrypt(metadataKey, Encoding.UTF8.GetBytes($"{line}|{hash}"));
++        var encrypted = EncryptMetadataText(metadataKey, $"{line}|{hash}");
+         var record = encrypted.Nonce
+             .Concat(encrypted.Tag)
+             .Concat(BitConverter.GetBytes(encrypted.Ciphertext.Length))
+@@ -3104,6 +3141,13 @@
+         File.AppendAllBytes(SecureVaultPaths.AuditLogFile, record);
+     }
+ 
++    private static string ComputeAuditTextHash(HMACSHA256 hmac, string value)
++    {
++        var bytes = Encoding.UTF8.GetBytes(value);
++        try { return Convert.ToHexString(hmac.ComputeHash(bytes)).ToLowerInvariant(); }
++        finally { SecureVaultCrypto.Zero(bytes); }
++    }
++
+     private static string HashPath(string value) =>
+         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant()[..16];
+ 
+diff --git a/tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs
+@@ -0,0 +1,68 @@
++using SmartPerformanceDoctor.App.Services.Security;
++using SmartPerformanceDoctor.SecurityLab.ProductBridge;
++using Xunit;
++
++namespace SmartPerformanceDoctor.Tests;
++
++[Collection("VaultEnvironment")]
++public sealed class VaultHardeningR07Tests : IDisposable
++{
++    private readonly string root = Path.Combine(Path.GetTempPath(), "vault-r07-" + Guid.NewGuid().ToString("N"));
++    private const string Password = "Synthetic-Vault-R07!";
++    private const string NewPassword = "Synthetic-Vault-R07-New!";
++
++    public VaultHardeningR07Tests()
++    {
++        Directory.CreateDirectory(root);
++        ProductFeatureFlags.ResetForTests();
++        Environment.SetEnvironmentVariable("SPD_TEST_VAULT_ROOT", Path.Combine(root, "vault"));
++    }
++
++    public void Dispose()
++    {
++        ProductFeatureFlags.ResetForTests();
++        Environment.SetEnvironmentVariable("SPD_TEST_VAULT_ROOT", null);
++        Directory.Delete(root, true);
++    }
++
++    [Fact]
++    public async Task Change_password_preserves_payload_and_reopens()
++    {
++        using var vault = new SecureVaultService();
++        Assert.True(vault.CreateVault(Password, "Synthetic hint").Success);
++        var bytes = new byte[] { 1, 2, 3, 4 };
++        var input = Path.Combine(root, "payload.bin");
++        File.WriteAllBytes(input, bytes);
++        Assert.True((await vault.AddFileAsync(input)).Success);
++        Assert.True(vault.ChangeMasterPassword(Password, NewPassword).Success);
++        vault.Lock();
++        Assert.True(vault.Unlock(NewPassword).Success);
++        var output = Path.Combine(root, "export");
++        Directory.CreateDirectory(output);
++        Assert.True((await vault.ExportEntryAsync(Assert.Single(vault.Entries).EntryId, output)).Success);
++        Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(output, "payload.bin")));
++        Assert.Equal(bytes, File.ReadAllBytes(input));
++    }
++
++    [Fact]
++    public async Task Already_argon_migration_preserves_current_session_and_payload()
++    {
++        using var vault = new SecureVaultService();
++        Assert.True(vault.CreateVault(Password).Success);
++        var bytes = new byte[] { 7, 8, 9 };
++        var input = Path.Combine(root, "payload.bin");
++        File.WriteAllBytes(input, bytes);
++        Assert.True((await vault.AddFileAsync(input)).Success);
++        Assert.False(vault.NeedsKdfMigration);
++        var result = vault.MigrateKdfToArgon2(Password);
++        Assert.True(result.Success);
++        Assert.Equal(0, result.ProcessedCount);
++        vault.Lock();
++        Assert.True(vault.Unlock(Password).Success);
++        var output = Path.Combine(root, "export");
++        Directory.CreateDirectory(output);
++        Assert.True((await vault.ExportEntryAsync(Assert.Single(vault.Entries).EntryId, output)).Success);
++        Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(output, "payload.bin")));
++        Assert.Equal(bytes, File.ReadAllBytes(input));
++    }
++}
