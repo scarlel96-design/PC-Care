@@ -1,0 +1,149 @@
+{
+  "base": "97f3780d230510060a3889e29fed0415389ffea7",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "patchBlob": "28d9be10fbca884e27aea5c8767fac548805ec30",
+  "pins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "blob": "d1b989437ee6fe5998528269de5b319c570a722a"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "blob": "f9be60518f97f155c433a492f1a05c9927146346"
+    }
+  ],
+  "absentNewTestPaths": [
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs"
+  ],
+  "method": "strict LF-only exact-position parser; source texts fetched via connector; pure core executed in JS isolate; no Git process or Node CLI execution",
+  "forward": 50,
+  "reverse": 50,
+  "paths": [
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs"
+  ],
+  "negative": [
+    {
+      "name": "changed_preimage",
+      "pass": true,
+      "reason": "preimage mismatch src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    },
+    {
+      "name": "wrong_old_offset",
+      "pass": true,
+      "reason": "added path mismatch"
+    },
+    {
+      "name": "hunk_old_position",
+      "pass": true,
+      "reason": "hunk position mismatch src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    },
+    {
+      "name": "hunk_new_position",
+      "pass": true,
+      "reason": "hunk position mismatch src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    },
+    {
+      "name": "wrong_count",
+      "pass": true,
+      "reason": "hunk count mismatch src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    },
+    {
+      "name": "foreign_target",
+      "pass": true,
+      "reason": "unexpected or duplicate path src/foreign.cs"
+    },
+    {
+      "name": "duplicate_target",
+      "pass": true,
+      "reason": "unexpected or duplicate path src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    },
+    {
+      "name": "missing_target",
+      "pass": true,
+      "reason": "missing target"
+    },
+    {
+      "name": "new_test_already_exists",
+      "pass": true,
+      "reason": "unexpected presence tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs"
+    },
+    {
+      "name": "invalid_old_header",
+      "pass": true,
+      "reason": "old header src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    },
+    {
+      "name": "unexpected_CRLF",
+      "pass": true,
+      "reason": "patch must be LF terminated"
+    },
+    {
+      "name": "truncated_patch",
+      "pass": true,
+      "reason": "patch must be LF terminated"
+    },
+    {
+      "name": "bad_reverse_postimage",
+      "pass": true,
+      "reason": "preimage mismatch src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    }
+  ],
+  "testDefinitions": {
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs": {
+      "facts": 4,
+      "inline": 12,
+      "theories": 4
+    },
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs": {
+      "facts": 0,
+      "inline": 10,
+      "theories": 3
+    },
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs": {
+      "facts": 1,
+      "inline": 4,
+      "theories": 1
+    },
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs": {
+      "facts": 0,
+      "inline": 3,
+      "theories": 1
+    },
+    "tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs": {
+      "facts": 2,
+      "inline": 0,
+      "theories": 0
+    }
+  },
+  "totalCsharpDefinitions": 36,
+  "csharp": "NOT RUN",
+  "gitApply": "NOT RUN",
+  "cli": "NOT RUN",
+  "g02": "not observed in open PR list; reserved scope",
+  "gate": "Phase 1 NO-GO / integration HOLD"
+}
