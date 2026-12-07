@@ -87,3 +87,7 @@
 
 ## W2A 독립 후보
 - [착수](evidence/W2A-PREFLIGHT-20261207.md), [보고서](evidence/W2A-REPORT-20261207.md), [결과](evidence/W2A-RESULT-20261207.json), [순수 구현 후보](prototypes/w2a/). C# NOT RUN; W1/W2 진입 BLOCKED.
+
+
+## W2B 독립 후보
+- [착수](evidence/W2B-PREFLIGHT-20261207.md), [보고서](evidence/W2B-REPORT-20261207.md), [결과](evidence/W2B-RESULT-20261207.json), [순수 구현 후보](prototypes/w2b/). C# NOT RUN; W1/W2 진입 BLOCKED.
