@@ -62,3 +62,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-07 — R04A
 [R04A 교차 대조](evidence/R04A-REPORT-20261207.md), [착수 기록](evidence/R04A-PREFLIGHT-20261207.md). 원본 6 blob 일치, CV-01–12 대조, 222개 정확 URL 중 13개 양 연구 중복, 67개 TECH ID 및 100점 배점 구조 확인. 채택 veto 5분류 유지, 신규 총점 미부여. R04 PARTIAL, ISSUE-04/05/06/07 미해결, 198 적격성 사례 NOT RUN. 다음 R04B 기능별 후보 압축·공통 평가표. WO30/AV3/Phase 1 NO-GO/통합 HOLD 유지.
+
+## 2026-12-07 — R04B
+[R04B 기능별 설계·공통 평가](evidence/R04B-REPORT-20261207.md), [착수 기록](evidence/R04B-PREFLIGHT-20261207.md). 10 기능/31 요구/67 후보 단일 분류/V01–15 참조/100점 배점/4×9 증거 행렬 검사 최종 6/6 (초기 시험 참조 인덱스 오류 1건 수정). 단계형 A+/H 권장, 7 논리 책임 제안; 수치 점수 미부여. R04/R02/R03 PARTIAL, ISSUE-04/05/06/07 open, 채택/통합 HOLD, 198 적격성 사례 NOT RUN. 다음 R05A 환경/owner/증거 계약 및 시험 대조. WO30/AV3/Phase 1 NO-GO 유지.
