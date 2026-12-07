@@ -1,0 +1,132 @@
+{
+  "schema": "vault-r15-v1",
+  "base": "c1887a805dc0cdbfd5c6ed8d45db2f50dcecface",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "owner": "GPT",
+  "pins": {
+    "gate": "7d1b3fef5b3323bc81f3786ea62dba39fe3c3bf7",
+    "service": "c57c8c707068c2ff5a7367e67a0b5753301a6114",
+    "crypto": "d1b989437ee6fe5998528269de5b319c570a722a"
+  },
+  "scope": "standalone C# candidate plus independently executed Python reference and fault injection; no product edits",
+  "environment": {
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "node": "v22.16.0",
+    "dotnet": "unavailable",
+    "csc": "unavailable",
+    "mcs": "unavailable",
+    "cryptography": "46.0.4"
+  },
+  "commands": [
+    {
+      "command": "python -m py_compile reference.py crypto-reference.py",
+      "exit": 0
+    },
+    {
+      "command": "python reference.py",
+      "exit": 0,
+      "scope": "final retained raw log"
+    },
+    {
+      "command": "python crypto-reference.py",
+      "exit": 0
+    },
+    {
+      "command": "python mutation-check.py",
+      "exit": 0
+    }
+  ],
+  "reference": {
+    "pass": 20,
+    "fail": 0,
+    "skip": 0,
+    "threadIterationsWithinOneCase": 64,
+    "scope": "actual independent Python bytearray/memoryview/threading, not C#"
+  },
+  "crypto": {
+    "pass": 5,
+    "fail": 0,
+    "scope": "independent AESGCM primitive cross-check"
+  },
+  "mutations": {
+    "detected": 9,
+    "total": 9,
+    "childExit": 1,
+    "allTargetedAssertionFailures": true,
+    "scope": "Python reference only"
+  },
+  "csharp": {
+    "r14": {
+      "defined": 26,
+      "executed": 0
+    },
+    "r15": {
+      "defined": 24,
+      "executed": 0
+    },
+    "status": "NOT RUN"
+  },
+  "files": [
+    {
+      "path": "prototypes/r15/SessionKeyOwner.cs",
+      "blob": "352c38c8c1c79be235d097f6928210223dc8d245",
+      "sha256": "656a3f5974066cefbf52f78070bd6d2054dba2908b95b4da918a4faaf3e51eb0"
+    },
+    {
+      "path": "prototypes/r15/Program.cs",
+      "blob": "49e70993ae1e02e22c79770634571ea60a0035b2",
+      "sha256": "c2f422fc250f2ea8033f6976b557c882a9b4b6a66881cf73831de4a2343756de"
+    },
+    {
+      "path": "prototypes/r15/R15.Prototype.csproj",
+      "blob": "d375e2ce165c16d1309d26a6a3deb32303be6c14",
+      "sha256": "acdb6576b80ac75a2cf86dd6d4cd06d17bebdfbecbaaa0c339c4c9df25955987"
+    },
+    {
+      "path": "prototypes/r15/reference.py",
+      "blob": "e5be494a4da77c06e58e0d313a0f4f42fc2206ec",
+      "sha256": "054df8e757d781b49f867555852708202ecae7762c2c61cec6c2b66150a6258a"
+    },
+    {
+      "path": "prototypes/r15/crypto-reference.py",
+      "blob": "6cde9d6f3b134edc8e1829312c082720efc9fdab",
+      "sha256": "7729967b0bbabcc5d12baf06385bb3ec14043bf627bc1e80e039db62f5fff4fb"
+    },
+    {
+      "path": "prototypes/r15/mutation-check.py",
+      "blob": "b9ba1c07cc5f6fe7911a93407cd16ddded8d7d36",
+      "sha256": "bf6335b78525c4b2e0ae1ee03f3accd4e1b4526d8d5cfaf5cb97d1d7ee4e7208"
+    },
+    {
+      "path": "evidence/R15-reference-final.log",
+      "blob": "68b1230d2a78a5e169447a877df90817dae7bfaa",
+      "sha256": "5d3022d2d34aabdb5dcb76317fe066ec4fd1775a561aba379a262a1823e93032"
+    },
+    {
+      "path": "evidence/R15-crypto.log",
+      "blob": "9691f89ac5cb5ff875182affec902d7785651aa5",
+      "sha256": "3840b38249d21e52278b2a6ac1f4cb763dd4b0a7256db6b115e8fe75c82fbc4b"
+    },
+    {
+      "path": "evidence/R15-mutation.log",
+      "blob": "12304a27448f29a2359e9d0649b8d1ef400f65d8",
+      "sha256": "aa1ef4901a8078e345705a54e2e9a0703097c442cd5f1e0d3b45ae839f4ff8e0"
+    },
+    {
+      "path": "evidence/R15-mutation-results.json",
+      "blob": "489d6f2d3ac4d3f67fe080f06f2ace4f4676fd3b",
+      "sha256": "a826a189da09bfff3a96240075500a0afe3f8c919e7bc3bf89a98b64585e21c3"
+    }
+  ],
+  "blockers": [
+    "C# compiler absent",
+    "actual async ownership and cancellation",
+    "existing byte[] key API boundary",
+    "historical fixture length compatibility",
+    "R08 full baseline",
+    "G02 independent submission",
+    "real Windows lock semantics and latency"
+  ],
+  "gate": "Phase 1 NO-GO / integration HOLD"
+}
