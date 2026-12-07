@@ -1,0 +1,37 @@
+{
+  "base": "3a541c4ced9f8b38007cfe15d70eff30bad5a7c9",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "scope": "standalone research C# coordination module; no production integration",
+  "structural": {
+    "namespace": true,
+    "noExternalPackages": true,
+    "referenceIdentity": true,
+    "publicationDrain": true,
+    "retirementConfirmation": true,
+    "failureBlocks": true,
+    "idleStamp": true,
+    "noCallbacks": true,
+    "noKeyOrIo": true,
+    "testCount": true,
+    "barrier": true,
+    "noSleep": true
+  },
+  "structuralPass": 12,
+  "csharp": {
+    "definitions": 26,
+    "executed": 0,
+    "status": "NOT RUN"
+  },
+  "environment": {
+    "probe": "command -v dotnet; command -v csc; command -v mcs; command -v node; Python importlib.util.find_spec tree_sitter/tree_sitter_c_sharp/tree_sitter_languages",
+    "result": "dotnet/csc/mcs absent; node /opt/nvm/versions/node/v22.16.0/bin/node; all three parser packages absent"
+  },
+  "limitations": [
+    "no real key erasure or cancellation",
+    "caller owns durable publication and lifetime",
+    "trusted monotonic input",
+    "actual lock latency unmeasured",
+    "R08 baseline and G02 pending"
+  ],
+  "gate": "Phase 1 NO-GO; integration HOLD"
+}
