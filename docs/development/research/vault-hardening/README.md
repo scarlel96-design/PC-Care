@@ -50,3 +50,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R13 — actual Git/Node section verification
 [Review](R13-REVIEW.md), [results](R13-RESULT.json), [log](evidence/R13-GIT-NODE-LOG.txt). Exact broker source and R11 module pins; R08 extracted section 3/50 hunks actual git apply/check/reverse PASS, Node 3+3 hunks and 5 negative PASS; postimage/original byte match. Full patch/CLI/C#/Windows NOT RUN; HOLD.
+
+## R14 — C# session lifetime coordination candidate
+[Implementation](R14-IMPLEMENTATION.md), [evidence](R14-RESULT.json), [source and test project](prototypes/r14/). 12 structural checks PASS; 26 C# definitions NOT RUN. Standalone candidate, no actual key erasure or product adoption; HOLD.
