@@ -91,3 +91,7 @@
 
 ## W2B 독립 후보
 - [착수](evidence/W2B-PREFLIGHT-20261207.md), [보고서](evidence/W2B-REPORT-20261207.md), [결과](evidence/W2B-RESULT-20261207.json), [순수 구현 후보](prototypes/w2b/). C# NOT RUN; W1/W2 진입 BLOCKED.
+
+
+## IDPS 순수 후보 독립 검수
+- [착수](evidence/IDPS-PURE-REVIEW-PREFLIGHT-20261207.md), [보고서](evidence/IDPS-PURE-REVIEW-REPORT-20261207.md), [결과](evidence/IDPS-PURE-REVIEW-RESULT-20261207.json), [실행 인계](evidence/IDPS-PURE-VERIFY-HANDOFF-20261207.md). C# 124 NOT RUN.

@@ -1,0 +1,1013 @@
+{
+  "base": "af81541b7b74ae64aaef75304e377b72db45bf5b",
+  "refs": {
+    "main": "d9d54f5ffd59ada439960e8e112bc65b053413ea",
+    "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+    "qa": "e61db33834770e42940f39ccb6c1714944925c0c",
+    "w1a": "0f7d90d35252ee53d0c4338a7d77e4b875cd4e7e",
+    "w2a": "37db866e5c92b3720d0c8374e0411c93cfabbc73",
+    "w2b": "af81541b7b74ae64aaef75304e377b72db45bf5b"
+  },
+  "sourcePins": {
+    "w1a/ObservationContracts.cs": "b542873d329d865b0bd3e89991378f5e872a417f",
+    "w1a/ObservationHealth.cs": "5757c44bcc40815c14972ad413a2606c3e8c521e",
+    "w1a/AssetMetadataProjection.cs": "ec4411dbc85de5786731dfa27230a47c708c25b0",
+    "w1a/ObservationSnapshotAdapter.cs": "2dac3eec81eb6fb3c20e7e734a44daeb35a27169",
+    "w1a/Program.cs": "474a2f74ebfcf2bee08b35f3a1c7cf7c41cc19ec",
+    "w1a/W1A.Prototype.csproj": "006b46f6095536ae4c5326c9c3c1388459706267",
+    "w2a/ThreatCorrelation.cs": "bb7957aebfa3ec3c3bba04dd782d023b012d1745",
+    "w2a/Program.cs": "93b85cf8f8e0baa8dab2d1dbe824dc61958d2049",
+    "w2b/ThreatStatus.cs": "bb330d1477d140d1d830b4ef41d60ef62162eb4b",
+    "w2b/Program.cs": "01c315490f2974b1f461ec0622ff6f1e2161e6a8",
+    "w2a/oracle.mjs": "a9a0ae33850e3e3cc20be7f8a823189906df4548",
+    "w2b/oracle.mjs": "a41f1a8f8c52d59804c6124a28c715f7395afce8",
+    "w2a/W2A.Prototype.csproj": "5350297605cb345ca09f96dc4eebe1973edd4d71",
+    "w2b/W2B.Prototype.csproj": "bc0f218b663169ceda7eeacb2087db12e918d571"
+  },
+  "productContract": {
+    "ref": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+    "sha": "1ca836d182b17114495c7472699e2d6ebea87dac"
+  },
+  "environment": {
+    "observed": "Linux 6.18.64 x86_64; command -v dotnet/csc/mcs unavailable; node /opt/nvm/versions/node/v22.16.0/bin/node; no listed SDK path; getent ahostsv4 raw.githubusercontent.com and builds.dotnet.microsoft.com returned no address",
+    "individualExitCodes": "not captured",
+    "installation": "not attempted"
+  },
+  "modelSourceMatch": [
+    true,
+    true,
+    true
+  ],
+  "replay": {
+    "method": "matched whitespace-normalized function copies in JS isolate, stored cases parsed from remote files; not Node file execution",
+    "pass": 63,
+    "fail": 0,
+    "w2a": [
+      {
+        "name": "same-source",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "other-asset",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "other-boot",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "other-pid",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "pid-reuse",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "reverse",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "late",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "duplicate",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "unknown-kind",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "unknown-asset",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "empty-source",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "empty-boot",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "empty-id",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "bad-pid",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "birth-after",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "before",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "end",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "positive",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "order",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "edge",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "empty",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "single",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "null-event",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "same-group",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "two-groups",
+        "expected": [
+          "ReviewCandidate",
+          2
+        ],
+        "actual": [
+          "ReviewCandidate",
+          2
+        ]
+      },
+      {
+        "name": "health-Degraded",
+        "expected": [
+          "Degraded",
+          0
+        ],
+        "actual": [
+          "Degraded",
+          0
+        ]
+      },
+      {
+        "name": "health-Unknown",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "Unknown",
+          0
+        ]
+      },
+      {
+        "name": "health-Blocked",
+        "expected": [
+          "Blocked",
+          0
+        ],
+        "actual": [
+          "Blocked",
+          0
+        ]
+      },
+      {
+        "name": "health-Stale",
+        "expected": [
+          "Stale",
+          0
+        ],
+        "actual": [
+          "Stale",
+          0
+        ]
+      },
+      {
+        "name": "health-Invalid",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "no-assets",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "Unknown",
+          0
+        ]
+      },
+      {
+        "name": "no-events",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "Unknown",
+          0
+        ]
+      },
+      {
+        "name": "duplicate-asset",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "null-asset",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "unknown-asset-kind",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "cancel",
+        "expected": [
+          "Cancelled",
+          0
+        ],
+        "actual": [
+          "Cancelled",
+          0
+        ]
+      },
+      {
+        "name": "signal-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "asset-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "window-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "processed-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      }
+    ],
+    "w2b": [
+      {
+        "name": "new",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "repeat",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "Repeat"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "Repeat"
+          ],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "changed-event",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        }
+      },
+      {
+        "name": "changed-source",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        }
+      },
+      {
+        "name": "changed-time",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        }
+      },
+      {
+        "name": "changed-identity",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 2
+        }
+      },
+      {
+        "name": "rule-mismatch",
+        "expected": {
+          "state": "Blocked",
+          "reason": "RuleMismatch",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Blocked",
+          "reason": "RuleMismatch",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "clock-reverse",
+        "expected": {
+          "state": "Invalid",
+          "reason": "ClockReversal",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Invalid",
+          "reason": "ClockReversal",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "health-Degraded",
+        "expected": {
+          "state": "Degraded",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Degraded",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "health-Unknown",
+        "expected": {
+          "state": "Unknown",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Unknown",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "health-Blocked",
+        "expected": {
+          "state": "Blocked",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Blocked",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "health-Stale",
+        "expected": {
+          "state": "Stale",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Stale",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "health-Invalid",
+        "expected": {
+          "state": "Invalid",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Invalid",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "cancel",
+        "expected": {
+          "state": "Cancelled",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Cancelled",
+          "reason": "ObservationUnavailable",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "no-match",
+        "expected": {
+          "state": "ObservedNoMatch",
+          "reason": "Evaluated",
+          "notices": [],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ObservedNoMatch",
+          "reason": "Evaluated",
+          "notices": [],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "long-lease",
+        "expected": {
+          "state": "Invalid",
+          "reason": "InvalidLifetime",
+          "notices": [],
+          "full": false,
+          "count": 0
+        },
+        "actual": {
+          "state": "Invalid",
+          "reason": "InvalidLifetime",
+          "notices": [],
+          "full": false,
+          "count": 0
+        }
+      },
+      {
+        "name": "exact-lease",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "old-expiry",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "no-sliding",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "shortened",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        }
+      },
+      {
+        "name": "capacity-overflow",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": true,
+          "count": 256
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": true,
+          "count": 256
+        }
+      },
+      {
+        "name": "capacity-retained",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "Repeat"
+          ],
+          "full": false,
+          "count": 256
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "Repeat"
+          ],
+          "full": false,
+          "count": 256
+        }
+      },
+      {
+        "name": "capacity-pruned",
+        "expected": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        },
+        "actual": {
+          "state": "ReviewCandidate",
+          "reason": "Evaluated",
+          "notices": [
+            "New"
+          ],
+          "full": false,
+          "count": 1
+        }
+      }
+    ]
+  },
+  "adversarial": {
+    "cases": [
+      {
+        "id": "PV-01",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ],
+        "match": false
+      },
+      {
+        "id": "PV-02",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ],
+        "match": false
+      },
+      {
+        "id": "PV-03",
+        "expected": "New",
+        "actual": "Repeat",
+        "match": false
+      },
+      {
+        "id": "PV-04",
+        "expected": "New",
+        "actual": "Repeat",
+        "match": false
+      },
+      {
+        "id": "PV-05",
+        "expected": "ReviewCandidate",
+        "actual": "ReviewCandidate",
+        "match": true
+      },
+      {
+        "id": "PV-06",
+        "expected": "Invalid",
+        "actual": "Invalid",
+        "match": true
+      },
+      {
+        "id": "PV-07",
+        "expected": "Degraded",
+        "actual": "Degraded",
+        "match": true
+      },
+      {
+        "id": "PV-08",
+        "expected": "New",
+        "actual": "New",
+        "match": true
+      }
+    ],
+    "pair1": [
+      10,
+      11
+    ],
+    "pair2": [
+      10,
+      11
+    ],
+    "method": "synthetic model, representative-pair approximation; PV-04 desired policy unresolved; no product runtime claims"
+  },
+  "csharp": {
+    "defined": 124,
+    "executed": 0,
+    "status": "NOT RUN"
+  },
+  "qualification198": "NOT RUN",
+  "gate": "W0 PARTIAL/W1 W2 BLOCKED/NO-GO/HOLD"
+}

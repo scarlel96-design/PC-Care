@@ -119,3 +119,7 @@ P0 완료. C: 여유 75.47 GiB, 가용 RAM 7.73 GiB. 전용 VM 구축은 보류�
 
 ## 2026-12-07 — W2B bounded review state candidate
 [보고서](evidence/W2B-REPORT-20261207.md), [착수](evidence/W2B-PREFLIGHT-20261207.md), [증거](evidence/W2B-RESULT-20261207.json), [구현 후보](prototypes/w2b/). W2A 직접 재계산, 규칙 참조 일치(인증 아님), 반복 알림/만료/시간 역행/용량 제한. 정적 14/14, 독립 JS 모델 23/23 PASS, C# 38 정의 NOT RUN. W1A/W2A/W2B 순수 SDK 검증 우선; W0 PARTIAL/W1·W2 BLOCKED/198 NOT RUN/NO-GO/HOLD 유지. COD-WO30-B 유지.
+
+
+## 2026-12-07 — IDPS-PURE-REVIEW
+[보고서](evidence/IDPS-PURE-REVIEW-REPORT-20261207.md), [증거](evidence/IDPS-PURE-REVIEW-RESULT-20261207.json), [실행 인계](evidence/IDPS-PURE-VERIFY-HANDOFF-20261207.md). SDK 없음; 후보 14 파일 및 제품 계약 검토, 기존 JS 모델 63/63 재실행 PASS (Node 아님). 추가 8 모델 사례 4 대조 일치·4 계약/정책 차이; PV-09 정적 예외 가능성. C# 124 및 실제 198 NOT RUN. 코드 변경 없음. 다음 SDK 실제 검증 및 PV-01/02/03/09 개선, PV-04 정책 확정. W0 PARTIAL/W1 W2 BLOCKED/NO-GO/HOLD 유지.
