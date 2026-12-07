@@ -1,0 +1,60 @@
+{
+  "base": "9de112a8050dd65b2298f76ff8f45c69da232bba",
+  "g01": "45b5a4d5b73e1349b733ad60b4bf31ed172b343c",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "scope": {
+    "g01Paths": 32,
+    "allResearch": true,
+    "ahead": 1,
+    "behind": 0
+  },
+  "submittedXunit": {
+    "pass": 59,
+    "expectedBaselineFail": 1,
+    "skip": 0,
+    "stagePass": [
+      10,
+      3,
+      0,
+      10,
+      26,
+      1,
+      6,
+      3
+    ],
+    "independentlyExecuted": false
+  },
+  "hashes": {
+    "manifestEntries": 31,
+    "raw": 16,
+    "lfToCrlf": 15,
+    "unexplained": 0,
+    "method": "GitHub base64 file bytes; JS SHA256 known-answer abc; insert CR before lone LF",
+    "manifestBlob": "a0fd46b270ad2ea3e933de94e2008966894b9cc7"
+  },
+  "patch": {
+    "normalizedExactHunks": 4,
+    "expected": 4,
+    "overlapR08": 0,
+    "pins": {
+      "recovery": "a6e680d7d81840196bcb6e6bd2a0c2961c7a3e41",
+      "profile": "1ba5af853a5d27655e322c7629ce80035067ed0f",
+      "r08": "28d9be10fbca884e27aea5c8767fac548805ec30"
+    },
+    "sourcePins": {
+      "recovery": "1b56b4bdfb1c5b63704dcb6b982a406d83dd6ebe",
+      "profile": "73b608d592253ec6876b096a6c8de5ca41b60dde",
+      "caller": "80157f38fe4f3a07bc4b13382cae9c263ea34b34"
+    }
+  },
+  "findings": [
+    "G01-R09-01 caller receipt gap",
+    "G01-R09-02 bounded and identity-safe publication/rollback",
+    "G01-R09-03 no blind restoration or revocation reversal",
+    "G01-R09-04 harness ownership and evidence aggregation"
+  ],
+  "actualCsharp": "NOT RUN",
+  "actualGitApply": "NOT RUN",
+  "windows": "NOT RUN",
+  "gate": "Phase 1 NO-GO; integration HOLD; W0 PARTIAL; W1/W2 BLOCKED"
+}
