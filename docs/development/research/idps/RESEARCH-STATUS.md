@@ -90,3 +90,9 @@ W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO. 제품 기준 체크아웃과 NuGet 의�
 
 ## 2026-12-07 — IDPS-W0-ENV 독립 검수
 [독립 검수](evidence/W0-ENV-INDEPENDENT-REVIEW-20261207.md), [착수](evidence/W0-ENV-REVIEW-PREFLIGHT-20261207.md). Codex 제출 7/7 blob, 18/119 목록 정합, CI SDK 로그 대조. NuGet LF/CRLF 해시 차이 변환으로 정확히 설명; raw bytes 별도 보존. 호스트 Restore/Release 성공 기록 수용(독립 재실행 아님). Q0/Q3/Q4/Q6 PARTIAL, Q1/Q2/Q5 BLOCKED. W0 PARTIAL/W1 BLOCKED, 198 NOT RUN, NO-GO/HOLD. 다음 IDPS-W0-GUEST 승인 운영자 격리 및 실제 복원 증거. 기존 COD-WO30-B 유지.
+
+## 2026-12-07 — IDPS-W0-GUEST
+
+[실행 보고서](evidence/W0-GUEST-REPORT-20261207.md)와 [명령 및 결과](evidence/W0-GUEST-RESULT-20261207.json)를 참조한다.
+승인된 체크포인트 지원 게스트 미확보. Q1·Q2 BLOCKED, W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO.
+빌드 증거를 재사용했다. 198개 실제 사례는 NOT RUN이다. 기존 COD-WO30-B 담당과 순서를 유지한다.

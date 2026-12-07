@@ -1,0 +1,92 @@
+{
+  "schema": "pccare-idps-w0-guest-v1",
+  "runId": "IDPS-W0-GUEST-20261207-KST-01",
+  "reviewBase": "cb090504c5a69c128a5e424911dcea15ab31be9e",
+  "reviewTree": "89f595ae2bbcd6c571772d0d2053696629b3ebfa",
+  "reusedExecutionEvidence": "d3f51a48fbc437cde52e148011d61e25de99a3d0",
+  "reusedProductSource": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "restoreBuildRerun": false,
+  "hostInventory": [
+    {
+      "command": "[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      "exit": null,
+      "output": "False"
+    },
+    {
+      "command": "sc.exe query vmms",
+      "exit": 1060,
+      "output": "OpenService FAILED 1060"
+    },
+    {
+      "command": "sc.exe query vmcompute",
+      "exit": 0,
+      "output": "STATE : 4 RUNNING"
+    },
+    {
+      "command": "sc.exe query VMAuthdService",
+      "exit": 1060,
+      "output": "OpenService FAILED 1060"
+    },
+    {
+      "command": "sc.exe query VBoxSDS",
+      "exit": 1060,
+      "output": "OpenService FAILED 1060"
+    },
+    {
+      "command": "Get-Command Get-VM,Get-VMSnapshot,VBoxManage,vmrun,WindowsSandbox.exe -ErrorAction SilentlyContinue",
+      "exit": null,
+      "output": "WindowsSandbox.exe Application"
+    },
+    {
+      "command": "Get-CimInstance -Namespace root/virtualization/v2 -ClassName Msvm_ComputerSystem -ErrorAction Stop",
+      "exit": null,
+      "output": "잘못된 네임스페이스입니다."
+    },
+    {
+      "command": "Get-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -ErrorAction Stop",
+      "exit": null,
+      "output": "요청한 작업을 수행하려면 권한 상승이 필요합니다."
+    }
+  ],
+  "hostInventoryWrapper": {
+    "execution": "approved read-only environment inspection, no Windows administrator elevation",
+    "exit": 0,
+    "note": "PowerShell exception text and sc.exe child exits are recorded separately."
+  },
+  "fixture": {
+    "file": "w0-guest-fixture-v1.bin",
+    "format": "256 raw bytes, unsigned values 0 through 255 in order, no line-ending conversion",
+    "generation": "bytes(range(256)) written with Path.open(\"xb\"); read-back byte equality",
+    "size": 256,
+    "hostSha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "proposedMutation": "reverse the fixture bytes inside the guest",
+    "expectedGuestMutationSha256": "cd6816b77f68d70001fc3eaa4d42bdd67cb5973b3151cc5292ecc02a3daac6ab",
+    "scope": "Host-side input generation only; never created or measured inside a guest.",
+    "verification": {
+      "exit": 0,
+      "command": "Get-FileHash -Algorithm SHA256 -LiteralPath <fixture>",
+      "output": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    }
+  },
+  "authorization": {
+    "readOnlyHostInventory": true,
+    "guestOperator": null,
+    "exactDisposableGuest": null,
+    "checkpointCreateRestoreApproved": false
+  },
+  "results": {
+    "Q1": "BLOCKED",
+    "Q2": "BLOCKED",
+    "hostAccessIsolation": "NOT RUN",
+    "externalEgressIsolation": "NOT RUN",
+    "guestBeforeSHA256": "NOT RUN",
+    "checkpointCreate": "NOT RUN",
+    "guestMutation": "NOT RUN",
+    "checkpointRestore": "NOT RUN",
+    "guestAfterSHA256": "NOT RUN"
+  },
+  "notRunIdpsCases": 198,
+  "w0": "PARTIAL",
+  "w1": "BLOCKED",
+  "phase1": "NO-GO"
+}

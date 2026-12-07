@@ -10,3 +10,8 @@
 
 [착수 기록](W0-ENVIRONMENT-PREFLIGHT-20261207.md) 및 [실행 보고서](W0-ENVIRONMENT-REPORT-20261207.md).
 Codex는 자동 검증을 수행했다. 운영자 지정, 라이선스 선택, 파일 소유권 승인 및 W1 착수는 하지 않았다.
+
+## IDPS-W0-GUEST — 2026-12-07 KST
+
+[착수](W0-GUEST-PREFLIGHT-20261207.md) · [실행 보고서](W0-GUEST-REPORT-20261207.md) · [명령·결과](W0-GUEST-RESULT-20261207.json).
+호스트 읽기 전용 조회 및 합성 시험 입력 준비를 완료했다. 게스트와 운영 승인이 미확정이므로 Q1·Q2는 BLOCKED다.
