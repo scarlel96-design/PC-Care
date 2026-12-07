@@ -1,0 +1,481 @@
+{
+  "base": "0f7d90d35252ee53d0c4338a7d77e4b875cd4e7e",
+  "environment": "ChatGPT JavaScript isolate; container command -v dotnet/csc/mcs returned no path; node path available",
+  "staticChecks": {
+    "uniqueCases": true,
+    "caseCount": true,
+    "linksW1A": true,
+    "noPackage": true,
+    "noHostApis": true,
+    "noClock": true,
+    "healthBeforeCorrelation": true,
+    "noPartialOnInvalid": true,
+    "identity": true,
+    "bounds": true,
+    "ordered": true,
+    "noAuthority": true,
+    "processedBudget": true
+  },
+  "syntheticModel": {
+    "pass": 40,
+    "fail": 0,
+    "skip": 0,
+    "results": [
+      {
+        "name": "same-source",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "other-asset",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "other-boot",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "other-pid",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "pid-reuse",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "reverse",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "late",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "duplicate",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "unknown-kind",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "unknown-asset",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "empty-source",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "empty-boot",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "empty-id",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "bad-pid",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "birth-after",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "before",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "end",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "positive",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "order",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "edge",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "empty",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "single",
+        "expected": [
+          "ObservedNoMatch",
+          0
+        ],
+        "actual": [
+          "ObservedNoMatch",
+          0
+        ]
+      },
+      {
+        "name": "null-event",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "same-group",
+        "expected": [
+          "ReviewCandidate",
+          1
+        ],
+        "actual": [
+          "ReviewCandidate",
+          1
+        ]
+      },
+      {
+        "name": "two-groups",
+        "expected": [
+          "ReviewCandidate",
+          2
+        ],
+        "actual": [
+          "ReviewCandidate",
+          2
+        ]
+      },
+      {
+        "name": "health-Degraded",
+        "expected": [
+          "Degraded",
+          0
+        ],
+        "actual": [
+          "Degraded",
+          0
+        ]
+      },
+      {
+        "name": "health-Unknown",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "Unknown",
+          0
+        ]
+      },
+      {
+        "name": "health-Blocked",
+        "expected": [
+          "Blocked",
+          0
+        ],
+        "actual": [
+          "Blocked",
+          0
+        ]
+      },
+      {
+        "name": "health-Stale",
+        "expected": [
+          "Stale",
+          0
+        ],
+        "actual": [
+          "Stale",
+          0
+        ]
+      },
+      {
+        "name": "health-Invalid",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "no-assets",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "Unknown",
+          0
+        ]
+      },
+      {
+        "name": "no-events",
+        "expected": [
+          "Unknown",
+          0
+        ],
+        "actual": [
+          "Unknown",
+          0
+        ]
+      },
+      {
+        "name": "duplicate-asset",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "null-asset",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "unknown-asset-kind",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "cancel",
+        "expected": [
+          "Cancelled",
+          0
+        ],
+        "actual": [
+          "Cancelled",
+          0
+        ]
+      },
+      {
+        "name": "signal-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "asset-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "window-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      },
+      {
+        "name": "processed-budget",
+        "expected": [
+          "Invalid",
+          0
+        ],
+        "actual": [
+          "Invalid",
+          0
+        ]
+      }
+    ]
+  },
+  "csharp": {
+    "compile": "NOT RUN",
+    "testsDefined": 42,
+    "testsExecuted": 0
+  },
+  "qualification": {
+    "actual198": "NOT RUN",
+    "W0": "PARTIAL",
+    "W1": "BLOCKED",
+    "W2": "BLOCKED",
+    "integration": "HOLD",
+    "phase1": "NO-GO"
+  },
+  "notes": "Model cases executed in isolate; committed oracle reproduces the model. Node replay NOT RUN. No C# or Windows execution.",
+  "revisionNote": "Self-review: constrain normalized signal subset by W1A Processed count. This is a numerical bound, not evidence provenance. Initial 39 synthetic outcomes preserved in previous commit; reran final 40 cases."
+}
