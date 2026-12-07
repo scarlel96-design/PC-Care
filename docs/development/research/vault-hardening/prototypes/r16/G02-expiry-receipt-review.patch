@@ -1,0 +1,59 @@
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs
+@@ -38,1 +38,2 @@
+-            if (_pending is not null || !authorized || string.IsNullOrEmpty(sessionToken))
++            ExpireObserved(utcNow);
++            if (_pending is not null || !authorized || string.IsNullOrEmpty(sessionToken))
+@@ -61,1 +62,2 @@
+-                    ExpiresUtc = utcNow.AddSeconds(ReissueLifetimeSeconds),
++                    ExpiresUtc = utcNow.AddSeconds(ReissueLifetimeSeconds),
++                    LastObservedUtc = utcNow,
+@@ -65,1 +67,1 @@
+-                    Codes = codes.ToArray()
++                    Codes = Array.AsReadOnly(codes.ToArray())
+@@ -84,2 +86,3 @@
+-            var pending = _pending;
+-            if (pending is null || proposalId != pending.Id || utcNow >= pending.ExpiresUtc || !saved)
++            ExpireObserved(utcNow);
++            var pending = _pending;
++            if (pending is null || proposalId != pending.Id || !saved)
+@@ -111,5 +114,6 @@
+-            var pending = _pending;
+-            _pending = null;
+-            if (pending is null)
+-            {
+-                return Blocked("게시할 복구 코드 제안이 없습니다.");
++            ExpireObserved(utcNow);
++            var pending = _pending;
++            _pending = null;
++            if (pending is null)
++            {
++                return Blocked("게시할 복구 코드 제안이 없습니다.");
+@@ -183,1 +187,16 @@
+-        private static ReissueResult Blocked(string message) =>
++        // Discard a proposal permanently when expiry or clock reversal is observed.
++        // Production still needs a trusted monotonic deadline.
++        private void ExpireObserved(DateTimeOffset utcNow)
++        {
++            var pending = _pending;
++            if (pending is null) return;
++            if (utcNow >= pending.ExpiresUtc || utcNow < pending.LastObservedUtc)
++            {
++                _pending = null;
++                pending.Clear();
++                return;
++            }
++            pending.LastObservedUtc = utcNow;
++        }
++
++        private static ReissueResult Blocked(string message) =>
+@@ -371,2 +390,3 @@
+-            public required DateTimeOffset ExpiresUtc { get; init; }
+-            public bool Confirmed { get; set; }
++            public required DateTimeOffset ExpiresUtc { get; init; }
++            public required DateTimeOffset LastObservedUtc { get; set; }
++            public bool Confirmed { get; set; }
+@@ -376,1 +396,1 @@
+-            public required string[] Codes { get; init; }
++            public required IReadOnlyList<string> Codes { get; init; }
