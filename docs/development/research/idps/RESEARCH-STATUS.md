@@ -99,3 +99,6 @@ W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO. 제품 기준 체크아웃과 NuGet 의�
 
 ## 2026-12-07 — IDPS-W0-GUEST 독립 검수
 [검수](evidence/W0-GUEST-INDEPENDENT-REVIEW-20261207.md), [착수](evidence/W0-GUEST-REVIEW-PREFLIGHT-20261207.md). Codex 제출 7개 변경 blob 일치, 합성 원본/역순 SHA-256 정확히 일치, 정적 대조 10/10. 게스트 검증은 미실행. Q1/Q2/Q5 BLOCKED, Q0/Q3/Q4/Q6 PARTIAL, W0 PARTIAL/W1 BLOCKED, 198 NOT RUN, Phase 1 NO-GO. 다음: 기존 폐기형 VM 지정·범위 승인 또는 신규 전용 VM 준비 계획에 대한 사용자 결정. 환경 변화 없이 동일 조회 반복 금지.
+
+## 2026-12-07 — W0 전용 VM 구축 계획 (B안)
+사용자 B안 선택; 계획 및 인계 승인만, 실제 호스트 변경 별도 승인. [구축 계획](planning/W0-VM-PROVISIONING.md), [Codex 작업지시](planning/W0-VM-CODEX-HANDOFF.md), [착수](evidence/W0-VM-PLAN-PREFLIGHT-20261207.md). Hyper-V 우선 제안, 4 vCPU/8 GiB/100 GiB 동적 VHDX 조건부, P0 read-only → P1 호스트 → P2 신규 VM → P3 격리/복원 → P4 검수. 실제 환경/권리/승인 미확정. W0 PARTIAL/W1 BLOCKED/198 NOT RUN/NO-GO/HOLD 유지. 다음 Codex P0와 구체적 승인 요청. 기존 COD-WO30-B 유지.
