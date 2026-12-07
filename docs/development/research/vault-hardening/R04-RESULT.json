@@ -1,0 +1,99 @@
+{
+  "schema": "vault-r04-v1",
+  "source": {
+    "commit": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+    "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+    "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf"
+  },
+  "testPath": "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+  "hunks": [
+    {
+      "id": "BUF-01",
+      "oldStart": 92,
+      "newStart": 92,
+      "oldCount": 8,
+      "newCount": 14
+    },
+    {
+      "id": "BUF-02",
+      "oldStart": 112,
+      "newStart": 118,
+      "oldCount": 40,
+      "newCount": 53
+    },
+    {
+      "id": "BUF-03",
+      "oldStart": 264,
+      "newStart": 283,
+      "oldCount": 42,
+      "newCount": 42
+    },
+    {
+      "id": "BUF-04",
+      "oldStart": 341,
+      "newStart": 360,
+      "oldCount": 36,
+      "newCount": 6
+    }
+  ],
+  "structural": {
+    "sourcePin": true,
+    "exactApply": true,
+    "newTestExact": true,
+    "reverseExact": true,
+    "scope": true,
+    "streamPathUnchanged": true,
+    "kdfUnchanged": true,
+    "primitiveAndAadUnchanged": true,
+    "noPadCopy": true,
+    "clearOwned": true,
+    "testCount": true,
+    "paddingModel": true
+  },
+  "paddingModel": {
+    "pass": 1080,
+    "fail": 0,
+    "scope": "JS transcription of old StripConcealedPad and existing ConcealedPayloadLength; lengths 0/1/4095/4096/4097, versions 0/1/2, last true/false, four marker states, nine footer lengths; not C# execution"
+  },
+  "reference": {
+    "environment": "Linux Python 3.13.5; cryptography 46.0.4 AESGCM; system libsodium 1.0.18 via ctypes",
+    "exit": 0,
+    "key": "bytes 0..31, synthetic only",
+    "nonce": "range(version, version+12 or +24)",
+    "aad": "ASCII r04-fixture plus LE int32 index 0",
+    "payload": "ASCII r04-synthetic",
+    "padding": "v4/v5 zero-filled 4096, v4 A5 at 4093, v5 marker at 4078, LE16 original size at 4094",
+    "format": "magic + LE32 count=1 + nonce + tag + LE32 ciphertext length + ciphertext",
+    "vectors": [
+      {
+        "v": 3,
+        "size": 56,
+        "sha": "3109a4622f56afe8432fd1f784c038ab589f4e182e081c7684aea62cbccb51e5",
+        "roundtrip": true,
+        "tagTamperRejected": true
+      },
+      {
+        "v": 4,
+        "size": 4151,
+        "sha": "512f44c9bf5cbc16aa5c068c36d7df3ced82333323766ec688e4179bff80752d",
+        "roundtrip": true,
+        "tagTamperRejected": true
+      },
+      {
+        "v": 5,
+        "size": 4151,
+        "sha": "f2bc2e644cefd4fbedf056598895aa3265650acfc1143faea30e5cc82d401124",
+        "roundtrip": true,
+        "tagTamperRejected": true
+      }
+    ],
+    "scope": "independent reference ciphertext and digest, not tested product C#"
+  },
+  "csharp": {
+    "definitions": 10,
+    "status": "NOT RUN"
+  },
+  "gitApply": "NOT RUN; JS serialized hunk checks only",
+  "codex": 0,
+  "adoption": "HOLD"
+}

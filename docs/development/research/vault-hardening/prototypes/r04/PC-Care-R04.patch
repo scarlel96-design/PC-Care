@@ -1,0 +1,366 @@
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs
+@@ -92,8 +92,14 @@
+             var offset = i * ChunkSize;
+             var len = Math.Min(ChunkSize, plaintext.Length - offset);
+             var slice = plaintext.AsSpan(offset, len).ToArray();
+-            WriteChunk(ms, key, aadPrefix, i, slice, suite, useConcealedPad && i == count - 1, hardenedPadding);
+-            CryptographicOperations.ZeroMemory(slice);
++            try
++            {
++                WriteChunk(ms, key, aadPrefix, i, slice, suite, useConcealedPad && i == count - 1, hardenedPadding);
++            }
++            finally
++            {
++                CryptographicOperations.ZeroMemory(slice);
++            }
+         }
+ 
+         return ms.ToArray();
+@@ -112,40 +118,53 @@
+         var count = BitConverter.ToInt32(blob, pos);
+         pos += 4;
+         EnsureChunkCount(count);
+-        using var outMs = new MemoryStream();
+-        for (var i = 0; i < count; i++)
+-        {
+-            EnsureRemaining(blob.Length, pos, nonceSize + TagSize + sizeof(int));
+-            var nonce = blob.AsSpan(pos, nonceSize).ToArray();
+-            pos += nonceSize;
+-            var tag = blob.AsSpan(pos, TagSize).ToArray();
+-            pos += TagSize;
+-            var clen = BitConverter.ToInt32(blob, pos);
+-            pos += 4;
+-            if (clen < 0 || clen > ChunkSize + ConcealedPadBlock)
+-            {
+-                throw new CryptographicException("invalid chunk length");
+-            }
+-
+-            EnsureRemaining(blob.Length, pos, clen);
+-            var cipher = blob.AsSpan(pos, clen).ToArray();
+-            pos += clen;
+-            var aad = BuildAad(aadPrefix, i);
+-            var plain = new byte[clen];
+-            DecryptOne(key, nonce, cipher, tag, plain, aad, suite);
+-            // strip optional pad trailer: last 2 bytes little-endian original length if padded
+-            var payload = StripConcealedPad(plain, paddingVersion, i == count - 1);
+-            outMs.Write(payload);
+-            CryptographicOperations.ZeroMemory(plain);
+-        }
+-
+-        if (pos != blob.Length)
+-        {
+-            throw new CryptographicException("unexpected trailing chunk data");
+-        }
+-
+-        return outMs.ToArray();
+-    }
++        using var outMs = new MemoryStream();
++        try
++        {
++            for (var i = 0; i < count; i++)
++            {
++                EnsureRemaining(blob.Length, pos, nonceSize + TagSize + sizeof(int));
++                var nonce = blob.AsSpan(pos, nonceSize).ToArray();
++                pos += nonceSize;
++                var tag = blob.AsSpan(pos, TagSize).ToArray();
++                pos += TagSize;
++                var clen = BitConverter.ToInt32(blob, pos);
++                pos += 4;
++                if (clen < 0 || clen > ChunkSize + ConcealedPadBlock)
++                {
++                    throw new CryptographicException("invalid chunk length");
++                }
++
++                EnsureRemaining(blob.Length, pos, clen);
++                var cipher = blob.AsSpan(pos, clen).ToArray();
++                pos += clen;
++                var aad = BuildAad(aadPrefix, i);
++                var plain = new byte[clen];
++                try
++                {
++                    DecryptOne(key, nonce, cipher, tag, plain, aad, suite);
++                    var payloadLength = ConcealedPayloadLength(plain, paddingVersion, i == count - 1);
++                    outMs.Write(plain.AsSpan(0, payloadLength));
++                }
++                finally
++                {
++                    CryptographicOperations.ZeroMemory(plain);
++                }
++            }
++
++            if (pos != blob.Length)
++            {
++                throw new CryptographicException("unexpected trailing chunk data");
++            }
++
++            return outMs.ToArray();
++        }
++        finally
++        {
++            // Clear the current owned buffer. The returned array is a separate copy.
++            CryptographicOperations.ZeroMemory(outMs.GetBuffer().AsSpan());
++        }
++    }
+ 
+     public static void EncryptChunkedToFile(
+         byte[] key, Stream plaintext, Stream output, byte[] aadPrefix,
+@@ -264,42 +283,42 @@
+         bool concealedPad,
+         bool hardenedPadding)
+     {
+-        var plain = slice;
+-        if (concealedPad && slice.Length > 0 && slice.Length < ConcealedPadBlock)
+-        {
+-            plain = new byte[ConcealedPadBlock];
+-            Buffer.BlockCopy(slice, 0, plain, 0, slice.Length);
+-            if (hardenedPadding)
+-            {
+-                ConcealedPadV2Marker.CopyTo(plain, ConcealedPadBlock - ConcealedPadV2FooterBytes);
+-                BinaryPrimitivesWriteUInt16(plain.AsSpan(ConcealedPadBlock - 2), (ushort)slice.Length);
+-            }
+-            else
+-            {
+-                // Legacy SPDCHK4 footer retained only for reading older vaults.
+-                BinaryPrimitivesWriteUInt16(plain.AsSpan(ConcealedPadBlock - 2), (ushort)slice.Length);
+-                plain[ConcealedPadBlock - 3] = 0xA5;
+-            }
+-        }
+-
+-        var nonceSize = suite == LabContentSuite.XChaCha20Poly1305 ? XChaChaNonceSize : AesNonceSize;
+-        var nonce = RandomNumberGenerator.GetBytes(nonceSize);
+-        var cipher = new byte[plain.Length];
+-        var tag = new byte[TagSize];
+-        var aad = BuildAad(aadPrefix, index);
+-        try
+-        {
+-            EncryptOne(key, nonce, plain, cipher, tag, aad, suite);
+-            ms.Write(nonce);
+-            ms.Write(tag);
+-            ms.Write(BitConverter.GetBytes(cipher.Length));
+-            ms.Write(cipher);
+-        }
+-        finally
+-        {
+-            if (!ReferenceEquals(plain, slice)) CryptographicOperations.ZeroMemory(plain);
+-        }
+-    }
++        var plain = slice;
++        try
++        {
++            if (concealedPad && slice.Length > 0 && slice.Length < ConcealedPadBlock)
++            {
++                plain = new byte[ConcealedPadBlock];
++                Buffer.BlockCopy(slice, 0, plain, 0, slice.Length);
++                if (hardenedPadding)
++                {
++                    ConcealedPadV2Marker.CopyTo(plain, ConcealedPadBlock - ConcealedPadV2FooterBytes);
++                    BinaryPrimitivesWriteUInt16(plain.AsSpan(ConcealedPadBlock - 2), (ushort)slice.Length);
++                }
++                else
++                {
++                    // Legacy SPDCHK4 footer retained only for reading older vaults.
++                    BinaryPrimitivesWriteUInt16(plain.AsSpan(ConcealedPadBlock - 2), (ushort)slice.Length);
++                    plain[ConcealedPadBlock - 3] = 0xA5;
++                }
++            }
++
++            var nonceSize = suite == LabContentSuite.XChaCha20Poly1305 ? XChaChaNonceSize : AesNonceSize;
++            var nonce = RandomNumberGenerator.GetBytes(nonceSize);
++            var cipher = new byte[plain.Length];
++            var tag = new byte[TagSize];
++            var aad = BuildAad(aadPrefix, index);
++            EncryptOne(key, nonce, plain, cipher, tag, aad, suite);
++            ms.Write(nonce);
++            ms.Write(tag);
++            ms.Write(BitConverter.GetBytes(cipher.Length));
++            ms.Write(cipher);
++        }
++        finally
++        {
++            if (!ReferenceEquals(plain, slice)) CryptographicOperations.ZeroMemory(plain);
++        }
++    }
+ 
+     private static void EncryptOne(
+         byte[] key,
+@@ -341,36 +360,6 @@
+         }
+     }
+ 
+-    private static byte[] StripConcealedPad(byte[] plain, ChunkPaddingVersion paddingVersion, bool isLastChunk)
+-    {
+-        if (!isLastChunk || plain.Length != ConcealedPadBlock)
+-        {
+-            return plain;
+-        }
+-
+-        if (paddingVersion == ChunkPaddingVersion.HardenedV2
+-            && plain.AsSpan(ConcealedPadBlock - ConcealedPadV2FooterBytes, ConcealedPadV2Marker.Length)
+-                .SequenceEqual(ConcealedPadV2Marker))
+-        {
+-            var orig = plain[^2] | (plain[^1] << 8);
+-            if (orig <= ConcealedPadBlock - ConcealedPadV2FooterBytes)
+-            {
+-                return plain.AsSpan(0, orig).ToArray();
+-            }
+-        }
+-
+-        if (paddingVersion == ChunkPaddingVersion.LegacyV1 && plain[^3] == 0xA5)
+-        {
+-            var orig = plain[^2] | (plain[^1] << 8);
+-            if (orig <= ConcealedPadBlock - 3)
+-            {
+-                return plain.AsSpan(0, orig).ToArray();
+-            }
+-        }
+-
+-        return plain;
+-    }
+-
+     private static void BinaryPrimitivesWriteUInt16(Span<byte> dest, ushort value)
+     {
+         dest[0] = (byte)value;
+diff --git a/tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs
+@@ -0,0 +1,137 @@
++using System.Buffers.Binary;
++using System.Security.Cryptography;
++using SmartPerformanceDoctor.SecurityLab.VaultV4;
++using Xunit;
++
++namespace SmartPerformanceDoctor.Tests;
++
++public sealed class VaultHardeningR04Tests
++{
++    private static byte[] Key() => Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
++    private static byte[] Aad() => "r04-fixture"u8.ToArray();
++    private static byte[] Payload() => "r04-synthetic"u8.ToArray();
++
++    // Fixed synthetic key and nonces for independent reference comparison only.
++    private static byte[] Fixture(int version)
++    {
++        var key = Key();
++        var nonce = Enumerable.Range(version, version == 3 ? 12 : 24).Select(i => (byte)i).ToArray();
++        var plain = version == 3 ? Payload() : new byte[4096];
++        try
++        {
++            if (version != 3)
++            {
++                var payload = Payload();
++                payload.CopyTo(plain, 0);
++                BinaryPrimitives.WriteUInt16LittleEndian(plain.AsSpan(4094), (ushort)payload.Length);
++                if (version == 4) plain[4093] = 0xA5;
++                else "PCVLT-PAD-V2!!##"u8.CopyTo(plain.AsSpan(4078));
++            }
++
++            var aad = new byte[Aad().Length + 4];
++            Aad().CopyTo(aad, 0);
++            var cipher = new byte[plain.Length];
++            var tag = new byte[16];
++            if (version == 3)
++            {
++                using var aes = new AesGcm(key, 16);
++                aes.Encrypt(nonce, plain, cipher, tag, aad);
++            }
++            else LabXChaCha20Poly1305.Encrypt(key, nonce, plain, cipher, tag, aad);
++            using var output = new MemoryStream();
++            output.Write(System.Text.Encoding.ASCII.GetBytes("SPDCHK" + version));
++            output.Write(BitConverter.GetBytes(1));
++            output.Write(nonce);
++            output.Write(tag);
++            output.Write(BitConverter.GetBytes(cipher.Length));
++            output.Write(cipher);
++            return output.ToArray();
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(key);
++            CryptographicOperations.ZeroMemory(plain);
++        }
++    }
++
++    [Theory]
++    [InlineData(3, 56, "3109a4622f56afe8432fd1f784c038ab589f4e182e081c7684aea62cbccb51e5")]
++    [InlineData(4, 4151, "512f44c9bf5cbc16aa5c068c36d7df3ced82333323766ec688e4179bff80752d")]
++    [InlineData(5, 4151, "f2bc2e644cefd4fbedf056598895aa3265650acfc1143faea30e5cc82d401124")]
++    public void Reference_fixture_matches_independent_digest_and_both_readers(int version, int size, string digest)
++    {
++        var key = Key();
++        byte[]? clear = null;
++        try
++        {
++            var blob = Fixture(version);
++            Assert.Equal(size, blob.Length);
++            Assert.Equal(Convert.FromHexString(digest), SHA256.HashData(blob));
++            clear = LabVaultCrypto.DecryptChunked(key, blob, Aad());
++            Assert.Equal(Payload(), clear);
++            using var input = new MemoryStream(blob);
++            using var output = new MemoryStream();
++            LabVaultCrypto.DecryptChunkedFromFile(key, input, output, Aad());
++            Assert.Equal(clear, output.ToArray());
++            CryptographicOperations.ZeroMemory(output.GetBuffer());
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(key);
++            if (clear is not null) CryptographicOperations.ZeroMemory(clear);
++        }
++    }
++
++    [Theory]
++    [InlineData(3)]
++    [InlineData(4)]
++    [InlineData(5)]
++    public void Tamper_truncation_and_trailing_are_rejected(int version)
++    {
++        var key = Key();
++        try
++        {
++            var blob = Fixture(version);
++            var tampered = (byte[])blob.Clone();
++            tampered[11 + (version == 3 ? 12 : 24)] ^= 1;
++            Assert.ThrowsAny<CryptographicException>(() => LabVaultCrypto.DecryptChunked(key, tampered, Aad()));
++            Assert.ThrowsAny<CryptographicException>(() => LabVaultCrypto.DecryptChunked(key, blob[..^1], Aad()));
++            Assert.ThrowsAny<CryptographicException>(() => LabVaultCrypto.DecryptChunked(key, blob.Concat(new byte[] { 0 }).ToArray(), Aad()));
++            Assert.Equal(Key(), key);
++        }
++        finally { CryptographicOperations.ZeroMemory(key); }
++    }
++
++    [Theory]
++    [InlineData(LabContentSuite.Aes256Gcm, 0)]
++    [InlineData(LabContentSuite.XChaCha20Poly1305, 0)]
++    [InlineData(LabContentSuite.Aes256Gcm, 1048577)]
++    [InlineData(LabContentSuite.XChaCha20Poly1305, 1048577)]
++    public void Empty_and_multichunk_round_trip_preserves_inputs(LabContentSuite suite, int size)
++    {
++        var key = Key();
++        var plain = Enumerable.Range(0, size).Select(i => (byte)(i % 251)).ToArray();
++        var expected = SHA256.HashData(plain);
++        byte[]? clear = null;
++        try
++        {
++            var blob = LabVaultCrypto.EncryptChunked(key, plain, Aad(), suite);
++            clear = LabVaultCrypto.DecryptChunked(key, blob, Aad());
++            Assert.Equal(plain, clear);
++            Assert.Equal(expected, SHA256.HashData(plain));
++            Assert.Equal(Key(), key);
++            if (size > 0)
++            {
++                var invalid = (byte[])blob.Clone();
++                invalid[^1] ^= 1;
++                Assert.ThrowsAny<CryptographicException>(() => LabVaultCrypto.DecryptChunked(key, invalid, Aad()));
++            }
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(key);
++            CryptographicOperations.ZeroMemory(plain);
++            if (clear is not null) CryptographicOperations.ZeroMemory(clear);
++        }
++    }
++}

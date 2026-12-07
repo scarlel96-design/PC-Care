@@ -15,3 +15,7 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R03 — actual pinned C# patch candidate
 [Implementation](R03-IMPLEMENTATION.md), [patch](prototypes/r03/PC-Care-R03.patch), [result](R03-RESULT.json), [handoff](R03-HANDOFF.md), [preflight](R03-PREFLIGHT.md). Three source paths and one new test file in unapplied patch; 11 structural checks, 3 independent KDF reference values, 16 C# test cases NOT RUN. R03 PARTIAL/adoption HOLD, no product/gate change. Next R04 active buffered crypto ownership.
+
+
+## R04 — buffered chunk cleanup and parallel Grok work
+[Implementation](R04-IMPLEMENTATION.md), [patch](prototypes/r04/PC-Care-R04.patch), [evidence](R04-RESULT.json), [handoff](R04-HANDOFF.md), [Grok G01](parallel/GROK-VAULT-G01.md). 1080 JS model comparisons, 3 independent reference frames, 10 C# definitions NOT RUN. R04 PARTIAL/adoption HOLD. Grok work order prepared, not dispatched. Next GPT R05 ownership; no product/gate changes.
