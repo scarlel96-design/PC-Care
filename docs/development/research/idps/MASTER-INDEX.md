@@ -65,3 +65,5 @@
 - [R04A PRE-FLIGHT](evidence/R04A-PREFLIGHT-20261207.md) 및 [R04A 교차 검증·veto](evidence/R04A-REPORT-20261207.md): CV 12개 대조, 6 blob 일치, 222 URL/13 중복, 100점 배점 구조 확인; R04 PARTIAL, 신규 총점 미부여.
 
 - [R04B PRE-FLIGHT](evidence/R04B-PREFLIGHT-20261207.md) 및 [R04B 기능별 선택·공통 평가](evidence/R04B-REPORT-20261207.md): 10 기능, 31 요구, 67 후보, V01–15, 4×9 증거 행렬, 7 논리 책임; R04 PARTIAL, 점수 미확정.
+
+- [R05A PRE-FLIGHT](evidence/R05A-PREFLIGHT-20261207.md), [검증 계약](evidence/R05A-REPORT-20261207.md), [198개 사례 매핑](evidence/R05A-CASE-MAP-20261207.md): V01–15 연결 및 실증 환경·증거 기준; R05 PARTIAL, NOT RUN.
