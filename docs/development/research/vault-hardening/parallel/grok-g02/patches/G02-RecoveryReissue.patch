@@ -1,0 +1,997 @@
+diff --git a/src/SmartPerformanceDoctor.App/Models/Security/SecureVaultModels.cs b/src/SmartPerformanceDoctor.App/Models/Security/SecureVaultModels.cs
+index c44713f..a1e672d 100644
+--- a/src/SmartPerformanceDoctor.App/Models/Security/SecureVaultModels.cs
++++ b/src/SmartPerformanceDoctor.App/Models/Security/SecureVaultModels.cs
+@@ -67,6 +67,9 @@ public sealed class SecureVaultOperationResult
+     public string? RecoveryKey { get; init; }
+     /// <summary>One-time recovery codes (v4). Shown once; only hashes stored on disk.</summary>
+     public IReadOnlyList<string>? RecoveryCodes { get; init; }
++    public string? RecoveryProposalId { get; init; }
++    public bool RecoveryCodesActive { get; init; }
++    public string RecoveryReissueStatus { get; init; } = "";
+     public string VaultFormat { get; init; } = "";
+     public string KdfProfile { get; init; } = "";
+ }
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs
+index b476b69..2564741 100644
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs
+@@ -143,16 +143,54 @@ internal sealed class SecureVaultLabBackend : IDisposable
+         }
+ 
+         var result = _vault.ReissueRecoveryCodes(password);
+-        return new SecureVaultOperationResult
+-        {
+-            Success = result.Success,
+-            Message = result.Message,
+-            RecoveryCodes = result.RecoveryCodes,
+-            VaultFormat = AuthenticatedFormat,
+-            ProcessedCount = result.ProcessedCount
+-        };
++        return MapRecovery(result);
++    }
++
++    public SecureVaultOperationResult PrepareRecoveryReissue(string password)
++    {
++        LabProductGate.EnsureEnabled("vault");
++        EnsureVaultHandle();
++        if (!_vault!.IsUnlocked) return Fail("금고를 연 뒤 복구 코드를 재발급하세요.");
++        return MapRecovery(_vault.PrepareRecoveryReissue(password));
++    }
++
++    public SecureVaultOperationResult ConfirmRecoveryReissue(string proposalId, bool saved)
++    {
++        LabProductGate.EnsureEnabled("vault");
++        EnsureVaultHandle();
++        if (!_vault!.IsUnlocked) return Fail("금고를 연 뒤 복구 코드를 확인하세요.");
++        return MapRecovery(_vault.ConfirmRecoveryReissue(proposalId, saved));
++    }
++
++    public SecureVaultOperationResult CommitRecoveryReissue(string proposalId, string password)
++    {
++        LabProductGate.EnsureEnabled("vault");
++        EnsureVaultHandle();
++        if (!_vault!.IsUnlocked) return Fail("금고를 연 뒤 복구 코드를 게시하세요.");
++        return MapRecovery(_vault.CommitRecoveryReissue(proposalId, password));
+     }
+ 
++    public SecureVaultOperationResult CancelRecoveryReissue()
++    {
++        LabProductGate.EnsureEnabled("vault");
++        EnsureVaultHandle();
++        return _vault is null
++            ? Fail("금고가 없습니다.")
++            : MapRecovery(_vault.CancelRecoveryReissue());
++    }
++
++    private SecureVaultOperationResult MapRecovery(LabVaultOperationResult result) => new()
++    {
++        Success = result.Success,
++        Message = result.Message,
++        RecoveryCodes = result.RecoveryCodes,
++        RecoveryProposalId = result.RecoveryProposalId,
++        RecoveryCodesActive = result.RecoveryCodesActive,
++        RecoveryReissueStatus = result.RecoveryReissueStatus,
++        VaultFormat = AuthenticatedFormat,
++        ProcessedCount = result.ProcessedCount
++    };
++
+     public SecureVaultOperationResult UnlockReadOnly(string password)
+     {
+         LabProductGate.EnsureEnabled("vault");
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+index c57c8c7..31eec71 100644
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+@@ -462,6 +462,30 @@ public sealed class SecureVaultService : IDisposable
+         return _lab.ReissueRecoveryCodes(password);
+     }
+ 
++    public SecureVaultOperationResult PrepareLabRecoveryReissue(string password)
++    {
++        if (!IsLabVaultFormat) return Fail("복구 코드 재발급은 보안 금고 v5 Lab 경로에서만 지원됩니다.");
++        return _lab.PrepareRecoveryReissue(password);
++    }
++
++    public SecureVaultOperationResult ConfirmLabRecoveryReissue(string proposalId, bool saved)
++    {
++        if (!IsLabVaultFormat) return Fail("복구 코드 재발급은 보안 금고 v5 Lab 경로에서만 지원됩니다.");
++        return _lab.ConfirmRecoveryReissue(proposalId, saved);
++    }
++
++    public SecureVaultOperationResult CommitLabRecoveryReissue(string proposalId, string password)
++    {
++        if (!IsLabVaultFormat) return Fail("복구 코드 재발급은 보안 금고 v5 Lab 경로에서만 지원됩니다.");
++        return _lab.CommitRecoveryReissue(proposalId, password);
++    }
++
++    public SecureVaultOperationResult CancelLabRecoveryReissue()
++    {
++        if (!IsLabVaultFormat) return Fail("복구 코드 재발급은 보안 금고 v5 Lab 경로에서만 지원됩니다.");
++        return _lab.CancelRecoveryReissue();
++    }
++
+     public SecureVaultOperationResult MigrateKdfToArgon2(string masterPassword)
+     {
+         EnsureUnlocked();
+diff --git a/src/SmartPerformanceDoctor.App/ViewModels/SecureVaultViewModel.cs b/src/SmartPerformanceDoctor.App/ViewModels/SecureVaultViewModel.cs
+index 9bde85f..94ce571 100644
+--- a/src/SmartPerformanceDoctor.App/ViewModels/SecureVaultViewModel.cs
++++ b/src/SmartPerformanceDoctor.App/ViewModels/SecureVaultViewModel.cs
+@@ -255,6 +255,35 @@ public sealed class SecureVaultViewModel : ObservableObject, IDisposable
+         return result;
+     }
+ 
++    public SecureVaultOperationResult PrepareRecoveryReissue(string password)
++    {
++        var result = _service.PrepareLabRecoveryReissue(password);
++        StatusLine = result.Message;
++        return result;
++    }
++
++    public SecureVaultOperationResult ConfirmRecoveryReissue(string proposalId, bool saved)
++    {
++        var result = _service.ConfirmLabRecoveryReissue(proposalId, saved);
++        StatusLine = result.Message;
++        return result;
++    }
++
++    public SecureVaultOperationResult CommitRecoveryReissue(string proposalId, string password)
++    {
++        var result = _service.CommitLabRecoveryReissue(proposalId, password);
++        StatusLine = result.Message;
++        RefreshState();
++        return result;
++    }
++
++    public SecureVaultOperationResult CancelRecoveryReissue()
++    {
++        var result = _service.CancelLabRecoveryReissue();
++        StatusLine = result.Message;
++        return result;
++    }
++
+     /// <summary>Lab v5: change password may return new recovery codes list.</summary>
+     public bool LastChangeReturnedRecoveryCodes(SecureVaultOperationResult result) =>
+         result.RecoveryCodes is { Count: > 0 };
+diff --git a/src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs b/src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs
+index c19e103..7e64323 100644
+--- a/src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs
++++ b/src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs
+@@ -366,13 +366,13 @@ public sealed partial class SecureVaultCenterPage : Page
+                 {
+                     new TextBlock
+                     {
+-                        Text = "이전 일회용 복구 코드는 모두 무효가 됩니다. 새 코드 10개가 발급됩니다.",
++                        Text = "새 코드는 보관 확인 후 게시됩니다. 게시 전에는 기존 코드가 유효합니다.",
+                         TextWrapping = TextWrapping.Wrap
+                     },
+                     passwordBox
+                 }
+             },
+-            PrimaryButtonText = "재발급",
++            PrimaryButtonText = "준비",
+             CloseButtonText = "취소",
+             DefaultButton = ContentDialogButton.Close,
+             XamlRoot = XamlRoot
+@@ -383,18 +383,53 @@ public sealed partial class SecureVaultCenterPage : Page
+             return;
+         }
+ 
+-        var result = _viewModel.ReissueRecoveryCodes(passwordBox.Password);
+-        if (result.Success && result.RecoveryCodes is { Count: > 0 })
++        var prepared = _viewModel.PrepareRecoveryReissue(passwordBox.Password);
++        if (!prepared.Success || prepared.RecoveryCodes is not { Count: > 0 } || string.IsNullOrEmpty(prepared.RecoveryProposalId))
+         {
+-            await ShowRecoveryKeyDialogAsync(
+-                "복구 코드 재발급 완료",
+-                "이전 코드는 모두 무효입니다. 새 복구 코드 10개를 보관하세요.\n\n"
+-                + string.Join(Environment.NewLine, result.RecoveryCodes));
++            _viewModel.SetStatus(prepared.Message);
++            return;
+         }
+-        else
++
++        var saved = new CheckBox { Content = "코드 10개를 안전한 곳에 보관했습니다." };
++        var review = new ContentDialog
+         {
+-            _viewModel.SetStatus(result.Message);
++            Title = "아직 활성화되지 않은 복구 코드",
++            Content = new StackPanel
++            {
++                Spacing = 8,
++                Children =
++                {
++                    new TextBlock
++                    {
++                        Text = "이 코드는 아직 활성화되지 않았습니다. 기존 코드가 계속 유효합니다.\n\n"
++                            + string.Join(Environment.NewLine, prepared.RecoveryCodes),
++                        TextWrapping = TextWrapping.Wrap
++                    },
++                    saved
++                }
++            },
++            PrimaryButtonText = "보관 확인 후 게시",
++            CloseButtonText = "취소",
++            DefaultButton = ContentDialogButton.Close,
++            XamlRoot = XamlRoot
++        };
++        if (await review.ShowAsync() != ContentDialogResult.Primary || saved.IsChecked != true)
++        {
++            _viewModel.CancelRecoveryReissue();
++            _viewModel.SetStatus("재발급을 취소했습니다. 기존 복구 코드를 유지합니다.");
++            return;
+         }
++
++        var confirmed = _viewModel.ConfirmRecoveryReissue(prepared.RecoveryProposalId, saved: true);
++        if (!confirmed.Success)
++        {
++            _viewModel.CancelRecoveryReissue();
++            _viewModel.SetStatus(confirmed.Message);
++            return;
++        }
++
++        var committed = _viewModel.CommitRecoveryReissue(prepared.RecoveryProposalId, passwordBox.Password);
++        _viewModel.SetStatus(committed.Message);
+     }
+ 
+     private void AutoLockMinutesChanged(object sender, SelectionChangedEventArgs args)
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs
+new file mode 100644
+index 0000000..aa6d95f
+--- /dev/null
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryReissue.cs
+@@ -0,0 +1,440 @@
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using SmartPerformanceDoctor.SecurityLab.Hardening;
++
++namespace SmartPerformanceDoctor.SecurityLab.VaultV4;
++
++public static partial class LabRecoverySlots
++{
++    public const int ReissueLifetimeSeconds = 120;
++
++    public sealed class ReissueResult
++    {
++        public required string Status { get; init; }
++        public bool CodesActive { get; init; }
++        public string? ProposalId { get; init; }
++        public IReadOnlyList<string>? RecoveryCodes { get; init; }
++        public string Message { get; init; } = "";
++    }
++
++    /// <summary>
++    /// One in-memory V5 reissue. Plaintext codes are not written. The live store
++    /// changes only in Commit after confirmation, and only when the preimage still matches.
++    /// </summary>
++    public sealed class ReissueSession
++    {
++        private Proposal? _pending;
++
++        public ReissueResult Prepare(
++            string vaultRoot,
++            string vaultId,
++            byte[] vmk,
++            string sessionToken,
++            bool authorized,
++            DateTimeOffset utcNow,
++            Action<string>? fault = null)
++        {
++            if (_pending is not null || !authorized || string.IsNullOrEmpty(sessionToken))
++            {
++                return Blocked("복구 코드 제안을 시작하지 못했습니다.");
++            }
++
++            var path = PathOf(vaultRoot, authenticated: false);
++            if (!TryReadLive(path, out var preimage, out var identity, out var reason))
++            {
++                return Blocked(reason);
++            }
++
++            fault?.Invoke("Prepared");
++            var (codes, store, recoveryRoot) = BuildFreshStore(vaultId, vmk, authenticated: false);
++            try
++            {
++                ValidateStore(store, authenticated: false, vaultId: "");
++                var staged = JsonSerializer.SerializeToUtf8Bytes(store, new JsonSerializerOptions { WriteIndented = true });
++                var proposal = new Proposal
++                {
++                    Id = Guid.NewGuid().ToString("N"),
++                    VaultRoot = vaultRoot,
++                    VaultId = vaultId,
++                    SessionToken = sessionToken,
++                    ExpiresUtc = utcNow.AddSeconds(ReissueLifetimeSeconds),
++                    Preimage = preimage,
++                    FileIdentity = identity,
++                    Staged = staged,
++                    Codes = codes.ToArray()
++                };
++                _pending = proposal;
++                return new ReissueResult
++                {
++                    Status = "Pending",
++                    ProposalId = proposal.Id,
++                    RecoveryCodes = proposal.Codes,
++                    Message = "새 복구 코드는 아직 활성화되지 않았습니다. 보관한 뒤에만 게시됩니다."
++                };
++            }
++            finally
++            {
++                CryptographicOperations.ZeroMemory(recoveryRoot);
++            }
++        }
++
++        public ReissueResult Confirm(string proposalId, bool saved, DateTimeOffset utcNow)
++        {
++            var pending = _pending;
++            if (pending is null || proposalId != pending.Id || utcNow >= pending.ExpiresUtc || !saved)
++            {
++                return Blocked("복구 코드 보관 확인이 되지 않았습니다.");
++            }
++
++            pending.Confirmed = true;
++            return new ReissueResult
++            {
++                Status = "Confirmed",
++                ProposalId = pending.Id,
++                RecoveryCodes = pending.Codes,
++                Message = "보관 확인은 저장 증명이 아닙니다. 게시 전까지 기존 코드가 유효합니다."
++            };
++        }
++
++        public ReissueResult Commit(
++            string proposalId,
++            string vaultRoot,
++            string vaultId,
++            byte[] vmk,
++            string sessionToken,
++            bool authorized,
++            DateTimeOffset utcNow,
++            CancellationToken cancellationToken = default,
++            Action<string>? fault = null)
++        {
++            var pending = _pending;
++            _pending = null;
++            if (pending is null)
++            {
++                return Blocked("게시할 복구 코드 제안이 없습니다.");
++            }
++
++            try
++            {
++                if (!pending.Confirmed
++                    || pending.Id != proposalId
++                    || utcNow >= pending.ExpiresUtc
++                    || !authorized
++                    || sessionToken != pending.SessionToken
++                    || vaultRoot != pending.VaultRoot
++                    || vaultId != pending.VaultId
++                    || cancellationToken.IsCancellationRequested)
++                {
++                    return Blocked("복구 코드 게시를 거절했습니다.");
++                }
++
++                var status = Publish(pending, cancellationToken, fault);
++                var active = status is "Committed" or "CommittedNeedsReview";
++                return new ReissueResult
++                {
++                    Status = status,
++                    CodesActive = active,
++                    ProposalId = pending.Id,
++                    RecoveryCodes = active ? pending.Codes : null,
++                    Message = status switch
++                    {
++                        "Committed" => "새 복구 코드가 게시되었습니다. 이전 코드는 더 이상 유효하지 않습니다.",
++                        "CommittedNeedsReview" => "새 복구 코드는 게시되었습니다. 이후 갱신 확인이 필요합니다.",
++                        "NotCommitted" => "게시 전에 중단되어 기존 복구 코드를 유지합니다.",
++                        "OutcomeUncertain" => "복구 코드 게시 결과를 확정할 수 없습니다. 성공으로 처리하지 않습니다.",
++                        _ => "복구 코드 게시를 거절했습니다."
++                    }
++                };
++            }
++            finally
++            {
++                pending.Clear();
++            }
++        }
++
++        public ReissueResult Cancel()
++        {
++            var pending = _pending;
++            _pending = null;
++            pending?.Clear();
++            return new ReissueResult
++            {
++                Status = "Cancelled",
++                Message = "복구 코드 재발급을 취소했습니다. 기존 코드를 유지합니다."
++            };
++        }
++
++        public ReissueResult Discard(string status)
++        {
++            var pending = _pending;
++            _pending = null;
++            pending?.Clear();
++            return new ReissueResult
++            {
++                Status = status,
++                Message = "대기 중인 복구 코드 제안을 폐기했습니다."
++            };
++        }
++
++        public ReissueResult RejectRestore() =>
++            Blocked("이전 복구 저장소를 자동으로 되돌리지 않습니다.");
++
++        private static ReissueResult Blocked(string message) =>
++            new() { Status = "Blocked", Message = message };
++
++        private static string Publish(Proposal pending, CancellationToken cancellationToken, Action<string>? fault)
++        {
++            var path = PathOf(pending.VaultRoot, authenticated: false);
++            var directory = Path.GetDirectoryName(path)!;
++            string? tempPath = null;
++            var published = false;
++            try
++            {
++                if (cancellationToken.IsCancellationRequested)
++                {
++                    return "NotCommitted";
++                }
++
++                using var recoveryLease = VaultFileBoundary.OpenExclusive(
++                    directory,
++                    "consume.lock",
++                    !File.Exists(Path.Combine(directory, "consume.lock")));
++                using var parent = VaultFileBoundary.PinDirectory(directory);
++                using (var live = VaultFileBoundary.OpenRead(directory, Path.GetFileName(path)))
++                {
++                    if (live.Stream.Length != pending.Preimage.Length
++                        || live.Stream.Length is <= 0 or > 1024 * 1024
++                        || live.Identity != pending.FileIdentity)
++                    {
++                        return "Blocked";
++                    }
++
++                    var actual = new byte[live.Stream.Length];
++                    live.Stream.ReadExactly(actual);
++                    if (!actual.AsSpan().SequenceEqual(pending.Preimage))
++                    {
++                        return "Blocked";
++                    }
++
++                    live.Validate(pending.FileIdentity);
++                }
++
++                parent.Validate();
++                fault?.Invoke("BeforeReplace");
++                if (cancellationToken.IsCancellationRequested)
++                {
++                    return "NotCommitted";
++                }
++
++                var temporary = Guid.NewGuid().ToString("N") + ".recovery.tmp";
++                tempPath = Path.Combine(directory, temporary);
++                using (var file = VaultFileBoundary.OpenWrite(directory, temporary, create: true))
++                {
++                    file.Stream.Write(pending.Staged);
++                    file.Stream.Flush(true);
++                    file.Verify(pending.Staged.Length, Convert.ToHexString(SHA256.HashData(pending.Staged)));
++                }
++
++                var written = File.ReadAllBytes(tempPath);
++                if (!written.AsSpan().SequenceEqual(pending.Staged))
++                {
++                    throw new InvalidDataException("incomplete recovery store");
++                }
++
++                File.Replace(tempPath, path, path + ".previous", ignoreMetadataErrors: false);
++                tempPath = null;
++                published = true;
++                fault?.Invoke("Unknown");
++
++                using var publishedFile = VaultFileBoundary.OpenRead(directory, Path.GetFileName(path));
++                if (publishedFile.Stream.Length != pending.Staged.Length || publishedFile.Stream.Length > 1024 * 1024)
++                {
++                    return "OutcomeUncertain";
++                }
++
++                var now = new byte[publishedFile.Stream.Length];
++                publishedFile.Stream.ReadExactly(now);
++                if (!now.AsSpan().SequenceEqual(pending.Staged))
++                {
++                    return "OutcomeUncertain";
++                }
++
++                publishedFile.Validate();
++                parent.Validate();
++                fault?.Invoke("AfterReplace");
++                if (!BackupMatchesPreimage(path, pending.Preimage))
++                {
++                    return "CommittedNeedsReview";
++                }
++
++                return "Committed";
++            }
++            catch (IOException)
++            {
++                TryDelete(tempPath);
++                return published
++                    ? (LiveEquals(path, pending.Staged) ? "CommittedNeedsReview" : "OutcomeUncertain")
++                    : (LiveEquals(path, pending.Preimage) ? "Blocked" : "OutcomeUncertain");
++            }
++            catch (Exception)
++            {
++                TryDelete(tempPath);
++                if (!published)
++                {
++                    return LiveEquals(path, pending.Preimage) ? "NotCommitted" : "OutcomeUncertain";
++                }
++
++                return LiveEquals(path, pending.Staged) ? "CommittedNeedsReview" : "OutcomeUncertain";
++            }
++        }
++
++        private static bool BackupMatchesPreimage(string path, byte[] preimage)
++        {
++            var backup = path + ".previous";
++            if (!File.Exists(backup))
++            {
++                return false;
++            }
++
++            var bytes = File.ReadAllBytes(backup);
++            return bytes.AsSpan().SequenceEqual(preimage);
++        }
++
++        private static bool LiveEquals(string path, byte[] expected)
++        {
++            if (!File.Exists(path))
++            {
++                return false;
++            }
++
++            var bytes = File.ReadAllBytes(path);
++            return bytes.AsSpan().SequenceEqual(expected);
++        }
++
++        private static bool TryReadLive(string path, out byte[] bytes, out string identity, out string reason)
++        {
++            bytes = [];
++            identity = "";
++            reason = "복구 저장소를 확인하지 못했습니다.";
++            var directory = Path.GetDirectoryName(path);
++            if (string.IsNullOrEmpty(directory) || !File.Exists(path))
++            {
++                reason = "기존 복구 저장소가 없습니다.";
++                return false;
++            }
++
++            using var recoveryLease = VaultFileBoundary.OpenExclusive(
++                directory,
++                "consume.lock",
++                !File.Exists(Path.Combine(directory, "consume.lock")));
++            using var parent = VaultFileBoundary.PinDirectory(directory);
++            using var file = VaultFileBoundary.OpenRead(directory, Path.GetFileName(path));
++            if (file.Stream.Length is <= 0 or > 1024 * 1024)
++            {
++                reason = "복구 저장소 크기가 허용 범위를 벗어났습니다.";
++                return false;
++            }
++
++            identity = file.Identity;
++            bytes = new byte[file.Stream.Length];
++            file.Stream.ReadExactly(bytes);
++            file.Validate(identity);
++            parent.Validate();
++            reason = "";
++            return true;
++        }
++
++        private static void TryDelete(string? path)
++        {
++            try
++            {
++                if (!string.IsNullOrEmpty(path) && File.Exists(path))
++                {
++                    File.Delete(path);
++                }
++            }
++            catch (IOException)
++            {
++            }
++            catch (UnauthorizedAccessException)
++            {
++            }
++        }
++
++        private sealed class Proposal
++        {
++            public required string Id { get; init; }
++            public required string VaultRoot { get; init; }
++            public required string VaultId { get; init; }
++            public required string SessionToken { get; init; }
++            public required DateTimeOffset ExpiresUtc { get; init; }
++            public bool Confirmed { get; set; }
++            public required byte[] Preimage { get; init; }
++            public required string FileIdentity { get; init; }
++            public required byte[] Staged { get; init; }
++            public required string[] Codes { get; init; }
++
++            public void Clear()
++            {
++                CryptographicOperations.ZeroMemory(Preimage);
++                CryptographicOperations.ZeroMemory(Staged);
++            }
++        }
++    }
++
++    private static (List<string> Codes, Store Store, byte[] RecoveryRoot) BuildFreshStore(
++        string vaultId,
++        byte[] vmk,
++        bool authenticated)
++    {
++        var recoveryRoot = LabVaultCrypto.GenerateKey();
++        var aadVmk = Encoding.UTF8.GetBytes("rec-vmk:" + vaultId);
++        var vmkWrap = Wrap(recoveryRoot, vmk, aadVmk);
++        var salt = LabVaultCrypto.GenerateSalt(16);
++        var store = new Store
++        {
++            SchemaVersion = authenticated ? 6 : 0,
++            VaultId = authenticated ? vaultId : "",
++            SaltHex = Convert.ToHexString(salt),
++            VmkWrapNonceHex = Convert.ToHexString(vmkWrap.Nonce),
++            VmkWrapTagHex = Convert.ToHexString(vmkWrap.Tag),
++            VmkWrapCipherHex = Convert.ToHexString(vmkWrap.Cipher)
++        };
++        var codes = new List<string>();
++        var kdf = LabKdfParams.FromProfile(LabKdfProfile.Balanced);
++        for (var i = 0; i < 10; i++)
++        {
++            var raw = RandomNumberGenerator.GetBytes(16);
++            var code = string.Join("-", Enumerable.Range(0, 8)
++                .Select(offset => BitConverter.ToUInt16(raw, offset * 2).ToString("X4")));
++            CryptographicOperations.ZeroMemory(raw);
++            codes.Add(code);
++            var slotSalt = LabVaultCrypto.GenerateSalt(16);
++            var kek = LabVaultCrypto.DeriveArgon2id(code, slotSalt, kdf.Iterations, kdf.MemoryKb, kdf.Parallelism);
++            try
++            {
++                var aad = Encoding.UTF8.GetBytes($"rec-slot:{vaultId}:{i}");
++                var wrapped = Wrap(kek, recoveryRoot, aad);
++                store.Slots.Add(new Slot
++                {
++                    HashHex = HashCode(salt, code),
++                    SaltHex = Convert.ToHexString(slotSalt),
++                    Iterations = kdf.Iterations,
++                    MemoryKb = kdf.MemoryKb,
++                    Parallelism = kdf.Parallelism,
++                    NonceHex = Convert.ToHexString(wrapped.Nonce),
++                    TagHex = Convert.ToHexString(wrapped.Tag),
++                    CipherHex = Convert.ToHexString(wrapped.Cipher),
++                    Used = false
++                });
++            }
++            finally
++            {
++                CryptographicOperations.ZeroMemory(kek);
++            }
++        }
++
++        return (codes, store, recoveryRoot);
++    }
++}
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs
+index 1b56b4b..1907417 100644
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs
+@@ -11,7 +11,7 @@ namespace SmartPerformanceDoctor.SecurityLab.VaultV4;
+ /// product-grade Argon2id parameters per slot. Existing slots retain their
+ /// persisted parameters for backward-compatible recovery.
+ /// </summary>
+-public static class LabRecoverySlots
++public static partial class LabRecoverySlots
+ {
+     private sealed class Store
+     {
+@@ -41,56 +41,9 @@ public static class LabRecoverySlots
+     public static (IReadOnlyList<string> Codes, string Path) GenerateAndWrap(string vaultRoot, string vaultId, byte[] vmk,
+         bool authenticatedTestFormat = false)
+     {
+-        var recoveryRoot = LabVaultCrypto.GenerateKey();
++        var (codes, store, recoveryRoot) = BuildFreshStore(vaultId, vmk, authenticatedTestFormat);
+         try
+         {
+-            var aadVmk = Encoding.UTF8.GetBytes("rec-vmk:" + vaultId);
+-            var vmkWrap = Wrap(recoveryRoot, vmk, aadVmk);
+-            var salt = LabVaultCrypto.GenerateSalt(16);
+-            var store = new Store
+-            {
+-                SchemaVersion = authenticatedTestFormat ? 6 : 0,
+-                VaultId = authenticatedTestFormat ? vaultId : "",
+-                SaltHex = Convert.ToHexString(salt),
+-                VmkWrapNonceHex = Convert.ToHexString(vmkWrap.Nonce),
+-                VmkWrapTagHex = Convert.ToHexString(vmkWrap.Tag),
+-                VmkWrapCipherHex = Convert.ToHexString(vmkWrap.Cipher)
+-            };
+-
+-            var codes = new List<string>();
+-            var kdf = LabKdfParams.FromProfile(LabKdfProfile.Balanced);
+-            for (var i = 0; i < 10; i++)
+-            {
+-                var raw = RandomNumberGenerator.GetBytes(16);
+-                var code = string.Join("-", Enumerable.Range(0, 8)
+-                    .Select(offset => BitConverter.ToUInt16(raw, offset * 2).ToString("X4")));
+-                CryptographicOperations.ZeroMemory(raw);
+-                codes.Add(code);
+-                var slotSalt = LabVaultCrypto.GenerateSalt(16);
+-                var kek = LabVaultCrypto.DeriveArgon2id(code, slotSalt, kdf.Iterations, kdf.MemoryKb, kdf.Parallelism);
+-                try
+-                {
+-                    var aad = Encoding.UTF8.GetBytes($"rec-slot:{vaultId}:{i}");
+-                    var wrapped = Wrap(kek, recoveryRoot, aad);
+-                    store.Slots.Add(new Slot
+-                    {
+-                        HashHex = HashCode(salt, code),
+-                        SaltHex = Convert.ToHexString(slotSalt),
+-                        Iterations = kdf.Iterations,
+-                        MemoryKb = kdf.MemoryKb,
+-                        Parallelism = kdf.Parallelism,
+-                        NonceHex = Convert.ToHexString(wrapped.Nonce),
+-                        TagHex = Convert.ToHexString(wrapped.Tag),
+-                        CipherHex = Convert.ToHexString(wrapped.Cipher),
+-                        Used = false
+-                    });
+-                }
+-                finally
+-                {
+-                    CryptographicOperations.ZeroMemory(kek);
+-                }
+-            }
+-
+             var path = PathOf(vaultRoot, authenticatedTestFormat);
+             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+             if (authenticatedTestFormat)
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultModels.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultModels.cs
+index 92ac110..b2620cc 100644
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultModels.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultModels.cs
+@@ -53,6 +53,9 @@ public sealed class LabVaultOperationResult
+     public bool ReadOnly { get; init; }
+     public string SecurityState { get; init; } = "";
+     public IReadOnlyList<string>? RecoveryCodes { get; init; }
++    public string? RecoveryProposalId { get; init; }
++    public bool RecoveryCodesActive { get; init; }
++    public string RecoveryReissueStatus { get; init; } = "";
+ }
+ 
+ public enum LabSecurityState
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Phase2.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Phase2.cs
+index 80157f3..e5417c0 100644
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Phase2.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Phase2.cs
+@@ -6,6 +6,7 @@ namespace SmartPerformanceDoctor.SecurityLab.VaultV4;
+ 
+ public sealed partial class LabVaultService
+ {
++    private readonly LabRecoverySlots.ReissueSession _recoveryReissue = new();
+     /// <summary>Change password keeping VMK (design §11). Rewrites header + recovery slots.</summary>
+     public LabVaultOperationResult ChangePassword(string currentPassword, string newPassword)
+     {
+@@ -137,31 +138,132 @@ public sealed partial class LabVaultService
+     }
+ 
+     /// <summary>
+-    /// Re-issue recovery slots without changing password (design §11 re-key recovery).
+-    /// Requires write session + password proof. Invalidates all previous one-time codes.
++    /// Immediate V5 reissue is closed. Callers use prepare, confirm, then commit.
+     /// </summary>
+     public LabVaultOperationResult ReissueRecoveryCodes(string password)
+     {
+         using var operation = EnterOperation();
+         if (_header?.Version == 6) return FailOp("시험 세대의 복구 자료를 보존합니다.");
+-        EnsureWriteUnlocked();
+-        if (_header is null || _vmk is null)
++        if (string.IsNullOrWhiteSpace(password))
+         {
+-            return FailOp("금고가 잠겨 있습니다.");
++            return FailOp("복구 코드 재발급에는 현재 비밀번호 확인이 필요합니다.");
+         }
+ 
+-        if (string.IsNullOrWhiteSpace(password))
++        return new LabVaultOperationResult
+         {
+-            return FailOp("복구 코드 재발급에는 현재 비밀번호 확인이 필요합니다.");
++            Success = false,
++            Message = "즉시 재발급은 비활성화되었습니다. 준비, 보관 확인, 게시 순서를 사용하세요.",
++            RecoveryReissueStatus = "Blocked",
++            SecurityState = _securityState.ToString()
++        };
++    }
++
++    public LabVaultOperationResult PrepareRecoveryReissue(string password, DateTimeOffset? utcNow = null, Action<string>? fault = null)
++    {
++        using var operation = EnterOperation();
++        var denied = DenyReissue(password);
++        if (denied is not null) return denied;
++        return MapReissue(_recoveryReissue.Prepare(_root, _header!.VaultId, _vmk!, SessionToken(), true, utcNow ?? DateTimeOffset.UtcNow, fault));
++    }
++
++    public LabVaultOperationResult ConfirmRecoveryReissue(string proposalId, bool saved, DateTimeOffset? utcNow = null)
++    {
++        using var operation = EnterOperation();
++        if (_header?.Version == 6) return FailOp("시험 세대의 복구 자료를 보존합니다.");
++        return MapReissue(_recoveryReissue.Confirm(proposalId, saved, utcNow ?? DateTimeOffset.UtcNow));
++    }
++
++    public LabVaultOperationResult CommitRecoveryReissue(
++        string proposalId,
++        string password,
++        DateTimeOffset? utcNow = null,
++        CancellationToken cancellationToken = default,
++        Action<string>? fault = null)
++    {
++        using var operation = EnterOperation();
++        var denied = DenyReissue(password);
++        if (denied is not null)
++        {
++            _recoveryReissue.Discard("Blocked");
++            return new LabVaultOperationResult
++            {
++                Success = false,
++                Message = denied.Message,
++                RecoveryReissueStatus = "Blocked",
++                SecurityState = _securityState.ToString()
++            };
++        }
++
++        var result = _recoveryReissue.Commit(
++            proposalId,
++            _root,
++            _header!.VaultId,
++            _vmk!,
++            SessionToken(),
++            true,
++            utcNow ?? DateTimeOffset.UtcNow,
++            cancellationToken,
++            fault);
++        if (result.Status is "Committed" or "CommittedNeedsReview")
++        {
++            try
++            {
++                _securityState = LabSecurityState.Unlocked;
++                AppendAudit("recovery_reissue", "count=" + (result.RecoveryCodes?.Count ?? 0));
++                fault?.Invoke("Audit");
++                RefreshIntegritySnapshot();
++                fault?.Invoke("Refresh");
++                _ = LabRecoverySlots.Snapshot(_root);
++            }
++            catch (Exception ex) when (ex is not OutOfMemoryException)
++            {
++                return MapReissue(new LabRecoverySlots.ReissueResult
++                {
++                    Status = "CommittedNeedsReview",
++                    CodesActive = true,
++                    ProposalId = result.ProposalId,
++                    RecoveryCodes = result.RecoveryCodes,
++                    Message = "새 복구 코드는 게시되었습니다. 이후 갱신 확인이 필요합니다."
++                });
++            }
+         }
+ 
++        return MapReissue(result);
++    }
++
++    public LabVaultOperationResult CancelRecoveryReissue()
++    {
++        using var operation = EnterOperation();
++        return MapReissue(_recoveryReissue.Cancel());
++    }
++
++    private void DiscardRecoveryReissue(string status) => _recoveryReissue.Discard(status);
++
++    private LabVaultOperationResult? DenyReissue(string password)
++    {
++        if (_header?.Version == 6) return FailOp("시험 세대의 복구 자료를 보존합니다.");
++        try
++        {
++            EnsureWriteUnlocked();
++        }
++        catch (InvalidOperationException)
++        {
++            return FailOp("쓰기 세션이 아닙니다.");
++        }
++
++        if (_header is null || _vmk is null) return FailOp("금고가 잠겨 있습니다.");
++        if (!PasswordMatches(password)) return FailOp("비밀번호가 올바르지 않습니다.");
++        return null;
++    }
++
++    private string SessionToken() => $"{_unlockedAt.UtcTicks}:{_header!.VaultId}";
++
++    private bool PasswordMatches(string password)
++    {
++        if (string.IsNullOrWhiteSpace(password) || _header is null || _vmk is null) return false;
+         var salt = Convert.FromHexString(_header.SaltHex);
+         var kek = LabVaultCrypto.DeriveArgon2id(
+-            password,
+-            salt,
+-            _header.KdfIterations,
+-            _header.KdfMemoryKb,
+-            _header.KdfParallelism);
++            password, salt, _header.KdfIterations, _header.KdfMemoryKb, _header.KdfParallelism);
+         try
+         {
+             var wrapped = new Wrapped(
+@@ -171,17 +273,18 @@ public sealed partial class LabVaultService
+             try
+             {
+                 var check = UnwrapKey(kek, wrapped, Encoding.UTF8.GetBytes("vmk:" + _header.VaultId));
+-                if (!LabCryptoCompare.FixedTimeEquals(check, _vmk))
++                try
++                {
++                    return LabCryptoCompare.FixedTimeEquals(check, _vmk);
++                }
++                finally
+                 {
+                     CryptographicOperations.ZeroMemory(check);
+-                    return FailOp("비밀번호가 올바르지 않습니다.");
+                 }
+-
+-                CryptographicOperations.ZeroMemory(check);
+             }
+             catch (CryptographicException)
+             {
+-                return FailOp("비밀번호가 올바르지 않습니다.");
++                return false;
+             }
+         }
+         finally
+@@ -189,22 +292,20 @@ public sealed partial class LabVaultService
+             CryptographicOperations.ZeroMemory(kek);
+             CryptographicOperations.ZeroMemory(salt);
+         }
+-
+-        var (codes, _) = LabRecoverySlots.GenerateAndWrap(_root, _header.VaultId, _vmk);
+-        _securityState = LabSecurityState.Unlocked;
+-        AppendAudit("recovery_reissue", "count=" + codes.Count);
+-        RefreshIntegritySnapshot();
+-        var snap = LabRecoverySlots.Snapshot(_root);
+-        return new LabVaultOperationResult
+-        {
+-            Success = true,
+-            Message = "복구 코드가 재발급되었습니다. 이전 코드는 모두 무효입니다. " + snap.ToUiLine(),
+-            ProcessedCount = codes.Count,
+-            RecoveryCodes = codes,
+-            SecurityState = _securityState.ToString()
+-        };
+     }
+ 
++    private LabVaultOperationResult MapReissue(LabRecoverySlots.ReissueResult result) => new()
++    {
++        Success = result.Status is "Pending" or "Confirmed" or "Committed" or "CommittedNeedsReview",
++        Message = result.Message,
++        ProcessedCount = result.RecoveryCodes?.Count ?? 0,
++        RecoveryCodes = result.RecoveryCodes,
++        SecurityState = _securityState.ToString(),
++        RecoveryProposalId = result.ProposalId,
++        RecoveryCodesActive = result.CodesActive,
++        RecoveryReissueStatus = result.Status
++    };
++
+     public LabSecurityState GetSecurityState() => _securityState;
+ 
+     /// <summary>UI-ready KR label for current security state machine.</summary>
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs
+index f9be605..6646fb6 100644
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs
+@@ -341,6 +341,7 @@ public sealed partial class LabVaultService : IDisposable
+         _lastActivity = default;
+         _writeAllowed = true;
+         _securityState = LabSecurityState.Locked;
++        DiscardRecoveryReissue("Locked");
+     }
+ 
+     public IReadOnlyList<LabVaultEntry> List()
