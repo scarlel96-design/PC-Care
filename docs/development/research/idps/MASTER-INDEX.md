@@ -83,3 +83,5 @@
 - [W0 전용 VM 구축 계획](planning/W0-VM-PROVISIONING.md), [Codex 작업지시](planning/W0-VM-CODEX-HANDOFF.md), [착수](evidence/W0-VM-PLAN-PREFLIGHT-20261207.md): B안 계획 승인, 실제 호스트 변경 미승인; Hyper-V 조건부 우선.
 
 - [W1A C# 후보](prototypes/w1a/), [검증 보고서](evidence/W1A-PROTOTYPE-REPORT-20261207.md), [착수](evidence/W1A-PROTOTYPE-PREFLIGHT-20261207.md): VM 보류, 독립 후보 구현, C# 시험 미실행; 제품 진입 차단 유지.
+
+- [Vault hardening R01](../vault-hardening/README.md): independent low-complexity review during Codex quota hold; IDPS W1A remains pending; no product changes or gate change.
