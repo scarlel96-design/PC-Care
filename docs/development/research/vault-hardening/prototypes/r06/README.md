@@ -1,0 +1,2 @@
+# R06 patch
+Research artifact only, not applied. Verify exact product baseline c9b84397f0dee2a3dc5f68888a7fa93304913aed, pinned service blob and additive test path. Run actual git apply --check in approved disposable checkout before applying R03–R06. Run VaultHardeningR06Tests, existing WO12/13 and focused manifest/legacy regression. C# execution and actual Git apply not performed here. No user vault, host mutation, format or gate changes.

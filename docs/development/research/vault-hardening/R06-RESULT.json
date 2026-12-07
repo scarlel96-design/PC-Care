@@ -1,0 +1,179 @@
+{
+  "schema": "vault-r06-v1",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "source": {
+    "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+    "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114"
+  },
+  "hunks": [
+    {
+      "id": "UNLOCK-PRETRANSFER",
+      "oldStart": 257,
+      "newStart": 257,
+      "oldCount": 8,
+      "newCount": 17
+    },
+    {
+      "id": "INTEGRITY",
+      "oldStart": 1909,
+      "newStart": 1918,
+      "oldCount": 36,
+      "newCount": 42
+    },
+    {
+      "id": "TEXT-HELPERS",
+      "oldStart": 2034,
+      "newStart": 2049,
+      "oldCount": 76,
+      "newCount": 90
+    },
+    {
+      "id": "READ-BUFFER",
+      "oldStart": 2268,
+      "newStart": 2297,
+      "oldCount": 25,
+      "newCount": 34
+    },
+    {
+      "id": "ENVELOPE-TRANSFER",
+      "oldStart": 2527,
+      "newStart": 2565,
+      "oldCount": 18,
+      "newCount": 28
+    },
+    {
+      "id": "TEXT-REWRAP",
+      "oldStart": 2646,
+      "newStart": 2694,
+      "oldCount": 82,
+      "newCount": 82
+    },
+    {
+      "id": "MANIFEST-SAVE",
+      "oldStart": 2739,
+      "newStart": 2787,
+      "oldCount": 11,
+      "newCount": 17
+    },
+    {
+      "id": "MANIFEST-LOAD",
+      "oldStart": 2750,
+      "newStart": 2804,
+      "oldCount": 16,
+      "newCount": 20
+    },
+    {
+      "id": "MANIFEST-MAC",
+      "oldStart": 2769,
+      "newStart": 2827,
+      "oldCount": 18,
+      "newCount": 26
+    }
+  ],
+  "structural": {
+    "pin": true,
+    "forward": true,
+    "reverse": true,
+    "testExact": true,
+    "scope": true,
+    "cumulativeReverse": true,
+    "cumulativeOrder": true,
+    "metadataEncryptCalls": true,
+    "metadataDecryptCalls": true,
+    "unchangedKdfParser": true,
+    "unchangedRecovery": true,
+    "testCount": true,
+    "manifestFormat": true
+  },
+  "cumulative": {
+    "paths": [
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs"
+    ],
+    "pins": [
+      {
+        "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+        "blob": "d1b989437ee6fe5998528269de5b319c570a722a"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+        "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+        "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+        "blob": "f9be60518f97f155c433a492f1a05c9927146346"
+      }
+    ],
+    "method": "custom JS unified hunk parser exact forward/reverse, unique context relocation; no Git executable"
+  },
+  "model": {
+    "cases": [
+      {
+        "id": "envelope-kek",
+        "pass": true
+      },
+      {
+        "id": "envelope-vault",
+        "pass": true
+      },
+      {
+        "id": "envelope-metadata",
+        "pass": true
+      },
+      {
+        "id": "envelope-mac",
+        "pass": true
+      },
+      {
+        "id": "envelope-success",
+        "pass": true
+      },
+      {
+        "id": "read-full",
+        "pass": true
+      },
+      {
+        "id": "read-short",
+        "pass": true
+      },
+      {
+        "id": "read-failure",
+        "pass": true
+      },
+      {
+        "id": "read-cancel",
+        "pass": true
+      },
+      {
+        "id": "integrity-alias",
+        "pass": true
+      },
+      {
+        "id": "integrity-copy",
+        "pass": true
+      }
+    ],
+    "pass": 11,
+    "fail": 0,
+    "scope": "executed synthetic JS ownership checks only; no C# buffer, crypto or filesystem execution"
+  },
+  "csharp": {
+    "definitions": 3,
+    "status": "NOT RUN"
+  },
+  "gitApply": "NOT RUN",
+  "codex": 0,
+  "grok": "not observed at preflight",
+  "adoption": "HOLD"
+}

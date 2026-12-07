@@ -1,0 +1,657 @@
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+@@ -257,8 +257,17 @@
+         Lock();
+         try
+         {
+-            var (salt, vaultKey, metadataKey, macKey, kdf) = ReadKeyEnvelope(masterPassword);
+-            var manifest = LoadManifest(metadataKey, macKey);
++            var (salt, vaultKey, metadataKey, macKey, kdf) = ReadKeyEnvelope(masterPassword);
++            SecureVaultManifestDocument manifest;
++            try { manifest = LoadManifest(metadataKey, macKey); }
++            catch
++            {
++                SecureVaultCrypto.Zero(salt);
++                SecureVaultCrypto.Zero(vaultKey);
++                SecureVaultCrypto.Zero(metadataKey);
++                SecureVaultCrypto.Zero(macKey);
++                throw;
++            }
+             _envelopeSalt = salt;
+             _vaultKey = vaultKey;
+             _metadataKey = metadataKey;
+@@ -1909,36 +1918,42 @@
+     private bool VerifyEntryIntegrity(SecureVaultManifestEntry entry) =>
+         VerifyEntryIntegrityFromPath(entry, GetPrimaryShardPath(entry.ShardName));
+ 
+-    private bool VerifyEntryIntegrityFromPath(SecureVaultManifestEntry entry, string shardPath)
+-    {
+-        if (!File.Exists(shardPath))
+-        {
+-            return false;
+-        }
+-
+-        try
+-        {
+-            var dek = UnwrapDek(entry);
+-            var layered = UsesLayeredSecurity(entry, shardPath);
+-            var shardMacKey = layered
+-                ? SecureVaultCrypto.DeriveShardKey(_vaultKey!, entry.EntryId, "spd-shard-mac")
+-                : null;
+-            var blob = ReadEncryptedBlob(shardPath, shardMacKey);
+-            var aad = layered ? BuildAssociatedData(entry) : null;
+-            var padded = SecureVaultCrypto.Decrypt(dek, blob, aad);
+-            SecureVaultCrypto.Zero(dek);
+-            var plaintext = layered
+-                ? SecureVaultCrypto.Unpad(padded, (int)entry.OriginalSize)
+-                : padded;
+-            var valid = string.Equals(SecureVaultCrypto.HashSha256Hex(plaintext), entry.ContentSha256, StringComparison.OrdinalIgnoreCase);
+-            SecureVaultCrypto.Zero(plaintext);
+-            return valid;
+-        }
+-        catch
+-        {
+-            return false;
+-        }
+-    }
++    private bool VerifyEntryIntegrityFromPath(SecureVaultManifestEntry entry, string shardPath)
++    {
++        if (!File.Exists(shardPath))
++        {
++            return false;
++        }
++
++        byte[]? dek = null, shardMacKey = null, padded = null, plaintext = null;
++        try
++        {
++            dek = UnwrapDek(entry);
++            var layered = UsesLayeredSecurity(entry, shardPath);
++            shardMacKey = layered
++                ? SecureVaultCrypto.DeriveShardKey(_vaultKey!, entry.EntryId, "spd-shard-mac")
++                : null;
++            var blob = ReadEncryptedBlob(shardPath, shardMacKey);
++            var aad = layered ? BuildAssociatedData(entry) : null;
++            padded = SecureVaultCrypto.Decrypt(dek, blob, aad);
++            plaintext = layered
++                ? SecureVaultCrypto.Unpad(padded, (int)entry.OriginalSize)
++                : padded;
++            var valid = string.Equals(SecureVaultCrypto.HashSha256Hex(plaintext), entry.ContentSha256, StringComparison.OrdinalIgnoreCase);
++            return valid;
++        }
++        catch
++        {
++            return false;
++        }
++        finally
++        {
++            SecureVaultCrypto.Zero(dek);
++            SecureVaultCrypto.Zero(shardMacKey);
++            SecureVaultCrypto.Zero(padded);
++            if (!ReferenceEquals(padded, plaintext)) SecureVaultCrypto.Zero(plaintext);
++        }
++    }
+ 
+     private static string GetPrimaryShardPath(string shardName) =>
+         Path.Combine(SecureVaultPaths.DataDirectory, shardName);
+@@ -2034,76 +2049,90 @@
+         };
+     }
+ 
+-    private string DecryptLabel(SecureVaultManifestEntry entry)
+-    {
+-        var blob = new EncryptedBlob(
+-            Convert.FromBase64String(entry.EncryptedLabel),
+-            Convert.FromBase64String(entry.LabelNonce),
+-            Convert.FromBase64String(entry.LabelTag));
+-        return Encoding.UTF8.GetString(SecureVaultCrypto.Decrypt(_metadataKey!, blob));
+-    }
+-
+-    private string? DecryptOriginalPath(SecureVaultManifestEntry entry)
+-    {
+-        if (string.IsNullOrWhiteSpace(entry.EncryptedOriginalPath))
+-        {
+-            return null;
+-        }
+-
+-        var blob = new EncryptedBlob(
+-            Convert.FromBase64String(entry.EncryptedOriginalPath),
+-            Convert.FromBase64String(entry.OriginalPathNonce ?? ""),
+-            Convert.FromBase64String(entry.OriginalPathTag ?? ""));
+-        return Encoding.UTF8.GetString(SecureVaultCrypto.Decrypt(_metadataKey!, blob));
+-    }
+-
+-    private string? DecryptRelativePath(SecureVaultManifestEntry entry) =>
+-        DecryptRelativePathWithKey(entry, _metadataKey!);
+-
+-    private static string? TryNormalizeStoredRelativePath(string? stored)
+-    {
+-        if (string.IsNullOrWhiteSpace(stored))
+-        {
+-            return null;
+-        }
+-
+-        if (SecureVaultPathHelper.LooksLikeEncryptedRelativePath(stored)
+-            || SecureVaultPathHelper.ContainsInvalidPathCharacters(stored))
+-        {
+-            return null;
+-        }
+-
+-        try
+-        {
+-            return SecureVaultPathHelper.NormalizeRelative(stored);
+-        }
+-        catch
+-        {
+-            return null;
+-        }
+-    }
+-
+-    private string EncryptString(string value)
+-    {
+-        var blob = SecureVaultCrypto.Encrypt(_metadataKey!, Encoding.UTF8.GetBytes(value));
+-        return $"{Convert.ToBase64String(blob.Ciphertext)}|{Convert.ToBase64String(blob.Nonce)}|{Convert.ToBase64String(blob.Tag)}";
+-    }
+-
+-    private void PopulateEncryptedFields(SecureVaultManifestEntry entry, string _, string value)
+-    {
+-        var blob = SecureVaultCrypto.Encrypt(_metadataKey!, Encoding.UTF8.GetBytes(value));
+-        entry.EncryptedLabel = Convert.ToBase64String(blob.Ciphertext);
+-        entry.LabelNonce = Convert.ToBase64String(blob.Nonce);
+-        entry.LabelTag = Convert.ToBase64String(blob.Tag);
+-    }
+-
+-    private void PopulateEncryptedPath(SecureVaultManifestEntry entry, string path)
+-    {
+-        var blob = SecureVaultCrypto.Encrypt(_metadataKey!, Encoding.UTF8.GetBytes(path));
+-        entry.EncryptedOriginalPath = Convert.ToBase64String(blob.Ciphertext);
+-        entry.OriginalPathNonce = Convert.ToBase64String(blob.Nonce);
+-        entry.OriginalPathTag = Convert.ToBase64String(blob.Tag);
+-    }
++    private string DecryptLabel(SecureVaultManifestEntry entry)
++    {
++        var blob = new EncryptedBlob(
++            Convert.FromBase64String(entry.EncryptedLabel),
++            Convert.FromBase64String(entry.LabelNonce),
++            Convert.FromBase64String(entry.LabelTag));
++        return DecryptMetadataText(_metadataKey!, blob);
++    }
++
++    private string? DecryptOriginalPath(SecureVaultManifestEntry entry)
++    {
++        if (string.IsNullOrWhiteSpace(entry.EncryptedOriginalPath))
++        {
++            return null;
++        }
++
++        var blob = new EncryptedBlob(
++            Convert.FromBase64String(entry.EncryptedOriginalPath),
++            Convert.FromBase64String(entry.OriginalPathNonce ?? ""),
++            Convert.FromBase64String(entry.OriginalPathTag ?? ""));
++        return DecryptMetadataText(_metadataKey!, blob);
++    }
++
++    private string? DecryptRelativePath(SecureVaultManifestEntry entry) =>
++        DecryptRelativePathWithKey(entry, _metadataKey!);
++
++    private static string? TryNormalizeStoredRelativePath(string? stored)
++    {
++        if (string.IsNullOrWhiteSpace(stored))
++        {
++            return null;
++        }
++
++        if (SecureVaultPathHelper.LooksLikeEncryptedRelativePath(stored)
++            || SecureVaultPathHelper.ContainsInvalidPathCharacters(stored))
++        {
++            return null;
++        }
++
++        try
++        {
++            return SecureVaultPathHelper.NormalizeRelative(stored);
++        }
++        catch
++        {
++            return null;
++        }
++    }
++
++    private string EncryptString(string value)
++    {
++        var blob = EncryptMetadataText(_metadataKey!, value);
++        return $"{Convert.ToBase64String(blob.Ciphertext)}|{Convert.ToBase64String(blob.Nonce)}|{Convert.ToBase64String(blob.Tag)}";
++    }
++
++    private void PopulateEncryptedFields(SecureVaultManifestEntry entry, string _, string value)
++    {
++        var blob = EncryptMetadataText(_metadataKey!, value);
++        entry.EncryptedLabel = Convert.ToBase64String(blob.Ciphertext);
++        entry.LabelNonce = Convert.ToBase64String(blob.Nonce);
++        entry.LabelTag = Convert.ToBase64String(blob.Tag);
++    }
++
++    private void PopulateEncryptedPath(SecureVaultManifestEntry entry, string path)
++    {
++        var blob = EncryptMetadataText(_metadataKey!, path);
++        entry.EncryptedOriginalPath = Convert.ToBase64String(blob.Ciphertext);
++        entry.OriginalPathNonce = Convert.ToBase64String(blob.Nonce);
++        entry.OriginalPathTag = Convert.ToBase64String(blob.Tag);
++    }
++
++    private static EncryptedBlob EncryptMetadataText(byte[] key, string value)
++    {
++        var bytes = Encoding.UTF8.GetBytes(value);
++        try { return SecureVaultCrypto.Encrypt(key, bytes); }
++        finally { SecureVaultCrypto.Zero(bytes); }
++    }
++
++    private static string DecryptMetadataText(byte[] key, EncryptedBlob blob)
++    {
++        var bytes = SecureVaultCrypto.Decrypt(key, blob);
++        try { return Encoding.UTF8.GetString(bytes); }
++        finally { SecureVaultCrypto.Zero(bytes); }
++    }
+ 
+     private byte[] BuildAssociatedData(SecureVaultManifestEntry entry) =>
+         Encoding.UTF8.GetBytes($"{entry.EntryId}|{entry.ContentSha256}|v{entry.BlobFormat}");
+@@ -2268,25 +2297,34 @@
+             return Array.Empty<byte>();
+         }
+ 
+-        var bytes = new byte[stream.Length];
+-        var read = 0;
+-        while (read < bytes.Length)
+-        {
+-            var chunk = await stream.ReadAsync(bytes.AsMemory(read), cancellationToken);
+-            if (chunk == 0)
+-            {
+-                break;
+-            }
+-
+-            read += chunk;
+-        }
+-
+-        if (read == bytes.Length)
+-        {
+-            return bytes;
+-        }
+-
+-        return bytes.AsSpan(0, read).ToArray();
++        var bytes = new byte[stream.Length];
++        var transferred = false;
++        try
++        {
++            var read = 0;
++            while (read < bytes.Length)
++            {
++                var chunk = await stream.ReadAsync(bytes.AsMemory(read), cancellationToken);
++                if (chunk == 0)
++                {
++                    break;
++                }
++
++                read += chunk;
++            }
++
++            if (read == bytes.Length)
++            {
++                transferred = true;
++                return bytes;
++            }
++
++            return bytes.AsSpan(0, read).ToArray();
++        }
++        finally
++        {
++            if (!transferred) SecureVaultCrypto.Zero(bytes);
++        }
+     }
+ 
+     private void AbandonFolderAddBatch(int batchStartIndex, IReadOnlyList<string> createdShards)
+@@ -2527,18 +2565,28 @@
+         var cipher = new byte[cipherLength];
+         ms.ReadExactly(cipher);
+ 
+-        var kek = SecureVaultCrypto.DeriveKekWithParameters(password, salt, kdf);
+-        try
+-        {
+-            var vaultKey = SecureVaultCrypto.Decrypt(kek, new EncryptedBlob(cipher, nonce, tag));
+-            var metadataKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-metadata");
+-            var macKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-mac");
+-            return (salt, vaultKey, metadataKey, macKey, kdf);
+-        }
+-        finally
+-        {
+-            SecureVaultCrypto.Zero(kek);
+-        }
++        byte[]? kek = null, vaultKey = null, metadataKey = null, macKey = null;
++        var transferred = false;
++        try
++        {
++            kek = SecureVaultCrypto.DeriveKekWithParameters(password, salt, kdf);
++            vaultKey = SecureVaultCrypto.Decrypt(kek, new EncryptedBlob(cipher, nonce, tag));
++            metadataKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-metadata");
++            macKey = SecureVaultCrypto.DeriveSubKey(kek, salt, "spd-vault-mac");
++            transferred = true;
++            return (salt, vaultKey, metadataKey, macKey, kdf);
++        }
++        finally
++        {
++            SecureVaultCrypto.Zero(kek);
++            if (!transferred)
++            {
++                SecureVaultCrypto.Zero(salt);
++                SecureVaultCrypto.Zero(vaultKey);
++                SecureVaultCrypto.Zero(metadataKey);
++                SecureVaultCrypto.Zero(macKey);
++            }
++        }
+     }
+ 
+     private static void WriteRecoveryEnvelope(
+@@ -2646,82 +2694,82 @@
+         }
+     }
+ 
+-    private string DecryptLabelWithKey(SecureVaultManifestEntry entry, byte[] key)
+-    {
+-        var blob = new EncryptedBlob(
+-            Convert.FromBase64String(entry.EncryptedLabel),
+-            Convert.FromBase64String(entry.LabelNonce),
+-            Convert.FromBase64String(entry.LabelTag));
+-        return Encoding.UTF8.GetString(SecureVaultCrypto.Decrypt(key, blob));
+-    }
+-
+-    private string? DecryptOriginalPathWithKey(SecureVaultManifestEntry entry, byte[] key)
+-    {
+-        if (string.IsNullOrWhiteSpace(entry.EncryptedOriginalPath))
+-        {
+-            return null;
+-        }
+-
+-        var blob = new EncryptedBlob(
+-            Convert.FromBase64String(entry.EncryptedOriginalPath),
+-            Convert.FromBase64String(entry.OriginalPathNonce ?? ""),
+-            Convert.FromBase64String(entry.OriginalPathTag ?? ""));
+-        return Encoding.UTF8.GetString(SecureVaultCrypto.Decrypt(key, blob));
+-    }
+-
+-    private string? DecryptRelativePathWithKey(SecureVaultManifestEntry entry, byte[] key)
+-    {
+-        if (string.IsNullOrWhiteSpace(entry.RelativePath))
+-        {
+-            return null;
+-        }
+-
+-        var stored = entry.RelativePath;
+-        if (stored.Contains('|'))
+-        {
+-            var parts = stored.Split('|');
+-            if (parts.Length == 3)
+-            {
+-                try
+-                {
+-                    var blob = new EncryptedBlob(
+-                        Convert.FromBase64String(parts[0]),
+-                        Convert.FromBase64String(parts[1]),
+-                        Convert.FromBase64String(parts[2]));
+-                    var decrypted = Encoding.UTF8.GetString(SecureVaultCrypto.Decrypt(key, blob));
+-                    return TryNormalizeStoredRelativePath(decrypted) ?? decrypted.Replace('\\', '/').TrimStart('/');
+-                }
+-                catch
+-                {
+-                    return null;
+-                }
+-            }
+-        }
+-
+-        return TryNormalizeStoredRelativePath(stored);
+-    }
+-
+-    private void PopulateEncryptedFields(SecureVaultManifestEntry entry, string _, string value, byte[] metadataKey)
+-    {
+-        var blob = SecureVaultCrypto.Encrypt(metadataKey, Encoding.UTF8.GetBytes(value));
+-        entry.EncryptedLabel = Convert.ToBase64String(blob.Ciphertext);
+-        entry.LabelNonce = Convert.ToBase64String(blob.Nonce);
+-        entry.LabelTag = Convert.ToBase64String(blob.Tag);
+-    }
+-
+-    private void PopulateEncryptedPath(SecureVaultManifestEntry entry, string path, byte[] metadataKey)
+-    {
+-        var blob = SecureVaultCrypto.Encrypt(metadataKey, Encoding.UTF8.GetBytes(path));
+-        entry.EncryptedOriginalPath = Convert.ToBase64String(blob.Ciphertext);
+-        entry.OriginalPathNonce = Convert.ToBase64String(blob.Nonce);
+-        entry.OriginalPathTag = Convert.ToBase64String(blob.Tag);
+-    }
+-
+-    private string EncryptStringWithKey(string value, byte[] metadataKey)
+-    {
+-        var blob = SecureVaultCrypto.Encrypt(metadataKey, Encoding.UTF8.GetBytes(value));
+-        return $"{Convert.ToBase64String(blob.Ciphertext)}|{Convert.ToBase64String(blob.Nonce)}|{Convert.ToBase64String(blob.Tag)}";
+-    }
++    private string DecryptLabelWithKey(SecureVaultManifestEntry entry, byte[] key)
++    {
++        var blob = new EncryptedBlob(
++            Convert.FromBase64String(entry.EncryptedLabel),
++            Convert.FromBase64String(entry.LabelNonce),
++            Convert.FromBase64String(entry.LabelTag));
++        return DecryptMetadataText(key, blob);
++    }
++
++    private string? DecryptOriginalPathWithKey(SecureVaultManifestEntry entry, byte[] key)
++    {
++        if (string.IsNullOrWhiteSpace(entry.EncryptedOriginalPath))
++        {
++            return null;
++        }
++
++        var blob = new EncryptedBlob(
++            Convert.FromBase64String(entry.EncryptedOriginalPath),
++            Convert.FromBase64String(entry.OriginalPathNonce ?? ""),
++            Convert.FromBase64String(entry.OriginalPathTag ?? ""));
++        return DecryptMetadataText(key, blob);
++    }
++
++    private string? DecryptRelativePathWithKey(SecureVaultManifestEntry entry, byte[] key)
++    {
++        if (string.IsNullOrWhiteSpace(entry.RelativePath))
++        {
++            return null;
++        }
++
++        var stored = entry.RelativePath;
++        if (stored.Contains('|'))
++        {
++            var parts = stored.Split('|');
++            if (parts.Length == 3)
++            {
++                try
++                {
++                    var blob = new EncryptedBlob(
++                        Convert.FromBase64String(parts[0]),
++                        Convert.FromBase64String(parts[1]),
++                        Convert.FromBase64String(parts[2]));
++                    var decrypted = DecryptMetadataText(key, blob);
++                    return TryNormalizeStoredRelativePath(decrypted) ?? decrypted.Replace('\\', '/').TrimStart('/');
++                }
++                catch
++                {
++                    return null;
++                }
++            }
++        }
++
++        return TryNormalizeStoredRelativePath(stored);
++    }
++
++    private void PopulateEncryptedFields(SecureVaultManifestEntry entry, string _, string value, byte[] metadataKey)
++    {
++        var blob = EncryptMetadataText(metadataKey, value);
++        entry.EncryptedLabel = Convert.ToBase64String(blob.Ciphertext);
++        entry.LabelNonce = Convert.ToBase64String(blob.Nonce);
++        entry.LabelTag = Convert.ToBase64String(blob.Tag);
++    }
++
++    private void PopulateEncryptedPath(SecureVaultManifestEntry entry, string path, byte[] metadataKey)
++    {
++        var blob = EncryptMetadataText(metadataKey, path);
++        entry.EncryptedOriginalPath = Convert.ToBase64String(blob.Ciphertext);
++        entry.OriginalPathNonce = Convert.ToBase64String(blob.Nonce);
++        entry.OriginalPathTag = Convert.ToBase64String(blob.Tag);
++    }
++
++    private string EncryptStringWithKey(string value, byte[] metadataKey)
++    {
++        var blob = EncryptMetadataText(metadataKey, value);
++        return $"{Convert.ToBase64String(blob.Ciphertext)}|{Convert.ToBase64String(blob.Nonce)}|{Convert.ToBase64String(blob.Tag)}";
++    }
+ 
+     private sealed record RecoveryPayload(byte[] Salt, byte[] VaultKey, byte[] MetadataKey, byte[] MacKey, VaultKdfParameters KdfParameters);
+ 
+@@ -2739,11 +2787,17 @@
+ 
+     private static void SaveManifest(SecureVaultManifestDocument manifest, byte[] metadataKey, byte[] macKey)
+     {
+-        manifest.ManifestMac = "";
+-        var json = SecureVaultManifestCodec.Save(manifest);
+-        manifest.ManifestMac = ComputeManifestMac(macKey, json);
+-        json = SecureVaultManifestCodec.Save(manifest);
+-        var encrypted = SecureVaultCrypto.Encrypt(metadataKey, json);
+-        WriteEncryptedBlob(SecureVaultPaths.ManifestFile, encrypted);
++        manifest.ManifestMac = "";
++        var unsigned = SecureVaultManifestCodec.Save(manifest);
++        try { manifest.ManifestMac = ComputeManifestMac(macKey, unsigned); }
++        finally { SecureVaultCrypto.Zero(unsigned); }
++
++        var json = SecureVaultManifestCodec.Save(manifest);
++        try
++        {
++            var encrypted = SecureVaultCrypto.Encrypt(metadataKey, json);
++            WriteEncryptedBlob(SecureVaultPaths.ManifestFile, encrypted);
++        }
++        finally { SecureVaultCrypto.Zero(json); }
+     }
+ 
+@@ -2750,16 +2804,20 @@
+     private static SecureVaultManifestDocument LoadManifest(byte[] metadataKey, byte[] macKey)
+     {
+         var blob = ReadEncryptedBlob(SecureVaultPaths.ManifestFile, shardMacKey: null);
+-        var json = SecureVaultCrypto.Decrypt(metadataKey, blob);
+-        var manifest = SecureVaultManifestCodec.Load(json);
+-        var expected = manifest.ManifestMac;
+-        if (!VerifyManifestMac(macKey, json, expected))
+-        {
+-            throw new CryptographicException("매니페스트 무결성 검증 실패");
+-        }
+-
+-        manifest.ManifestMac = expected;
+-        return manifest;
++        var json = SecureVaultCrypto.Decrypt(metadataKey, blob);
++        try
++        {
++            var manifest = SecureVaultManifestCodec.Load(json);
++            var expected = manifest.ManifestMac;
++            if (!VerifyManifestMac(macKey, json, expected))
++            {
++                throw new CryptographicException("매니페스트 무결성 검증 실패");
++            }
++
++            manifest.ManifestMac = expected;
++            return manifest;
++        }
++        finally { SecureVaultCrypto.Zero(json); }
+     }
+ 
+     private static bool VerifyManifestMac(byte[] macKey, byte[] signedJson, string expectedMac)
+@@ -2769,18 +2827,26 @@
+             return false;
+         }
+ 
+-        var unsignedFromRaw = BuildUnsignedManifestJson(signedJson);
+-        var actualFromRaw = ComputeManifestMac(macKey, unsignedFromRaw);
+-        if (string.Equals(expectedMac, actualFromRaw, StringComparison.OrdinalIgnoreCase))
+-        {
+-            return true;
+-        }
+-
+-        var manifest = SecureVaultManifestCodec.Load(signedJson);
+-        manifest.ManifestMac = "";
+-        var unsignedFromModel = SecureVaultManifestCodec.Save(manifest);
+-        var actualFromModel = ComputeManifestMac(macKey, unsignedFromModel);
+-        return string.Equals(expectedMac, actualFromModel, StringComparison.OrdinalIgnoreCase);
++        var unsignedFromRaw = BuildUnsignedManifestJson(signedJson);
++        try
++        {
++            var actualFromRaw = ComputeManifestMac(macKey, unsignedFromRaw);
++            if (string.Equals(expectedMac, actualFromRaw, StringComparison.OrdinalIgnoreCase))
++            {
++                return true;
++            }
++        }
++        finally { SecureVaultCrypto.Zero(unsignedFromRaw); }
++
++        var manifest = SecureVaultManifestCodec.Load(signedJson);
++        manifest.ManifestMac = "";
++        var unsignedFromModel = SecureVaultManifestCodec.Save(manifest);
++        try
++        {
++            var actualFromModel = ComputeManifestMac(macKey, unsignedFromModel);
++            return string.Equals(expectedMac, actualFromModel, StringComparison.OrdinalIgnoreCase);
++        }
++        finally { SecureVaultCrypto.Zero(unsignedFromModel); }
+     }
+ 
+     private static byte[] BuildUnsignedManifestJson(byte[] signedJson)
+diff --git a/tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs
+@@ -0,0 +1,47 @@
++using SmartPerformanceDoctor.App.Services.Security;
++using SmartPerformanceDoctor.SecurityLab.ProductBridge;
++using Xunit;
++
++namespace SmartPerformanceDoctor.Tests;
++
++[Collection("VaultEnvironment")]
++public sealed class VaultHardeningR06Tests : IDisposable
++{
++    private readonly string root = Path.Combine(Path.GetTempPath(), "vault-r06-" + Guid.NewGuid().ToString("N"));
++    private const string Password = "Synthetic-Vault-R06!";
++    public VaultHardeningR06Tests()
++    {
++        Directory.CreateDirectory(root);
++        ProductFeatureFlags.ResetForTests();
++        Environment.SetEnvironmentVariable("SPD_TEST_VAULT_ROOT", Path.Combine(root, "vault"));
++    }
++    public void Dispose()
++    {
++        ProductFeatureFlags.ResetForTests();
++        Environment.SetEnvironmentVariable("SPD_TEST_VAULT_ROOT", null);
++        Directory.Delete(root, true);
++    }
++
++    [Theory]
++    [InlineData("empty.bin", 0)]
++    [InlineData("한글-파일.bin", 17)]
++    [InlineData("metadata-é.bin", 4097)]
++    public async Task Legacy_manifest_and_payload_survive_lock_and_reopen(string name, int size)
++    {
++        using var vault = new SecureVaultService();
++        Assert.True(vault.CreateVault(Password).Success);
++        var bytes = Enumerable.Range(0, size).Select(i => (byte)(i % 251)).ToArray();
++        var input = Path.Combine(root, name);
++        File.WriteAllBytes(input, bytes);
++        Assert.True((await vault.AddFileAsync(input)).Success);
++        vault.Lock();
++        Assert.True(vault.Unlock(Password).Success);
++        var entry = Assert.Single(vault.Entries);
++        Assert.Equal(name, entry.DisplayLabel);
++        var output = Path.Combine(root, "export");
++        Directory.CreateDirectory(output);
++        Assert.True((await vault.ExportEntryAsync(entry.EntryId, output)).Success);
++        Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(output, name)));
++        Assert.Equal(bytes, File.ReadAllBytes(input));
++    }
++}
