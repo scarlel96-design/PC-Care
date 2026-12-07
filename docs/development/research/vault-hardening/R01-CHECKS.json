@@ -1,0 +1,450 @@
+{
+  "schema": "pccare-vault-r01-static-model-v1",
+  "date": "2026-12-07",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "main": "220ce20cd43f4e2541f19345821dfc6bddfbc18b",
+  "scope": "Source string assertions observed in preceding call; independent tree pin checks in current call; JS pure proposal model only. No actual cryptography, file parser, C# or Windows tests.",
+  "sourceAssertions": {
+    "startupHost": true,
+    "productRouting": true,
+    "defaultV5": true,
+    "legacyRecovery256": true,
+    "newSlots128": true,
+    "legacyCodes64": true,
+    "fastVerifier": true,
+    "slotExclusion": true,
+    "conditionalAuth": true,
+    "v6ExactKdf": true,
+    "legacyFallback": true,
+    "labBounds": true,
+    "astraMinOnly": true,
+    "balanced2": true,
+    "legacyChunkNoFinalLength": true,
+    "labChunkTrailing": true,
+    "upperHash": true,
+    "eventHooks": true,
+    "gateSix": true
+  },
+  "sourcePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/App.xaml.cs",
+      "blob": "39c03a2ebeb3e4c8cb7587c03b3c3500b0c71c88",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs",
+      "blob": "b476b69788b8ff429198754f6d209d1d64f0c3e6",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "blob": "d1b989437ee6fe5998528269de5b319c570a722a",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/VaultKdfParameters.cs",
+      "blob": "73b608d592253ec6876b096a6c8de5ca41b60dde",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "blob": "f9be60518f97f155c433a492f1a05c9927146346",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs",
+      "blob": "1b56b4bdfb1c5b63704dcb6b982a406d83dd6ebe",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoveryCodes.cs",
+      "blob": "372c50b8449134a8f8a4d043175f83b130426824",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultModels.cs",
+      "blob": "92ac110fff5fd3b6f70a5bfa88e5f4947efaaab5",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabParserGuard.cs",
+      "blob": "eba5062f7e26c53e0fa20da95260103a6ad701ec",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.AstraVault/Crypto/AstraKdf.cs",
+      "blob": "22aec5302384d40e7b852df436cc7b81a66b7ca4",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.AstraVault/Target/Av3PhaseGate.cs",
+      "blob": "f17613b3eeb6f759c83848652c4956fe5caa5689",
+      "treeMatch": true
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/VaultSessionLockCoordinator.cs",
+      "blob": "f87d5cfba5072f959d14b4589e958a71ccdb4f47",
+      "treeMatch": true
+    }
+  ],
+  "oldRecoverySlotBlob": "e25647c4f9d4df37db43ea8cd4fcec105804a0e9",
+  "vaultNamedSrcTestPathsChanged": [
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultLabBackend.cs",
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultOriginSealService.cs",
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+    "src/SmartPerformanceDoctor.App/Services/Security/VaultImportPathValidator.cs",
+    "src/SmartPerformanceDoctor.App/Services/Security/VaultKdfParameters.cs",
+    "src/SmartPerformanceDoctor.App/Services/Security/VaultSessionLockCoordinator.cs",
+    "src/SmartPerformanceDoctor.App/Services/VaultSnapshotRecovery.cs",
+    "src/SmartPerformanceDoctor.App/ViewModels/SecureVaultViewModel.cs",
+    "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml",
+    "src/SmartPerformanceDoctor.App/Views/SecureVaultCenterPage.xaml.cs",
+    "src/SmartPerformanceDoctor.App/Views/SecureVaultOperationProgressDialog.cs",
+    "src/SmartPerformanceDoctor.AstraVault/Anchor/Av3ExternalWitnessTrustedAnchorProvider.cs",
+    "src/SmartPerformanceDoctor.AstraVault/Commit/Av3WriterAccessGate.cs",
+    "src/SmartPerformanceDoctor.AstraVault/DiskDurability/Av3DiskDurabilityInvariantValidator.cs",
+    "src/SmartPerformanceDoctor.AstraVault/Experimental/Av3ExperimentalWriterAccess.cs",
+    "src/SmartPerformanceDoctor.AstraVault/Target/Av3EnableReadinessChecklist.cs",
+    "src/SmartPerformanceDoctor.AstraVault/Target/Av3PhaseGate.cs",
+    "src/SmartPerformanceDoctor.AstraVault/WriterDesign/Av3AnchorDesignPolicy.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/Hardening/VaultExportWriter.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabAuthenticatedGeneration.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabFaultMatrix.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabPackStore.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabParserGuard.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabStreamImportMatrix.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabTrustedState.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabV5Transition.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultJournal.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultModels.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Phase2.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Transactions.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.TrustedRecovery.cs",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+    "tests/SmartPerformanceDoctor.SecurityLab.Tests/VaultV4IntegrationTests.cs",
+    "tests/SmartPerformanceDoctor.Tests/LabVaultCryptoHardeningTests.cs",
+    "tests/SmartPerformanceDoctor.Tests/LabVaultHeaderAuthenticationTests.cs",
+    "tests/SmartPerformanceDoctor.Tests/VaultEnvironmentCollection.cs",
+    "tests/SmartPerformanceDoctor.Tests/WO12VaultReliabilityTests.cs",
+    "tests/SmartPerformanceDoctor.Tests/WO13VaultTransactionTests.cs",
+    "tests/SmartPerformanceDoctor.Tests/WO16VaultProtectionTests.cs",
+    "tests/SmartPerformanceDoctor.Tests/WO16VaultStabilityTests.cs"
+  ],
+  "nugetHistoricalSelectedCoordinates": [
+    "Konscious.Security.Cryptography.Argon2/1.3.0",
+    "Konscious.Security.Cryptography.Argon2/1.3.1",
+    "Konscious.Security.Cryptography.Blake2/1.1.0",
+    "Konscious.Security.Cryptography.Blake2/1.1.1",
+    "System.Security.Cryptography.ProtectedData/10.0.10",
+    "System.Security.Cryptography.ProtectedData/9.0.0"
+  ],
+  "model": {
+    "method": "Execute these two pure functions over supplied synthetic values; compare with independently enumerated expected Booleans. Model is deliberately a restricted demonstration, not complete supported KDF or file parser policy.",
+    "frameFunction": "function frameModel(count,lengths,tail){if(!Number.isSafeInteger(count)||count<1||count>1000000||!Array.isArray(lengths)||lengths.length!==count||tail!==0)return false;return lengths.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1048576)}",
+    "policyFunction": "function policyModel(id,tuple,mode){if(id!==0&&id!==1)return false;if(!Array.isArray(tuple)||tuple.length!==3||!tuple.every(Number.isSafeInteger))return false;const [t,m,p]=tuple;if(id===0)return mode===\"legacy-known\"&&[310000,600000].includes(t)&&m===0&&p===0;if(mode===\"v6-existing\")return t===2&&m===65536&&p===4;if(mode===\"new-balanced-proposal\")return t===3&&m===65536&&p===4;return false}",
+    "cases": [
+      {
+        "id": "single-empty",
+        "input": [
+          1,
+          [
+            0
+          ],
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "full",
+        "input": [
+          1,
+          [
+            1048576
+          ],
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "two-chunks",
+        "input": [
+          2,
+          [
+            1048576,
+            7
+          ],
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "zero-count",
+        "input": [
+          0,
+          [],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "negative-count",
+        "input": [
+          -1,
+          [],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "count-missing",
+        "input": [
+          2,
+          [
+            9
+          ],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "count-extra",
+        "input": [
+          1,
+          [
+            9,
+            8
+          ],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "negative-length",
+        "input": [
+          1,
+          [
+            -1
+          ],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "excess-length",
+        "input": [
+          1,
+          [
+            1048577
+          ],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "fraction-length",
+        "input": [
+          1,
+          [
+            0.5
+          ],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "trailing",
+        "input": [
+          1,
+          [
+            5
+          ],
+          1
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "too-many",
+        "input": [
+          1000001,
+          [],
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "old-v6",
+        "input": [
+          1,
+          [
+            2,
+            65536,
+            4
+          ],
+          "v6-existing"
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "old-v6-not-new",
+        "input": [
+          1,
+          [
+            2,
+            65536,
+            4
+          ],
+          "new-balanced-proposal"
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "new-balanced",
+        "input": [
+          1,
+          [
+            3,
+            65536,
+            4
+          ],
+          "new-balanced-proposal"
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "new-not-old-v6",
+        "input": [
+          1,
+          [
+            3,
+            65536,
+            4
+          ],
+          "v6-existing"
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "unknown-algorithm",
+        "input": [
+          255,
+          [
+            310000,
+            0,
+            0
+          ],
+          "legacy-known"
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "pbkdf2-legacy",
+        "input": [
+          0,
+          [
+            310000,
+            0,
+            0
+          ],
+          "legacy-known"
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "pbkdf2-current",
+        "input": [
+          0,
+          [
+            600000,
+            0,
+            0
+          ],
+          "legacy-known"
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "id": "bad-cost",
+        "input": [
+          1,
+          [
+            3,
+            2147483647,
+            4
+          ],
+          "new-balanced-proposal"
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "bad-threads",
+        "input": [
+          1,
+          [
+            3,
+            65536,
+            0
+          ],
+          "new-balanced-proposal"
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "id": "bad-mode",
+        "input": [
+          1,
+          [
+            2,
+            65536,
+            4
+          ],
+          "unclassified"
+        ],
+        "expected": false,
+        "observed": false
+      }
+    ],
+    "pass": 22,
+    "fail": 0
+  },
+  "runtime": {
+    "productCSharp": "NOT RUN",
+    "cryptographicVectors": "NOT RUN",
+    "windows": "NOT RUN",
+    "newDependencies": 0,
+    "codexInvocations": 0
+  },
+  "disposition": "PARTIAL; adoption HOLD; no product changes"
+}

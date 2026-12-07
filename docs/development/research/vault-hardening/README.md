@@ -1,0 +1,10 @@
+# PC-Care — low-complexity vault security hardening
+2026-12-07 KST. GPT-VAULT-R01 PARTIAL. User instructions: preserve SecureVault, SecurityLab V4/V5 and Astra Vault architecture, AES-256-GCM, XChaCha20-Poly1305, Argon2id, HKDF/HMAC-SHA256, OS CSPRNG, AEAD/key hierarchy, crash-safe commit/trusted anchor. Prioritize concrete security benefit, low dependency/complexity/maintenance/performance/data-loss cost; preserve existing codes/passwords/formats. Investigate recovery, key/plaintext lifetimes, passwords/KDF, chunks, session lock and independent standards/supply. No PQC, kernel driver or engine replacement now. No product/contract/format/gate/main changes without approval. Existing WO30/IDPS W1A priority preserved. No Codex in this task.
+- [Preflight](PREFLIGHT-20261207.md)
+- [Source and actual product path audit](R01-SOURCE-AUDIT.md)
+- [Candidate decisions and external sources](R01-CANDIDATES.md)
+- [Tests and existing evidence reuse](R01-TEST-PLAN.md)
+- [Actual static and model results](R01-CHECKS.json)
+- [Handoff](R01-HANDOFF.md)
+
+No runtime defect exploitation, runtime qualification, new dependency, source or storage format change. Product Phase 1 NO-GO; AV3 six production gates false. Existing IDPS W0 PARTIAL/W1 product BLOCKED, VM deferred, W1A 44 C# tests pending. R01 covers all six requested themes at initial triage level; remaining full call graph, compatible fixtures, fault and platform tests, external vectors and rights verification are explicitly pending. No claim of full audit or adoption.
