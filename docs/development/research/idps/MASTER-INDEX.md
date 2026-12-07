@@ -81,3 +81,5 @@
 - [W0 게스트 실행](evidence/W0-GUEST-REPORT-20261207.md), [실행 결과](evidence/W0-GUEST-RESULT-20261207.json), [합성 입력](evidence/w0-guest-fixture-v1.bin), [독립 검수](evidence/W0-GUEST-INDEPENDENT-REVIEW-20261207.md), [착수](evidence/W0-GUEST-REVIEW-PREFLIGHT-20261207.md): 입력 digest 확인, Q1/Q2 BLOCKED; 실제 운영자 결정 필요.
 
 - [W0 전용 VM 구축 계획](planning/W0-VM-PROVISIONING.md), [Codex 작업지시](planning/W0-VM-CODEX-HANDOFF.md), [착수](evidence/W0-VM-PLAN-PREFLIGHT-20261207.md): B안 계획 승인, 실제 호스트 변경 미승인; Hyper-V 조건부 우선.
+
+- [W1A C# 후보](prototypes/w1a/), [검증 보고서](evidence/W1A-PROTOTYPE-REPORT-20261207.md), [착수](evidence/W1A-PROTOTYPE-PREFLIGHT-20261207.md): VM 보류, 독립 후보 구현, C# 시험 미실행; 제품 진입 차단 유지.

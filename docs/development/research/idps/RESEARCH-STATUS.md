@@ -108,3 +108,6 @@ W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO. 제품 기준 체크아웃과 NuGet 의�
 [사전 점검과 승인안](evidence/W0-VM-PREP-REPORT-20261207.md), [실측 증거](evidence/W0-VM-PREP-RESULT-20261207.json).
 P0 완료. C: 여유 75.47 GiB, 가용 RAM 7.73 GiB. 전용 VM 구축은 보류한다.
 기존 빌드 증거를 재사용했다. Q1·Q2 BLOCKED, W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO.
+
+## 2026-12-07 — VM 구축 보류 / W1A 순수 구현 후보
+사용자 VM 구축 보류 및 개발 계속 지시. P0 6개 연구 경로 및 SSD/RAM 수치 대조. [구현 후보](prototypes/w1a/), [보고서](evidence/W1A-PROTOTYPE-REPORT-20261207.md), [착수](evidence/W1A-PROTOTYPE-PREFLIGHT-20261207.md). 기존 제품 파일 변경 없이 C# 4개 모듈과 독립 프로젝트, 44 합성 시험 정의 작성; 정적 9/9; .NET 컴파일러 미보유로 실행 NOT RUN. W0 PARTIAL/Q1·Q2 BLOCKED/W1 제품 진입 BLOCKED/198 NOT RUN/Phase 1 NO-GO 유지. 다음 IDPS-W1A-PURE-VERIFY 기존 SDK에서 순수 후보만 실행; VM/P1~P3 보류. COD-WO30-B 유지.
