@@ -1,0 +1,117 @@
+{
+  "base": "490f6f4b53524f9be5d2fdece417c0a88aa4cda0",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "g02": "201e9cc95fa004a82130496527cea776bf229fb1",
+  "refs": [
+    {
+      "name": "main",
+      "expected": "d9d54f5ffd59ada439960e8e112bc65b053413ea",
+      "actual": "d9d54f5ffd59ada439960e8e112bc65b053413ea"
+    },
+    {
+      "name": "codex/pccare-wo30-product-qualification",
+      "expected": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+      "actual": "c9b84397f0dee2a3dc5f68888a7fa93304913aed"
+    },
+    {
+      "name": "chatgpt/pccare-wo30-qa-hardened",
+      "expected": "e61db33834770e42940f39ccb6c1714944925c0c",
+      "actual": "e61db33834770e42940f39ccb6c1714944925c0c"
+    },
+    {
+      "name": "docs/gpt-vault-hardening-r08-20261207",
+      "expected": "9de112a8050dd65b2298f76ff8f45c69da232bba",
+      "actual": "9de112a8050dd65b2298f76ff8f45c69da232bba"
+    },
+    {
+      "name": "docs/gpt-vault-hardening-r15-20261207",
+      "expected": "490f6f4b53524f9be5d2fdece417c0a88aa4cda0",
+      "actual": "490f6f4b53524f9be5d2fdece417c0a88aa4cda0"
+    },
+    {
+      "name": "docs/grok-vault-g02-20261207",
+      "expected": "201e9cc95fa004a82130496527cea776bf229fb1",
+      "actual": "201e9cc95fa004a82130496527cea776bf229fb1"
+    },
+    {
+      "name": "docs/grok-vault-g01-20261207",
+      "expected": "45b5a4d5b73e1349b733ad60b4bf31ed172b343c",
+      "actual": "45b5a4d5b73e1349b733ad60b4bf31ed172b343c"
+    }
+  ],
+  "manifest": {
+    "blob": "7fd85efc7e1b63b7977ce5eb923df4da2e9c2cac",
+    "entries": 34,
+    "rawMatches": 34,
+    "mismatch": 0,
+    "method": "SHA256 JS known-answer verified; base64 decoded original bytes in two batches"
+  },
+  "patch": {
+    "g02": "86ab495b1bbaf75138f4c96d75801cb14c4228e6",
+    "candidate": "aa6d95f03707c883348a06ce2bdc0b7694d5a83c",
+    "targets": 10,
+    "normalizedHunks": 15,
+    "exactPreimage": 15,
+    "addedCandidateMatch": true,
+    "overlap": [
+      "SecureVaultService.cs",
+      "LabVaultService.cs"
+    ],
+    "actualGitApply": "NOT RUN"
+  },
+  "submitted": {
+    "baseline": {
+      "pass": 1
+    },
+    "candidate": {
+      "pass": 23,
+      "fail": 0,
+      "namesMatch": 23
+    },
+    "productRegression": {
+      "pass": 0,
+      "fail": 1
+    },
+    "combinedSmoke": {
+      "pass": 1,
+      "repeatedCase": true
+    },
+    "killWithinCandidate": 3,
+    "reparseRecordedPass": true,
+    "builds": "submitted logs exit 0; not independently rerun"
+  },
+  "mainHistorical": {
+    "sha": "220ce20cd43f4e2541f19345821dfc6bddfbc18b",
+    "behind": 1
+  },
+  "prototype": {
+    "hunks": 8,
+    "exactReplay": true,
+    "reverse": true,
+    "csharpDefinitions": 6,
+    "csharpExecuted": 0,
+    "model": {
+      "pass": 4,
+      "actual": [
+        [
+          "Blocked",
+          "Confirmed"
+        ],
+        [
+          "Blocked",
+          "Blocked"
+        ],
+        [
+          "Blocked",
+          "Blocked"
+        ],
+        [
+          "Confirmed",
+          "Blocked"
+        ]
+      ],
+      "method": "source-derived JS model copy in isolate; persisted file NOT RUN"
+    }
+  },
+  "disposition": "PARTIAL; HOLD; Phase 1 NO-GO"
+}
