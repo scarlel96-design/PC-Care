@@ -38,3 +38,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R09 — G01 independent intake
 [Review](R09-REVIEW.md), [evidence](R09-RESULT.json), [proposed G02](R09-HANDOFF.md). G01 #43 received; 59 submitted xUnit PASS + 1 expected baseline FAIL, 31 manifest entries reconciled (16 raw, 15 CRLF), 4 exact normalized hunks, 0 R08 target overlaps. R03 evidence accepted within scope; V5 adoption HOLD (receipt, rollback identity, revocation, harness gaps). ProfileHint separate candidate. Actual independent C#/Windows NOT RUN. No product/gate changes.
+
+## R10 — receipt-before-publication candidate
+[R10 design](R10-DESIGN.md), [model](prototypes/r10/receipt-model.mjs), [results](R10-RESULT.json), [G02 work order](parallel/GROK-VAULT-G02.md). 35/35 synthetic transitions PASS; C#/Windows NOT RUN. V5 reissue only; pre-confirmation, identity/session validation, no blind backup rollback; adoption HOLD.

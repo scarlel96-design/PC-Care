@@ -1,0 +1,584 @@
+{
+  "base": "a3b6e84a2b4feef69170fe9923b22085c439c0e1",
+  "g01": "45b5a4d5b73e1349b733ad60b4bf31ed172b343c",
+  "r08": "9de112a8050dd65b2298f76ff8f45c69da232bba",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "model": {
+    "pass": 35,
+    "fail": 0,
+    "skip": 0,
+    "results": [
+      {
+        "name": "prepare_does_not_publish",
+        "expected": {
+          "live": "old",
+          "status": "Pending",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Pending",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "confirm_does_not_publish",
+        "expected": {
+          "live": "old",
+          "status": "Confirmed",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Confirmed",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "success",
+        "expected": {
+          "live": "new",
+          "status": "Committed",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "Committed",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "no_confirm",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "cancel_before_receipt",
+        "expected": {
+          "live": "old",
+          "status": "Cancelled",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Cancelled",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "cancel_after_receipt",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "death_before_receipt",
+        "expected": {
+          "live": "old",
+          "status": "ReconcileReadOnly",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "ReconcileReadOnly",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "death_after_receipt_before_commit",
+        "expected": {
+          "live": "old",
+          "status": "ReconcileReadOnly",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "ReconcileReadOnly",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "death_after_commit",
+        "expected": {
+          "live": "new",
+          "status": "ReconcileReadOnly",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "ReconcileReadOnly",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "death_after_replace_before_return",
+        "expected": {
+          "live": "new",
+          "status": "ReconcileReadOnly",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "ReconcileReadOnly",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "fault_after",
+        "expected": {
+          "live": "new",
+          "status": "CommittedNeedsReview",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "CommittedNeedsReview",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "fault_audit",
+        "expected": {
+          "live": "new",
+          "status": "CommittedNeedsReview",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "CommittedNeedsReview",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "fault_refresh",
+        "expected": {
+          "live": "new",
+          "status": "CommittedNeedsReview",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "CommittedNeedsReview",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "fault_before",
+        "expected": {
+          "live": "old",
+          "status": "NotCommitted",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "NotCommitted",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "uncertain",
+        "expected": {
+          "live": "unknown",
+          "status": "OutcomeUncertain",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "unknown",
+          "status": "OutcomeUncertain",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "no_auto_restore",
+        "expected": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "consume_then_commit",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 1
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "consume_after_commit_no_restore",
+        "expected": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 1
+        },
+        "actual": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "foreign_change",
+        "expected": {
+          "live": "foreign",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "foreign",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "session_lock",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "expired",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "wrong_confirmation",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "not_saved",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "wrong_commit",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "commit_authorized",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "commit_identity",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "commit_bounded",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "commit_lock",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "prepare_authorized",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "prepare_identity",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "prepare_bounded",
+        "expected": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "actual": {
+          "live": "old",
+          "status": "Blocked",
+          "received": 0,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "double_commit",
+        "expected": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "double_prepare",
+        "expected": {
+          "live": "new",
+          "status": "Committed",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "Committed",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "replay_after_restart",
+        "expected": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "Blocked",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "double_confirm",
+        "expected": {
+          "live": "new",
+          "status": "Committed",
+          "received": 1,
+          "used": 0
+        },
+        "actual": {
+          "live": "new",
+          "status": "Committed",
+          "received": 1,
+          "used": 0
+        },
+        "pass": true
+      }
+    ],
+    "method": "synthetic JS isolate execution; no real filesystem or C#; received is user assertion"
+  },
+  "nodeFileReplay": "NOT RUN",
+  "csharp": "NOT RUN",
+  "windows": "NOT RUN",
+  "limitations": [
+    "confirmation not durable proof",
+    "atomic compare-and-publish assumed",
+    "initial creation and V6 out of scope",
+    "no product integration"
+  ],
+  "gates": "Phase 1 NO-GO; integration HOLD"
+}
