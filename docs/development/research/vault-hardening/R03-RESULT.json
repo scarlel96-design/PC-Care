@@ -1,0 +1,127 @@
+{
+  "schema": "vault-r03-patch-v1",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "method": "Fetch pinned source blobs via GitHub connector; generate exact-context unified diff; separately parse serialized hunk headers, forward apply and reverse apply in JavaScript. No git apply, compiler or product execution.",
+  "source": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "blob": "d1b989437ee6fe5998528269de5b319c570a722a",
+      "hunks": [
+        {
+          "id": "KDF-01",
+          "oldStart": 32,
+          "newStart": 32,
+          "oldLen": 22,
+          "newLen": 30
+        },
+        {
+          "id": "MEM-01",
+          "oldStart": 100,
+          "newStart": 108,
+          "oldLen": 10,
+          "newLen": 18
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114",
+      "hunks": [
+        {
+          "id": "KDF-02",
+          "oldStart": 2490,
+          "newStart": 2490,
+          "oldLen": 7,
+          "newLen": 7
+        },
+        {
+          "id": "MEM-02",
+          "oldStart": 2550,
+          "newStart": 2550,
+          "oldLen": 20,
+          "newLen": 29
+        },
+        {
+          "id": "MEM-03-KDF-03",
+          "oldStart": 2596,
+          "newStart": 2605,
+          "oldLen": 30,
+          "newLen": 45
+        }
+      ]
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229",
+      "hunks": [
+        {
+          "id": "MEM-04",
+          "oldStart": 96,
+          "newStart": 96,
+          "oldLen": 10,
+          "newLen": 18
+        },
+        {
+          "id": "MEM-05",
+          "oldStart": 141,
+          "newStart": 149,
+          "oldLen": 10,
+          "newLen": 18
+        },
+        {
+          "id": "MEM-06",
+          "oldStart": 186,
+          "newStart": 202,
+          "oldLen": 12,
+          "newLen": 17
+        }
+      ]
+    }
+  ],
+  "proposedNewTest": "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+  "checks": {
+    "pins": true,
+    "exactForward": true,
+    "newTestExact": true,
+    "exactReverse": true,
+    "scope": true,
+    "knownKdfBranches": true,
+    "noProfileCostChange": true,
+    "dpapiUnchanged": true,
+    "legacyNegativePreserved": true,
+    "noChunkChange": true,
+    "testCount": true
+  },
+  "patchHunks": 9,
+  "proposedXunitCases": 16,
+  "csharp": "NOT RUN",
+  "referenceKdf": {
+    "command": "python3 - (hashlib.pbkdf2_hmac and argon2.low_level.hash_secret_raw; synthetic input PC-Care-R03-synthetic-only, salt bytes 0..31, 32-byte result)",
+    "environment": "Python 3.13.5, argon2-cffi 25.1.0",
+    "exit": 0,
+    "outputs": [
+      {
+        "algorithm": "PBKDF2-SHA512",
+        "iterations": 310000,
+        "hex": "3f0c6ce4566b5f254a175635ec88558c6f7dca2f4601a081361f3aca447e715e"
+      },
+      {
+        "algorithm": "PBKDF2-SHA512",
+        "iterations": 600000,
+        "hex": "ea308bfc830f028f9722e7366e687e9987604f73222e29125dbd519371ca7f1d"
+      },
+      {
+        "algorithm": "Argon2id",
+        "version": 19,
+        "iterations": 2,
+        "memoryKiB": 65536,
+        "parallelism": 4,
+        "hex": "498135461e19c44e25e9527bb3ded08c377b8b7819a9a69e4d42417ad0479aa9"
+      }
+    ],
+    "scope": "Reference values only; not comparison against C# until harness runs."
+  },
+  "runtime": "NOT RUN",
+  "codexInvocations": 0,
+  "adoption": "HOLD"
+}

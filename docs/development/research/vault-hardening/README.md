@@ -11,3 +11,7 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R02 — ownership and recovery path audit
 [R02 report](R02-AUDIT.md), [evidence](R02-RESULT.json), [handoff](R02-HANDOFF.md), [preflight](R02-PREFLIGHT.md). 7 source pins, 12 static checks, 8 actual Python ownership-model cases, 8 C# cases NOT RUN. R02 PARTIAL; no product or gate change. Next R03 precise caller/fixture review; no Codex.
+
+
+## R03 — actual pinned C# patch candidate
+[Implementation](R03-IMPLEMENTATION.md), [patch](prototypes/r03/PC-Care-R03.patch), [result](R03-RESULT.json), [handoff](R03-HANDOFF.md), [preflight](R03-PREFLIGHT.md). Three source paths and one new test file in unapplied patch; 11 structural checks, 3 independent KDF reference values, 16 C# test cases NOT RUN. R03 PARTIAL/adoption HOLD, no product/gate change. Next R04 active buffered crypto ownership.
