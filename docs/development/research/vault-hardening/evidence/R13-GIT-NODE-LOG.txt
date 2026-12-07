@@ -1,0 +1,22 @@
+Node exact module: forward=3 reverse=3
+wrong-offset: rejected hunk position mismatch src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+wrong-path: rejected unexpected or duplicate path src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+changed-context: rejected preimage mismatch src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+duplicate: rejected unexpected or duplicate path src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+crlf: rejected patch must be LF terminated
+negative=5/5
+node exit=0
+git apply --check exit=0
+git apply exit=0
+cmp Git vs Node exit=0
+Patched blob: 038b3c4f49ddd2bb0dae3be78e41f6e4faec2efe
+5ff59dfff234fe268269872876c2feb8c6734dc7980520a574c6bb2c8aa35183  src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs
+5ff59dfff234fe268269872876c2feb8c6734dc7980520a574c6bb2c8aa35183  expected.cs
+git apply --reverse --check exit=0
+git apply --reverse exit=0
+cmp original exit=0
+Restored blob: 11e028f6e1b7469d68de3cc92f0f8167e8a23229
+error: patch failed: src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs:97
+error: src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs: patch does not apply
+mutated-context git apply --check exit=1
+mutated file unchanged: PASS

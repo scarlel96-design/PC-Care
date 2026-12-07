@@ -1,0 +1,76 @@
+{
+  "base": "2645766a3ba678fcf3b2e8bdbdea717393a648fe",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "refs": [
+    {
+      "ref": "main",
+      "actual": "d9d54f5ffd59ada439960e8e112bc65b053413ea",
+      "expected": "d9d54f5ffd59ada439960e8e112bc65b053413ea"
+    },
+    {
+      "ref": "codex/pccare-wo30-product-qualification",
+      "actual": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+      "expected": "c9b84397f0dee2a3dc5f68888a7fa93304913aed"
+    },
+    {
+      "ref": "chatgpt/pccare-wo30-qa-hardened",
+      "actual": "e61db33834770e42940f39ccb6c1714944925c0c",
+      "expected": "e61db33834770e42940f39ccb6c1714944925c0c"
+    },
+    {
+      "ref": "docs/gpt-vault-hardening-r08-20261207",
+      "actual": "9de112a8050dd65b2298f76ff8f45c69da232bba",
+      "expected": "9de112a8050dd65b2298f76ff8f45c69da232bba"
+    },
+    {
+      "ref": "docs/gpt-vault-hardening-r12-20261207",
+      "actual": "2645766a3ba678fcf3b2e8bdbdea717393a648fe",
+      "expected": "2645766a3ba678fcf3b2e8bdbdea717393a648fe"
+    },
+    {
+      "ref": "docs/grok-vault-g01-20261207",
+      "actual": "45b5a4d5b73e1349b733ad60b4bf31ed172b343c",
+      "expected": "45b5a4d5b73e1349b733ad60b4bf31ed172b343c"
+    }
+  ],
+  "scope": "One exact pinned source file, three of 50 R08 hunks, fresh local temporary Git repository; not full checkout",
+  "environment": {
+    "git": "2.47.3",
+    "node": "v22.16.0",
+    "dotnet": "not found",
+    "network": "raw.githubusercontent.com DNS failed"
+  },
+  "pins": {
+    "productSource": "11e028f6e1b7469d68de3cc92f0f8167e8a23229",
+    "sourceSHA256": "7e21f65de3c5fd18f0c924d114ef88b08dc93ec535d04c79058ddea5237e290e",
+    "r08Patch": "28d9be10fbca884e27aea5c8767fac548805ec30",
+    "extractedSection": "e649ec7176bd3d4a242a60e3e5a53491ecdae676",
+    "sectionSHA256": "27e1acac86a20b6f3a508eb2bc6e549f71bd694bbe4bf3a889aecf52c503e477",
+    "r11Module": "469eba967071ca52fa44332b10881b0bbc981d8a",
+    "patchedBlob": "038b3c4f49ddd2bb0dae3be78e41f6e4faec2efe",
+    "patchedSHA256": "5ff59dfff234fe268269872876c2feb8c6734dc7980520a574c6bb2c8aa35183"
+  },
+  "actual": {
+    "node": {
+      "exit": 0,
+      "forward": 3,
+      "reverse": 3,
+      "negative": 5
+    },
+    "gitApplyCheck": 0,
+    "gitApply": 0,
+    "compareNodeGit": 0,
+    "gitReverseCheck": 0,
+    "gitReverse": 0,
+    "compareOriginal": 0,
+    "negativeContext": 1,
+    "mutatedUnchanged": true
+  },
+  "notRun": [
+    "full R08 git apply",
+    "full R11 CLI",
+    "36 C# definitions",
+    "Windows qualification"
+  ],
+  "gate": "Phase 1 NO-GO; integration HOLD"
+}

@@ -47,3 +47,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R12 — session lifetime review
 [Review](R12-REVIEW.md), [results](R12-RESULT.json), [model](prototypes/r12/session-lifetime-model.mjs), [handoff](R12-HANDOFF.md). 28/28 targeted model PASS; 16807 sequences, 19607 transitions, zero invariant violations in bounded synthetic scope. No product patch; runtime NOT RUN; G02 separate; HOLD.
+
+## R13 — actual Git/Node section verification
+[Review](R13-REVIEW.md), [results](R13-RESULT.json), [log](evidence/R13-GIT-NODE-LOG.txt). Exact broker source and R11 module pins; R08 extracted section 3/50 hunks actual git apply/check/reverse PASS, Node 3+3 hunks and 5 negative PASS; postimage/original byte match. Full patch/CLI/C#/Windows NOT RUN; HOLD.
