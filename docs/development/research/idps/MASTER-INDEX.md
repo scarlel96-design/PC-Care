@@ -71,3 +71,5 @@
 - [R05B PRE-FLIGHT](evidence/R05B-PREFLIGHT-20261207.md), [보고서](evidence/R05B-REPORT-20261207.md), [적용 범위](planning/R05B-APPLICABILITY.md), [증거 oracle](planning/R05B-EVIDENCE-ORACLE.md), [개발 인계](planning/R05B-HANDOFF.md): 198 ID 분류, 합성 46/46, W0–W6 제안; R05 PARTIAL.
 
 - [R05C PRE-FLIGHT](evidence/R05C-PREFLIGHT-20261207.md), [최종 통합 연구 보고서](integrated-research/FINAL-RESEARCH-REPORT-20261207.md), [최종 자체 감사](evidence/R05C-SELF-AUDIT-20261207.md): 19 산출물/17 감사/20 보고 항목, 11/11 구조 검사, 사전 설계 문서 종결·연구 PARTIAL. 다음 [W0 인계](planning/R05B-HANDOFF.md), 승인 대기.
+
+- [W0 PRE-FLIGHT](evidence/W0-PREFLIGHT-20261207.md), [W0 기준선 및 게이트](evidence/W0-READINESS-20261207.md), [owner 승인 양식](planning/W0-OWNER-ACCEPTANCE.md): W0 PARTIAL / W1 BLOCKED; 실제 환경 및 승인 필요.

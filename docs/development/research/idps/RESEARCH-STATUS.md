@@ -74,3 +74,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-07 — R05C 사전 설계 종결
 [최종 통합 연구 보고서](integrated-research/FINAL-RESEARCH-REPORT-20261207.md), [자체 감사](evidence/R05C-SELF-AUDIT-20261207.md), [착수](evidence/R05C-PREFLIGHT-20261207.md). 19 산출물 범주/17 감사/20 보고 항목 연결, 실제 구조 11/11; 원본 IDPS 95 blob 불변, 기존 색인·상태만 변경된 기준 대조. 31/67/198 정확 ID 대조, 46 기록 재확인(재실행 아님). 사전 설계 문서 범위 COMPLETE, 통합 연구 및 R02–05 PARTIAL, ISSUE-01–10 open, 채택/통합 HOLD, Phase 1 NO-GO. W0 별도 승인·환경/owner·라이선스·기준선 준비가 다음 단계. 추가 조사 반복 금지, 필요 격차만 검토. 실제 198 NOT RUN, 기존 COD-WO30-B 유지.
+
+## 2026-12-07 — IDPS-W0 개발 준비
+[W0 기준선 및 게이트](evidence/W0-READINESS-20261207.md), [owner 승인 양식](planning/W0-OWNER-ACCEPTANCE.md), [착수](evidence/W0-PREFLIGHT-20261207.md). Live 제품/QA/main 및 열린 PR 26개, 3 비절단 tree, 제품/QA blob 차이 82개, 소스 pin 5/5, AV3 선언 12/12, 구조 7/7 확인. W0 PARTIAL, W1 BLOCKED: owner/라이선스/격리 Windows/복구/실측/승인 미확정. 실제 198 NOT RUN. 기존 COD-WO30-B와 NO-GO/HOLD 유지. 다음 실제 승인 및 환경 증거 확보; 무조건 추가 문서 연구 반복 금지.
