@@ -1,0 +1,109 @@
+{
+  "schema": "vault-r02-v1",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "sourcePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "blob": "d1b989437ee6fe5998528269de5b319c570a722a"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Phase2.cs",
+      "blob": "80157f38fe4f3a07bc4b13382cae9c263ea34b34"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.Transactions.cs",
+      "blob": "62dec0e479b069e53016088d439268f6a0c560b4"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "blob": "f9be60518f97f155c433a492f1a05c9927146346"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabRecoverySlots.cs",
+      "blob": "1b56b4bdfb1c5b63704dcb6b982a406d83dd6ebe"
+    }
+  ],
+  "staticAssertions": {
+    "pins": true,
+    "dpapiCurrentUser": true,
+    "recoveryDpapi": true,
+    "recoveryJson": true,
+    "reissue": true,
+    "legacyWrite": true,
+    "v6Preserves": true,
+    "v6ReissueDenied": true,
+    "brokerPartial": true,
+    "legacyLayered": true,
+    "noDirectChunkCallInService": true,
+    "lockSerialized": true
+  },
+  "model": {
+    "command": "python /tmp/pccare_r02_check.py",
+    "environment": "Linux container, Python 3.13.5",
+    "sha256": "0bb5e98fabbeb02b00d4cd86e58253448dd7db0b948a18e11e0c31da5b96f92d",
+    "exit": 0,
+    "cases": [
+      {
+        "id": "copy-success",
+        "pass": true
+      },
+      {
+        "id": "copy-error",
+        "pass": true
+      },
+      {
+        "id": "copy-cancel",
+        "pass": true
+      },
+      {
+        "id": "transfer-success",
+        "pass": true
+      },
+      {
+        "id": "transfer-error",
+        "pass": true
+      },
+      {
+        "id": "transfer-cancel",
+        "pass": true
+      },
+      {
+        "id": "transfer-null",
+        "pass": true
+      },
+      {
+        "id": "transfer-alias",
+        "pass": true
+      }
+    ],
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "scope": "Observed Python bytearray references only, no cryptographic operation or physical memory proof."
+  },
+  "csharp": {
+    "cases": [
+      "copy-success",
+      "copy-error",
+      "copy-cancel",
+      "transfer-success",
+      "transfer-error",
+      "transfer-cancel",
+      "transfer-null",
+      "transfer-alias"
+    ],
+    "status": "NOT RUN",
+    "reason": "dotnet/csc/mcs not found in container; no installation"
+  },
+  "productTests": "NOT RUN",
+  "windows": "NOT RUN",
+  "codexInvocations": 0
+}
