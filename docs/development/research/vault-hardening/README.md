@@ -53,3 +53,6 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R14 — C# session lifetime coordination candidate
 [Implementation](R14-IMPLEMENTATION.md), [evidence](R14-RESULT.json), [source and test project](prototypes/r14/). 12 structural checks PASS; 26 C# definitions NOT RUN. Standalone candidate, no actual key erasure or product adoption; HOLD.
+
+## R15 — owned key buffer candidate and executed reference
+[Implementation](R15-IMPLEMENTATION.md), [evidence](R15-RESULT.json), [qualification handoff](R15-HANDOFF.md), [source](prototypes/r15/). Private 128-byte owner over exact R14 gate; 24 C# test definitions NOT RUN. Actual independent Python 20 PASS (64 thread iterations inside one case), AESGCM 5 PASS, nine broken reference variants detected. Ten local source/evidence blobs match remote creation. No product patch, adoption HOLD.

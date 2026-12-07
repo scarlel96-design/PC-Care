@@ -1,0 +1,65 @@
+[
+  {
+    "name": "premature_wipe",
+    "test": "test_09_reentrant_close",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_09_reentrant_close (mutated.Tests.test_09_reentrant_close) ... FAIL\n\n======================================================================\nFAIL: test_09_reentrant_close (mutated.Tests.test_09_reentrant_close)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 199, in test_09_reentrant_close\n    self.assertEqual(o.use(11, callback), \"CompletedAfterCloseRequest\")\n                     ~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 90, in use\n    callback(*views)\n    ~~~~~~~~^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 195, in callback\n    self.assertEqual(o.close(), \"Closing\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Locked' != 'Closing'\n- Locked\n+ Closing\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "skip_zero",
+    "test": "test_06_dispose",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_06_dispose (mutated.Tests.test_06_dispose) ... FAIL\n\n======================================================================\nFAIL: test_06_dispose (mutated.Tests.test_06_dispose)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 170, in test_06_dispose\n    self.wiped(o, old, \"Disposed\")\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 117, in wiped\n    self.assertEqual(old, bytearray(128))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: bytearray(b'\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01[465 chars]x04') != bytearray(b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00[465 chars]x00')\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "ignore_idle_stamp",
+    "test": "test_13_stale_activity",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_13_stale_activity (mutated.Tests.test_13_stale_activity) ... FAIL\n\n======================================================================\nFAIL: test_13_stale_activity (mutated.Tests.test_13_stale_activity)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 234, in test_13_stale_activity\n    self.assertFalse(o.idle(stamp, 100, 5))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "allow_nested_use",
+    "test": "test_08_reentry",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_08_reentry (mutated.Tests.test_08_reentry) ... FAIL\n\n======================================================================\nFAIL: test_08_reentry (mutated.Tests.test_08_reentry)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 187, in test_08_reentry\n    self.assertEqual(o.use(11, lambda *p: self.assertEqual(o.use(12, noop), \"Rejected\")), \"Completed\")\n                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 90, in use\n    callback(*views)\n    ~~~~~~~~^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 187, in <lambda>\n    self.assertEqual(o.use(11, lambda *p: self.assertEqual(o.use(12, noop), \"Rejected\")), \"Completed\")\n                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Completed' != 'Rejected'\n- Completed\n+ Rejected\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "wrong_key_slice",
+    "test": "test_01_copy_and_fields",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_01_copy_and_fields (mutated.Tests.test_01_copy_and_fields) ... FAIL\n\n======================================================================\nFAIL: test_01_copy_and_fields (mutated.Tests.test_01_copy_and_fields)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 131, in test_01_copy_and_fields\n    self.assertEqual(o.use(11, check), \"Completed\")\n                     ~~~~~^^^^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 90, in use\n    callback(*views)\n    ~~~~~~~~^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 129, in check\n    self.assertEqual([p[0] for p in parts], [1, 2, 3, 4])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [1, 1, 1, 1] != [1, 2, 3, 4]\n\nFirst differing element 1:\n1\n2\n\n- [1, 1, 1, 1]\n?     ^  ^  ^\n\n+ [1, 2, 3, 4]\n?     ^  ^  ^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "allow_mutable_view",
+    "test": "test_17_readonly_views_and_hash",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_17_readonly_views_and_hash (mutated.Tests.test_17_readonly_views_and_hash) ... FAIL\n\n======================================================================\nFAIL: test_17_readonly_views_and_hash (mutated.Tests.test_17_readonly_views_and_hash)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 273, in test_17_readonly_views_and_hash\n    self.assertEqual(o.use(11, callback), \"Completed\")\n                     ~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 90, in use\n    callback(*views)\n    ~~~~~~~~^^^^^^^^\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 269, in callback\n    with self.assertRaises(TypeError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: TypeError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "forget_release",
+    "test": "test_11_exception_releases",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_11_exception_releases (mutated.Tests.test_11_exception_releases) ... FAIL\n\n======================================================================\nFAIL: test_11_exception_releases (mutated.Tests.test_11_exception_releases)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 214, in test_11_exception_releases\n    self.assertEqual(o.use(12, noop), \"Completed\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Rejected' != 'Completed'\n- Rejected\n+ Completed\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "hide_close_result",
+    "test": "test_10_reentrant_dispose",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_10_reentrant_dispose (mutated.Tests.test_10_reentrant_dispose) ... FAIL\n\n======================================================================\nFAIL: test_10_reentrant_dispose (mutated.Tests.test_10_reentrant_dispose)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 205, in test_10_reentrant_dispose\n    self.assertEqual(o.use(11, lambda *p: self.assertEqual(o.close(True), \"Closing\")), \"CompletedAfterCloseRequest\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Completed' != 'CompletedAfterCloseRequest'\n- Completed\n+ CompletedAfterCloseRequest\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "name": "permit_stale_clock",
+    "test": "test_16_bad_clock_and_interval",
+    "exit": 1,
+    "detected": true,
+    "stderr": "test_16_bad_clock_and_interval (mutated.Tests.test_16_bad_clock_and_interval) ... FAIL\n\n======================================================================\nFAIL: test_16_bad_clock_and_interval (mutated.Tests.test_16_bad_clock_and_interval)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/pccare-r15-mutation-i6nr2kv9/mutated.py\", line 259, in test_16_bad_clock_and_interval\n    self.assertFalse(o.touch(9))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  }
+]
