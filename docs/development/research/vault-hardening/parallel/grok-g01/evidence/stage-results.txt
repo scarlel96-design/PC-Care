@@ -1,0 +1,25 @@
+Recorded run of harness/run-g01.ps1. Exit 1 on 03-recovery-lock-before is the expected unpatched defect: GenerateAndWrap returned without IOException while consume.lock was held. It is not a harness crash. Every later stage exited 0.
+
+python-pbkdf2 PASS exit 0
+01-kdf KdfCompatibilityTests PASS 10/10 exit 0
+02-recovery-compat RecoveryCompatibilityTests PASS 3/3 exit 0
+03-recovery-lock-before RecoveryLockTests FAIL 0/1 exit 1
+  Assert.ThrowsAny() Failure: No exception was thrown. Expected: System.IO.IOException
+  RecoveryLockTests.cs:26 on unpatched File.WriteAllText
+r03-check PASS exit 0
+r03-apply PASS exit 0
+04-argon131 PASS exit 0
+05-kdf-after-r03 KdfCompatibilityTests PASS 10/10 exit 0
+06-r03 R03ReviewTests + VaultHardeningR03Tests PASS 26/26 exit 0
+recovery-check PASS exit 0
+recovery-apply PASS exit 0
+07-recovery-lock-after RecoveryLockTests PASS 1/1 exit 0
+08-recovery-fault RecoveryFaultTests PASS 6/6 exit 0
+09-recovery-compat-after RecoveryCompatibilityTests PASS 3/3 exit 0
+
+Argon2id 1.3.1 vectors from 04-argon131.txt:
+pbkdf2-sha512 310000 3f0c6ce4566b5f254a175635ec88558c6f7dca2f4601a081361f3aca447e715e
+pbkdf2-sha512 600000 ea308bfc830f028f9722e7366e687e9987604f73222e29125dbd519371ca7f1d
+argon2id-balanced-app 498135461e19c44e25e9527bb3ded08c377b8b7819a9a69e4d42417ad0479aa9
+labfast-floor-equal True
+raw-8mib-differs True

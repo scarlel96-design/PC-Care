@@ -1,0 +1,12 @@
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/VaultKdfParameters.cs b/src/SmartPerformanceDoctor.App/Services/Security/VaultKdfParameters.cs
+--- a/src/SmartPerformanceDoctor.App/Services/Security/VaultKdfParameters.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/VaultKdfParameters.cs
+@@ -52,7 +52,7 @@
+         MemoryKb switch
+         {
+             <= 70_000 => "Balanced",
+-            >= 200_000 => "Extreme",
++            > DefaultArgon2MemoryKb => "Extreme",
+             _ => "Strong"
+         };
+ }
