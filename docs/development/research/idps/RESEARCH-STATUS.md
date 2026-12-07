@@ -71,3 +71,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-07 — R05B
 [R05B 검수](evidence/R05B-REPORT-20261207.md), [사례 적용 범위](planning/R05B-APPLICABILITY.md), [합성 증거 oracle](planning/R05B-EVIDENCE-ORACLE.md), [인계](planning/R05B-HANDOFF.md). 198 ID 단일 범위 분류 {"O":67,"N":54,"E":64,"X":13}, 구조 6/6, 합성 판단 46/46 기대값 일치(제품 시험 아님). W0–W6 인계 제안, 승인/환경/성능 허용치 미확정. 실제 198 NOT RUN, R05/R04/R03/R02 PARTIAL, NO-GO/HOLD. 다음 R05C 최종 통합 연구 보고 및 자체 감사.
+
+## 2026-12-07 — R05C 사전 설계 종결
+[최종 통합 연구 보고서](integrated-research/FINAL-RESEARCH-REPORT-20261207.md), [자체 감사](evidence/R05C-SELF-AUDIT-20261207.md), [착수](evidence/R05C-PREFLIGHT-20261207.md). 19 산출물 범주/17 감사/20 보고 항목 연결, 실제 구조 11/11; 원본 IDPS 95 blob 불변, 기존 색인·상태만 변경된 기준 대조. 31/67/198 정확 ID 대조, 46 기록 재확인(재실행 아님). 사전 설계 문서 범위 COMPLETE, 통합 연구 및 R02–05 PARTIAL, ISSUE-01–10 open, 채택/통합 HOLD, Phase 1 NO-GO. W0 별도 승인·환경/owner·라이선스·기준선 준비가 다음 단계. 추가 조사 반복 금지, 필요 격차만 검토. 실제 198 NOT RUN, 기존 COD-WO30-B 유지.

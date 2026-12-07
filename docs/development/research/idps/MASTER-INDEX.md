@@ -69,3 +69,5 @@
 - [R05A PRE-FLIGHT](evidence/R05A-PREFLIGHT-20261207.md), [검증 계약](evidence/R05A-REPORT-20261207.md), [198개 사례 매핑](evidence/R05A-CASE-MAP-20261207.md): V01–15 연결 및 실증 환경·증거 기준; R05 PARTIAL, NOT RUN.
 
 - [R05B PRE-FLIGHT](evidence/R05B-PREFLIGHT-20261207.md), [보고서](evidence/R05B-REPORT-20261207.md), [적용 범위](planning/R05B-APPLICABILITY.md), [증거 oracle](planning/R05B-EVIDENCE-ORACLE.md), [개발 인계](planning/R05B-HANDOFF.md): 198 ID 분류, 합성 46/46, W0–W6 제안; R05 PARTIAL.
+
+- [R05C PRE-FLIGHT](evidence/R05C-PREFLIGHT-20261207.md), [최종 통합 연구 보고서](integrated-research/FINAL-RESEARCH-REPORT-20261207.md), [최종 자체 감사](evidence/R05C-SELF-AUDIT-20261207.md): 19 산출물/17 감사/20 보고 항목, 11/11 구조 검사, 사전 설계 문서 종결·연구 PARTIAL. 다음 [W0 인계](planning/R05B-HANDOFF.md), 승인 대기.
