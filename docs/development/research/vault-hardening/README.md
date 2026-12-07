@@ -27,3 +27,7 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R06 — legacy metadata and envelope ownership
 [Report](R06-IMPLEMENTATION.md), [patch](prototypes/r06/PC-Care-R06.patch), [results](R06-RESULT.json), [handoff](R06-HANDOFF.md). 9 source hunks, 3 C# definitions NOT RUN, 13 structural and 11 model checks, R03–R06 combination verified in text. PARTIAL/HOLD; Grok scope reserved; next integration preparation and remaining bounded ownership.
+
+
+## R07 — consolidated low-complexity candidate
+[Report](R07-IMPLEMENTATION.md), [combined patch](prototypes/r07/PC-Care-R03-R07-combined.patch), [results](R07-RESULT.json), [handoff](R07-HANDOFF.md). 16 structural checks; 36 combined C# definitions NOT RUN, separate R02 8. Migration compatibility risk recorded, product unchanged. PARTIAL/HOLD; stop overlapping uncompiled patch growth.

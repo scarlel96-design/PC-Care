@@ -1,0 +1,117 @@
+{
+  "schema": "vault-r07-v1",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "source": {
+    "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+    "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114"
+  },
+  "edits": [
+    "CREATE-ACQUIRE",
+    "CREATE-TRANSFER",
+    "CREATE-CLEANUP",
+    "PASSWORD-ACQUIRE",
+    "PASSWORD-TRANSFER",
+    "PASSWORD-CLEANUP",
+    "MIGRATION-PROOF",
+    "RECOVERY-HINT",
+    "AUDIT-DECODE",
+    "AUDIT-REWRAP",
+    "AUDIT-APPEND",
+    "AUDIT-HASH-HELPER"
+  ],
+  "structural": {
+    "pin": true,
+    "forward": true,
+    "reverse": true,
+    "testExact": true,
+    "scope": true,
+    "cumulativeReverse": true,
+    "combinedForward": true,
+    "combinedReverse": true,
+    "combinedScope": true,
+    "createTransfer": true,
+    "passwordTransfer": true,
+    "migrationProofOnly": true,
+    "auditHelper": true,
+    "dependentHelpers": true,
+    "testCount": true,
+    "terminalNewlines": true
+  },
+  "cumulative": {
+    "paths": [
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR06Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR07Tests.cs"
+    ],
+    "pins": [
+      {
+        "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+        "blob": "c57c8c707068c2ff5a7367e67a0b5753301a6114"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+        "blob": "d1b989437ee6fe5998528269de5b319c570a722a"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+        "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+        "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf"
+      },
+      {
+        "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+        "blob": "f9be60518f97f155c433a492f1a05c9927146346"
+      }
+    ],
+    "priorPatchBlobs": [
+      {
+        "stage": "R03",
+        "blob": "21e8c9a1b352740e7e483d190d5694368de8f094"
+      },
+      {
+        "stage": "R04",
+        "blob": "bb93dd6f8a343eb4207692bf26c580aba5c45f83"
+      },
+      {
+        "stage": "R05",
+        "blob": "2355562ae7bac7552c1a63dce2e1d40b912a8e5a"
+      },
+      {
+        "stage": "R06",
+        "blob": "847e730dcb0148bf34560336bfe3afa0ba8ba232"
+      }
+    ],
+    "method": "JS custom unified hunk parser; chain replay/reverse, LCS unified diff, consolidated replay/reverse. No actual git apply or compiler.",
+    "combinedLines": 1679,
+    "combinedSourceFiles": 5,
+    "combinedNewTests": 5,
+    "originalNoTerminalNewline": [
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs"
+    ]
+  },
+  "csharp": {
+    "newDefinitions": 2,
+    "combinedDefinitions": 36,
+    "standaloneR02Definitions": 8,
+    "status": "NOT RUN"
+  },
+  "environment": {
+    "git": "2.47.3",
+    "dotnet": "not found",
+    "csc": "not found",
+    "mcs": "not found"
+  },
+  "gitApply": "NOT RUN (connector source not materialized in local Git worktree)",
+  "codex": 0,
+  "grok": "not observed at preflight",
+  "adoption": "HOLD"
+}
