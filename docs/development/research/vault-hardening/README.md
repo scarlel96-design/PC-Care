@@ -23,3 +23,7 @@ No runtime defect exploitation, runtime qualification, new dependency, source or
 
 ## R05 — service-layer ownership implementation
 [Report](R05-IMPLEMENTATION.md), [patch](prototypes/r05/PC-Care-R05.patch), [results](R05-RESULT.json), [handoff](R05-HANDOFF.md). 4 source hunks, 5 C# cases NOT RUN, 14 structural checks, 17 synthetic model checks. Cumulative R03/R04/R05 exact-text combination and reversal verified. Grok G01 not yet observed; no product/gate change. R05 PARTIAL/HOLD.
+
+
+## R06 — legacy metadata and envelope ownership
+[Report](R06-IMPLEMENTATION.md), [patch](prototypes/r06/PC-Care-R06.patch), [results](R06-RESULT.json), [handoff](R06-HANDOFF.md). 9 source hunks, 3 C# definitions NOT RUN, 13 structural and 11 model checks, R03–R06 combination verified in text. PARTIAL/HOLD; Grok scope reserved; next integration preparation and remaining bounded ownership.
