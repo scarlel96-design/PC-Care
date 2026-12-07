@@ -59,3 +59,6 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-06 — R03C
 [R03C 감사](evidence/R03C-REPORT-20261206.md), [착수 기록](evidence/R03C-PREFLIGHT-20261206.md). 업데이트 서명·생산/시험 신뢰 분리·저널·동일 볼륨·원복·기존 네이티브 권한 경계 확인. 31/31 요구 추적 구조 확인, {"PARTIAL":12,"GAP":6,"PROPOSED":9,"UNTESTED":4} (적격성 아님). 정적 소스 패턴 12/12 일치. 적격성 20개 NOT RUN, 누적 198. R03A–C 선택 범위 완료, R03/R02 PARTIAL, ISSUE-04/05/07 미해결, 채택 HOLD. 다음 R04A 원본 양 연구/실제 소스 근거 교차 검토 및 후보 veto 정합성. WO30/AV3/출시 상태 유지.
+
+## 2026-12-07 — R04A
+[R04A 교차 대조](evidence/R04A-REPORT-20261207.md), [착수 기록](evidence/R04A-PREFLIGHT-20261207.md). 원본 6 blob 일치, CV-01–12 대조, 222개 정확 URL 중 13개 양 연구 중복, 67개 TECH ID 및 100점 배점 구조 확인. 채택 veto 5분류 유지, 신규 총점 미부여. R04 PARTIAL, ISSUE-04/05/06/07 미해결, 198 적격성 사례 NOT RUN. 다음 R04B 기능별 후보 압축·공통 평가표. WO30/AV3/Phase 1 NO-GO/통합 HOLD 유지.

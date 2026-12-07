@@ -61,3 +61,5 @@
 - [R03B PRE-FLIGHT](evidence/R03B-PREFLIGHT-20261206.md) 및 [R03B 진단·데이터·실행 경계 감사](evidence/R03B-REPORT-20261206.md): 선택 소스 패턴 10/10, 18개 적격성 사례 미실행, R03 PARTIAL.
 
 - [R03C PRE-FLIGHT](evidence/R03C-PREFLIGHT-20261206.md) 및 [R03C 업데이트·정책·원복 경계 감사](evidence/R03C-REPORT-20261206.md): 31개 요구 추적, 12개 정적 조건 일치, 20개 적격성 사례 미실행, R03 PARTIAL.
+
+- [R04A PRE-FLIGHT](evidence/R04A-PREFLIGHT-20261207.md) 및 [R04A 교차 검증·veto](evidence/R04A-REPORT-20261207.md): CV 12개 대조, 6 blob 일치, 222 URL/13 중복, 100점 배점 구조 확인; R04 PARTIAL, 신규 총점 미부여.
