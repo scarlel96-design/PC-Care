@@ -1,0 +1,343 @@
+diff --git a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+--- a/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
++++ b/src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs
+@@ -636,7 +636,15 @@
+         {
+             return Fail($"파일을 읽지 못했습니다 · {sourcePath}: {ex.Message}");
+         }
+-        ReportProgress(progress, SecureVaultProgressPhase.Adding, 35, "금고에 보관", "파일을 암호화해 금고에 저장하고 있습니다.", label, totalCount: 1);
++        try
++        {
++            ReportProgress(progress, SecureVaultProgressPhase.Adding, 35, "금고에 보관", "파일을 암호화해 금고에 저장하고 있습니다.", label, totalCount: 1);
++        }
++        catch
++        {
++            SecureVaultCrypto.Zero(bytes);
++            throw;
++        }
+         var result = AddPayload(
+             label,
+             bytes,
+@@ -1787,70 +1795,89 @@
+         bool persistManifest = true,
+         bool writeAudit = true)
+     {
+-        // PRODUCT STABLE: layered AEAD shards under data/ (v3). Chunked objects/ is SecurityLab only.
+-        var entryId = Guid.NewGuid().ToString("N");
+-        var shardName = $"shard_{DateTimeOffset.Now:yyyyMMddHHmmssfff}_{entryId[..8]}.blob";
+-        var shardPath = Path.Combine(SecureVaultPaths.DataDirectory, shardName);
+-        var contentHash = SecureVaultCrypto.HashSha256Hex(plaintext);
+-        var originalSize = plaintext.LongLength;
+-
+-        var dek = SecureVaultCrypto.GenerateKey();
+-        var shardDekKey = SecureVaultCrypto.DeriveShardKey(_vaultKey!, entryId, "spd-shard-dek");
+-        var shardMacKey = SecureVaultCrypto.DeriveShardKey(_vaultKey!, entryId, "spd-shard-mac");
+-        var padded = SecureVaultCrypto.PadWithRandom(plaintext);
+-        SecureVaultCrypto.Zero(plaintext);
+-
+-        var manifestEntry = new SecureVaultManifestEntry
+-        {
+-            EntryId = entryId,
+-            EntryKind = kind switch
+-            {
+-                SecureVaultEntryKind.FolderMember => "folderMember",
+-                SecureVaultEntryKind.FolderRoot => "folderRoot",
+-                _ => "file"
+-            },
+-            BundleId = bundleId,
+-            ShardName = shardName,
+-            ContentSha256 = contentHash,
+-            OriginalSize = originalSize,
+-            AddedAt = DateTimeOffset.Now.ToString("o"),
+-            IsFolderBundle = bundleId is not null,
+-            IsSealedAtOrigin = sealOrigin,
+-            BlobFormat = SecureVaultCrypto.BlobFormatLayered
+-        };
+-
+-        PopulateEncryptedFields(manifestEntry, nameof(manifestEntry.EncryptedLabel), label);
+-        if (!string.IsNullOrWhiteSpace(relativePath))
+-        {
+-            manifestEntry.RelativePath = EncryptString(relativePath);
+-        }
+-
+-        if (!string.IsNullOrWhiteSpace(originalPath))
+-        {
+-            PopulateEncryptedPath(manifestEntry, originalPath);
+-        }
+-
+-        var aad = BuildAssociatedData(manifestEntry);
+-        var inner = SecureVaultCrypto.Encrypt(dek, padded, aad);
+-        SecureVaultCrypto.Zero(padded);
+-        var wrappedDek = SecureVaultCrypto.Encrypt(_vaultKey!, dek);
+-        var wrappedShardDek = SecureVaultCrypto.Encrypt(shardDekKey, dek);
+-        SecureVaultCrypto.Zero(dek);
+-        SecureVaultCrypto.Zero(shardDekKey);
+-
+-        manifestEntry.DekWrapped = Convert.ToBase64String(wrappedDek.Ciphertext);
+-        manifestEntry.DekNonce = Convert.ToBase64String(wrappedDek.Nonce);
+-        manifestEntry.DekTag = Convert.ToBase64String(wrappedDek.Tag);
+-        manifestEntry.DekShardWrapped = Convert.ToBase64String(wrappedShardDek.Ciphertext);
+-        manifestEntry.DekShardNonce = Convert.ToBase64String(wrappedShardDek.Nonce);
+-        manifestEntry.DekShardTag = Convert.ToBase64String(wrappedShardDek.Tag);
+-        manifestEntry.ShardMac = Convert.ToHexString(
+-            SecureVaultCrypto.ComputeShardMac(shardMacKey, inner.Nonce, inner.Tag, inner.Ciphertext)).ToLowerInvariant();
+-        SecureVaultCrypto.Zero(shardMacKey);
+-
+-        var shardBytes = SecureVaultCrypto.WriteLayeredShardBlob(
+-            SecureVaultCrypto.DeriveShardKey(_vaultKey!, entryId, "spd-shard-mac"),
+-            inner);
++        string shardName;
++        string shardPath;
++        SecureVaultManifestEntry manifestEntry;
++        byte[] shardBytes;
++        byte[]? dek = null;
++        byte[]? shardDekKey = null;
++        byte[]? shardMacKey = null;
++        byte[]? padded = null;
++        try
++        {
++            // PRODUCT STABLE: layered AEAD shards under data/ (v3). Chunked objects/ is SecurityLab only.
++            var entryId = Guid.NewGuid().ToString("N");
++            shardName = $"shard_{DateTimeOffset.Now:yyyyMMddHHmmssfff}_{entryId[..8]}.blob";
++            shardPath = Path.Combine(SecureVaultPaths.DataDirectory, shardName);
++            var contentHash = SecureVaultCrypto.HashSha256Hex(plaintext);
++            var originalSize = plaintext.LongLength;
++
++            dek = SecureVaultCrypto.GenerateKey();
++            shardDekKey = SecureVaultCrypto.DeriveShardKey(_vaultKey!, entryId, "spd-shard-dek");
++            shardMacKey = SecureVaultCrypto.DeriveShardKey(_vaultKey!, entryId, "spd-shard-mac");
++            padded = SecureVaultCrypto.PadWithRandom(plaintext);
++            SecureVaultCrypto.Zero(plaintext);
++            plaintext = Array.Empty<byte>();
++
++            manifestEntry = new SecureVaultManifestEntry
++            {
++                EntryId = entryId,
++                EntryKind = kind switch
++                {
++                    SecureVaultEntryKind.FolderMember => "folderMember",
++                    SecureVaultEntryKind.FolderRoot => "folderRoot",
++                    _ => "file"
++                },
++                BundleId = bundleId,
++                ShardName = shardName,
++                ContentSha256 = contentHash,
++                OriginalSize = originalSize,
++                AddedAt = DateTimeOffset.Now.ToString("o"),
++                IsFolderBundle = bundleId is not null,
++                IsSealedAtOrigin = sealOrigin,
++                BlobFormat = SecureVaultCrypto.BlobFormatLayered
++            };
++
++            PopulateEncryptedFields(manifestEntry, nameof(manifestEntry.EncryptedLabel), label);
++            if (!string.IsNullOrWhiteSpace(relativePath))
++            {
++                manifestEntry.RelativePath = EncryptString(relativePath);
++            }
++
++            if (!string.IsNullOrWhiteSpace(originalPath))
++            {
++                PopulateEncryptedPath(manifestEntry, originalPath);
++            }
++
++            var aad = BuildAssociatedData(manifestEntry);
++            var inner = SecureVaultCrypto.Encrypt(dek, padded, aad);
++            SecureVaultCrypto.Zero(padded);
++            padded = null;
++            var wrappedDek = SecureVaultCrypto.Encrypt(_vaultKey!, dek);
++            var wrappedShardDek = SecureVaultCrypto.Encrypt(shardDekKey, dek);
++            SecureVaultCrypto.Zero(dek);
++            dek = null;
++            SecureVaultCrypto.Zero(shardDekKey);
++            shardDekKey = null;
++
++            manifestEntry.DekWrapped = Convert.ToBase64String(wrappedDek.Ciphertext);
++            manifestEntry.DekNonce = Convert.ToBase64String(wrappedDek.Nonce);
++            manifestEntry.DekTag = Convert.ToBase64String(wrappedDek.Tag);
++            manifestEntry.DekShardWrapped = Convert.ToBase64String(wrappedShardDek.Ciphertext);
++            manifestEntry.DekShardNonce = Convert.ToBase64String(wrappedShardDek.Nonce);
++            manifestEntry.DekShardTag = Convert.ToBase64String(wrappedShardDek.Tag);
++            manifestEntry.ShardMac = Convert.ToHexString(
++                SecureVaultCrypto.ComputeShardMac(shardMacKey, inner.Nonce, inner.Tag, inner.Ciphertext)).ToLowerInvariant();
++            shardBytes = SecureVaultCrypto.WriteLayeredShardBlob(shardMacKey, inner);
++        }
++        finally
++        {
++            SecureVaultCrypto.Zero(plaintext);
++            SecureVaultCrypto.Zero(padded);
++            SecureVaultCrypto.Zero(dek);
++            SecureVaultCrypto.Zero(shardDekKey);
++            SecureVaultCrypto.Zero(shardMacKey);
++        }
+         File.WriteAllBytes(shardPath, shardBytes);
+         WriteRedundantShardCopy(shardBytes, shardName);
+ 
+diff --git a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs
+--- a/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs
++++ b/src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs
+@@ -724,23 +724,30 @@
+             CryptographicOperations.ZeroMemory(vmk);
+             return FailOp("금고가 다른 세션에서 사용 중이거나 파일 경계를 확인하지 못했습니다.");
+         }
+-        // S-class: keys enter via CryptoBroker; session mirrors for existing helpers
+-        var vmkCopy = (byte[])vmk.Clone();
+-        try
+-        {
+-            _broker.Unseal(vmkCopy, header.VaultId, writeAllowed);
+-        }
+-        catch
+-        {
+-            CryptographicOperations.ZeroMemory(vmk);
+-            Lock();
+-            throw;
+-        }
+-
+-        _vmk = (byte[])vmk.Clone(); // keep session VMK for password-change rewrap
+-        CryptographicOperations.ZeroMemory(vmk);
+-        _metaKey = _broker.BorrowMetaKeyCopy();
+-        _wrapKey = _broker.BorrowWrapKeyCopy();
++        // S-class: keys enter via CryptoBroker; session mirrors for existing helpers
++        byte[]? vmkCopy = null;
++        try
++        {
++            vmkCopy = (byte[])vmk.Clone();
++            _broker.Unseal(vmkCopy, header.VaultId, writeAllowed);
++            FaultObserver?.Invoke("SessionBrokerUnsealed");
++            _vmk = (byte[])vmk.Clone(); // keep session VMK for password-change rewrap
++            FaultObserver?.Invoke("SessionVmkCopied");
++            _metaKey = _broker.BorrowMetaKeyCopy();
++            FaultObserver?.Invoke("SessionMetaKeyCopied");
++            _wrapKey = _broker.BorrowWrapKeyCopy();
++            FaultObserver?.Invoke("SessionWrapKeyCopied");
++        }
++        catch
++        {
++            Lock();
++            throw;
++        }
++        finally
++        {
++            if (vmkCopy is not null) CryptographicOperations.ZeroMemory(vmkCopy);
++            CryptographicOperations.ZeroMemory(vmk);
++        }
+         _header = header;
+         _writeAllowed = writeAllowed;
+         try
+@@ -1278,10 +1285,18 @@
+ 
+     private static byte[] UnwrapKey(byte[] wrappingKey, Wrapped wrapped, byte[] aad)
+     {
+-        var plain = new byte[wrapped.Cipher.Length];
+-        using var gcm = new AesGcm(wrappingKey, LabVaultCrypto.TagSize);
+-        gcm.Decrypt(wrapped.Nonce, wrapped.Cipher, wrapped.Tag, plain, aad);
+-        return plain;
++        var plain = new byte[wrapped.Cipher.Length];
++        try
++        {
++            using var gcm = new AesGcm(wrappingKey, LabVaultCrypto.TagSize);
++            gcm.Decrypt(wrapped.Nonce, wrapped.Cipher, wrapped.Tag, plain, aad);
++            return plain;
++        }
++        catch
++        {
++            CryptographicOperations.ZeroMemory(plain);
++            throw;
++        }
+     }
+ 
+     private static byte[] Hkdf(byte[] ikm, string info)
+diff --git a/tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs
+@@ -0,0 +1,90 @@
++using System.Security.Cryptography;
++using SmartPerformanceDoctor.App.Models.Security;
++using SmartPerformanceDoctor.App.Services.Security;
++using SmartPerformanceDoctor.SecurityLab.ProductBridge;
++using SmartPerformanceDoctor.SecurityLab.VaultV4;
++using Xunit;
++
++namespace SmartPerformanceDoctor.Tests;
++
++[Collection("VaultEnvironment")]
++public sealed class VaultHardeningR05Tests : IDisposable
++{
++    private readonly string root = Path.Combine(Path.GetTempPath(), "vault-r05-" + Guid.NewGuid().ToString("N"));
++    private const string Password = "Synthetic-Vault-R05!";
++    public VaultHardeningR05Tests() => Directory.CreateDirectory(root);
++    public void Dispose()
++    {
++        ProductFeatureFlags.ResetForTests();
++        Environment.SetEnvironmentVariable("SPD_TEST_VAULT_ROOT", null);
++        Directory.Delete(root, true);
++    }
++
++    [Theory]
++    [InlineData("SessionBrokerUnsealed")]
++    [InlineData("SessionVmkCopied")]
++    [InlineData("SessionMetaKeyCopied")]
++    [InlineData("SessionWrapKeyCopied")]
++    public void Partial_session_is_sealed_and_lease_released(string stage)
++    {
++        var vaultPath = Path.Combine(root, "lab");
++        using var first = new LabVaultService(vaultPath);
++        Assert.True(first.Create(Password, LabKdfProfile.LabFast).Success);
++        Assert.True(first.Unlock(Password).Success);
++        Assert.True(first.ImportBytes("seed.bin", "seed.bin", new byte[] { 1, 2, 3 }).Success);
++        first.Lock();
++        var reached = false;
++        first.FaultObserver = step =>
++        {
++            if (step != stage) return;
++            reached = true;
++            throw new InvalidOperationException("synthetic-session-fault");
++        };
++        Assert.Throws<InvalidOperationException>(() => first.Unlock(Password));
++        Assert.True(reached);
++        Assert.False(first.IsUnlocked);
++        Assert.False(first.IsWriteAllowed);
++        Assert.True(first.CryptoBrokerSealed);
++        first.FaultObserver = null;
++        using var second = new LabVaultService(vaultPath);
++        Assert.True(second.Unlock(Password).Success);
++        var item = Assert.Single(second.List());
++        var output = Path.Combine(root, "export");
++        Assert.True(second.ExportEntry(item.EntryId, output, true).Success);
++        Assert.Equal(new byte[] { 1, 2, 3 }, File.ReadAllBytes(Path.Combine(output, "seed.bin")));
++    }
++
++    private sealed class FailAddingProgress : IProgress<SecureVaultProgressReport>
++    {
++        public bool Reached { get; private set; }
++        public void Report(SecureVaultProgressReport value)
++        {
++            if (value.Phase != SecureVaultProgressPhase.Adding) return;
++            Reached = true;
++            throw new InvalidOperationException("synthetic-progress-fault");
++        }
++    }
++
++    [Fact]
++    public async Task Progress_failure_does_not_publish_and_import_can_retry()
++    {
++        ProductFeatureFlags.ResetForTests();
++        Environment.SetEnvironmentVariable("SPD_TEST_VAULT_ROOT", Path.Combine(root, "legacy"));
++        using var vault = new SecureVaultService();
++        Assert.True(vault.CreateVault(Password).Success);
++        var source = Path.Combine(root, "source.bin");
++        var bytes = new byte[] { 5, 6, 7 };
++        File.WriteAllBytes(source, bytes);
++        var fault = new FailAddingProgress();
++        await Assert.ThrowsAsync<InvalidOperationException>(() => vault.AddFileAsync(source, progress: fault));
++        Assert.True(fault.Reached);
++        Assert.Empty(vault.Entries);
++        Assert.Equal(bytes, File.ReadAllBytes(source));
++        Assert.True((await vault.AddFileAsync(source)).Success);
++        var output = Path.Combine(root, "out");
++        Directory.CreateDirectory(output);
++        Assert.True((await vault.ExportEntryAsync(Assert.Single(vault.Entries).EntryId, output)).Success);
++        Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(output, "source.bin")));
++        Assert.Equal(bytes, File.ReadAllBytes(source));
++    }
++}

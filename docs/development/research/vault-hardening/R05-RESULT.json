@@ -1,0 +1,174 @@
+{
+  "schema": "vault-r05-v1",
+  "product": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "pins": {
+    "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs": "c57c8c707068c2ff5a7367e67a0b5753301a6114",
+    "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs": "f9be60518f97f155c433a492f1a05c9927146346"
+  },
+  "extraCumulativePins": [
+    {
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "blob": "d1b989437ee6fe5998528269de5b319c570a722a"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "blob": "11e028f6e1b7469d68de3cc92f0f8167e8a23229"
+    },
+    {
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "blob": "44551834f48e6cd65103cdc38c54029c24ab2dbf"
+    }
+  ],
+  "hunks": [
+    {
+      "id": "IMPORT-PROGRESS",
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "oldStart": 636,
+      "newStart": 636,
+      "oldCount": 7,
+      "newCount": 15
+    },
+    {
+      "id": "IMPORT-OWNERSHIP",
+      "path": "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "oldStart": 1787,
+      "newStart": 1795,
+      "oldCount": 70,
+      "newCount": 89
+    },
+    {
+      "id": "SESSION-OWNERSHIP",
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "oldStart": 724,
+      "newStart": 724,
+      "oldCount": 23,
+      "newCount": 30
+    },
+    {
+      "id": "UNWRAP-FAILURE",
+      "path": "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "oldStart": 1278,
+      "newStart": 1285,
+      "oldCount": 10,
+      "newCount": 18
+    }
+  ],
+  "newTestPath": "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs",
+  "structural": {
+    "sourcePins": true,
+    "forwardExact": true,
+    "reverseExact": true,
+    "newTestExact": true,
+    "scope": true,
+    "publicationUnchanged": true,
+    "oneMacDerivation": true,
+    "progressCleanup": true,
+    "sessionCleanup": true,
+    "sessionExistingLock": true,
+    "unchangedExport": true,
+    "cumulativeReverse": true,
+    "cumulativeOrder": true,
+    "testCount": true
+  },
+  "cumulative": {
+    "priorPatches": [
+      "R03",
+      "R04"
+    ],
+    "scope": "Custom JS hunk parser against exact GitHub text; forward/reverse and alternate order. No git apply or C# compilation.",
+    "targetPaths": [
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultService.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultService.cs",
+      "src/SmartPerformanceDoctor.App/Services/Security/SecureVaultCrypto.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabCryptoBroker.cs",
+      "src/SmartPerformanceDoctor.SecurityLab/src/VaultV4/LabVaultCrypto.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR03Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR04Tests.cs",
+      "tests/SmartPerformanceDoctor.Tests/VaultHardeningR05Tests.cs"
+    ]
+  },
+  "model": {
+    "scope": "JS synthetic byte-array ownership fault model, not C# or cryptography; no filesystem writes",
+    "cases": [
+      {
+        "id": "import-start",
+        "pass": true
+      },
+      {
+        "id": "import-dek",
+        "pass": true
+      },
+      {
+        "id": "import-shardDek",
+        "pass": true
+      },
+      {
+        "id": "import-shardMac",
+        "pass": true
+      },
+      {
+        "id": "import-padded",
+        "pass": true
+      },
+      {
+        "id": "import-metadata",
+        "pass": true
+      },
+      {
+        "id": "import-inner",
+        "pass": true
+      },
+      {
+        "id": "import-wrap",
+        "pass": true
+      },
+      {
+        "id": "import-mac",
+        "pass": true
+      },
+      {
+        "id": "import-serialized",
+        "pass": true
+      },
+      {
+        "id": "import-success",
+        "pass": true
+      },
+      {
+        "id": "session-clone",
+        "pass": true
+      },
+      {
+        "id": "session-broker",
+        "pass": true
+      },
+      {
+        "id": "session-vmk",
+        "pass": true
+      },
+      {
+        "id": "session-meta",
+        "pass": true
+      },
+      {
+        "id": "session-wrap",
+        "pass": true
+      },
+      {
+        "id": "session-success",
+        "pass": true
+      }
+    ],
+    "pass": 17,
+    "fail": 0
+  },
+  "csharp": {
+    "definitions": 5,
+    "status": "NOT RUN",
+    "reason": "No verified compiler or C# execution in this task"
+  },
+  "gitApply": "NOT RUN",
+  "codex": 0,
+  "grok": "No G01 submission observed at preflight",
+  "adoption": "HOLD"
+}
