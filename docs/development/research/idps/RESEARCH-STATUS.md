@@ -80,3 +80,10 @@ R02L 자체 재검토: 초기 합성 판단 함수에 누락/잘못된 형식의
 
 ## 2026-12-07 — W0 구현 범위 보완
 [소스 범위 검수](evidence/W0-SCOPE-REVIEW-20261207.md), [W1 최초 5개 신규 파일 제안](planning/W1-SCOPE-PROPOSAL.md), [착수](evidence/W0-SCOPE-PREFLIGHT-20261207.md). 8/8 pin, 11/11 정적 검사; ETW 관리자·유한 수명·unknown loss, VM 복원 증거 한계 확인. 5개 신규 경로 제품/QA에 없음. W0 PARTIAL/W1 BLOCKED, 실제 198 NOT RUN. 다음 owner 권리·소유권 승인 및 실제 격리 Windows 증거; 새 근거 없이 준비 문서 반복 금지. 기존 COD-WO30-B/NO-GO/HOLD 유지.
+
+## 2026-12-07 — IDPS-W0 Windows 개발 환경 검증
+
+[실행 보고서](evidence/W0-ENVIRONMENT-REPORT-20261207.md)와 [실행 증거](evidence/W0-ENVIRONMENT-RESULT-20261207.json)를 참조한다.
+W0 PARTIAL, W1 BLOCKED, Phase 1 NO-GO. 제품 기준 체크아웃과 NuGet 의존성을 확인했다.
+격리 게스트, 체크포인트 복원, 소유자 승인, 제품 성능 기준과 독립 검토는 미충족이다.
+198개 IDPS 실환경 사례는 NOT RUN이다. 기존 COD-WO30-B 담당과 순서를 유지한다.

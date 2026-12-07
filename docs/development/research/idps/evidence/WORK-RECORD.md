@@ -5,3 +5,8 @@
 목표: 원본 확보 범위 보존, 독립 TECH 문서, 요구/ADR/RISK/ISSUE/EVID/TEST/SRC 색인, 변경 범위·민감정보 검사. Python UTF-8 파일 읽기 및 hashlib.sha256/Git blob SHA-1 대조, GitHub create_blob 2건 일치. 정규식 점검: 실제 key 형식·private-key header·email (알려진 패턴만). 원문 외부 자료 재배포 금지. 코드/CI/OS/의존성/제품 게이트 변경 없음. Codex 사용 없음. 실제 Windows 시험 0. 제출 결과 및 원격 대조는 후속 불변 검증 기록에서 확인한다. 최종 PARTIAL: ISSUE-01~10. [증거](EVIDENCE-INDEX.md).
 
 게시 후 실제 검증: [REMOTE-VERIFICATION](REMOTE-VERIFICATION.md).
+
+## IDPS-W0-ENV — 2026-12-07 KST
+
+[착수 기록](W0-ENVIRONMENT-PREFLIGHT-20261207.md) 및 [실행 보고서](W0-ENVIRONMENT-REPORT-20261207.md).
+Codex는 자동 검증을 수행했다. 운영자 지정, 라이선스 선택, 파일 소유권 승인 및 W1 착수는 하지 않았다.

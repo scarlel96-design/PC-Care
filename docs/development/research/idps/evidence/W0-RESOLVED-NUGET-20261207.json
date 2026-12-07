@@ -1,0 +1,584 @@
+{
+  "advisoryCheck": {
+    "command": "dotnet package list --project SmartPerformanceDoctor.sln --no-restore --vulnerable --include-transitive --format json",
+    "exit": 0,
+    "findings": [],
+    "problems": 0,
+    "projects": 18,
+    "rawJsonSha256": "4a9fdff242dc9827d44e621714d13f14221940bbfb0fa09e96a3e427bd1ed279",
+    "sdk": "10.0.404"
+  },
+  "coverage": "NuGet restore only; does not cover non-NuGet inputs, notices, redistribution authority, or assembly publisher trust.",
+  "inventoryMethod": "Read NuGet package entries from restored tracked C# project assets files. Filter out paths outside the source tree.",
+  "inventorySdk": "10.0.402",
+  "packageCoordinateCount": 119,
+  "packages": {
+    "Konscious.Security.Cryptography.Argon2/1.3.0": "/pNPlNmjx7r7CGvw0WqO8Rk5vHHyUuzAWhB/PRKLZ2cmhQXoM6TYUooJcuES9zE9D+6yTOl+4LmFV2nKtgDyFg==",
+    "Konscious.Security.Cryptography.Argon2/1.3.1": "T+OAGwzYYXftahpOxO7J4xA5K6urxwGnWQf3M+Jpi+76Azv/0T3M5SuN+h7/QvXuiqNw3ZEZ5QqVLI5ygDAylw==",
+    "Konscious.Security.Cryptography.Blake2/1.1.0": "enWOzNAlBjFcKoiBNVVLsa1ZzOciExznu+sUURE8dx322GI1LzrBxzEuZqjeOoK9oo9RubLtg96/7Y4JtUk9zA==",
+    "Konscious.Security.Cryptography.Blake2/1.1.1": "odwOyzj/J/lHJZNwFWJGU/LRecBShupAJ2S8TQqZfhUe9niHzu/voBYK5wuVKsvSpzbfupKQYZguVyIk1sgOkQ==",
+    "Microsoft.CodeCoverage/17.12.0": "4svMznBd5JM21JIG2xZKGNanAHNXplxf/kQDFfLHXQ3OnpJkayRK/TjacFjA+EYmoyuNXHo/sOETEfcYtAzIrA==",
+    "Microsoft.CodeCoverage/18.8.1": "Eclse/ZZjr4lmWzZFNN9h/OluhKL+SK/QbUyKUewgX139aGeyMEO/DkMPwuFs2MixvanTnz6891rF8UHDg+W4Q==",
+    "Microsoft.Data.Sqlite.Core/10.0.10": "TPCs0ldm7AWqcKmp6f/Xr+14sat7hx4rHfRlS4RgCURBH2thEWbAKEyX7cCWr63zVJVOJIJZTg2cBiUXa8ys6g==",
+    "Microsoft.Data.Sqlite/10.0.10": "58JwZ39lCvRXHfV5O6RQfbHEDu8ZsXI7weRoVRR4jrGRxxkS+qyeuGrN2xD+9VYEICApYr0iTSL6PuU+DdsvPg==",
+    "Microsoft.Diagnostics.NETCore.Client/0.2.510501": "juoqJYMDs+lRrrZyOkXXMImJHneCF23cuvO4waFRd2Ds7j+ZuGIPbJm0Y/zz34BdeaGiiwGWraMUlln05W1PCQ==",
+    "Microsoft.Diagnostics.Tracing.TraceEvent/3.2.8": "QDtQEOaAB/btecYg/RS0sFscAFttqfbqqzt5+R0M3x2ePYff5qcK3meIyGsxT64cWcaDlK4i54EoTF745ehkRA==",
+    "Microsoft.Extensions.Configuration.Abstractions/10.0.10": "5Vnd2I75DmZCVEjSynIdJ/0EGafgnLQwgR3t2C2/fkjx/nRG+cLwxLLdInoHeCEpkD5K4Ov/g9ZCRYrl4TRsaA==",
+    "Microsoft.Extensions.Configuration.Binder/10.0.10": "GqmN2o1CkJvk7uWp+p4CwBYW0w/zfoEbvsiFDbO2G8l1Uz+mrDAbAcZiXhU2lufKPby1cjAUdd5GTWpebYOkOA==",
+    "Microsoft.Extensions.Configuration.CommandLine/10.0.10": "33cBeR2HRbzHUTtmcmLdNOApneNGcymwwL4arHuotgVK9Frba8kcDTrvVTj7cSCmF1R9OiSbZH0KxNOwab3HUg==",
+    "Microsoft.Extensions.Configuration.EnvironmentVariables/10.0.10": "KRfFSSCV58vEdU7mPED/YMzeovIWF5P0g8s9K8n9HEfy0/WzMq37SrPdXdFN5/dFT/rPMHpF7AvpoXHckbcBFg==",
+    "Microsoft.Extensions.Configuration.FileExtensions/10.0.10": "ZOhZYwvbXGTgGVRwswIirofEMVHuWdxjdh0JeUZXwaF9cgcjXdz/t0ELtgaevw7ezTyv47yPNCgGreWtLkn3IQ==",
+    "Microsoft.Extensions.Configuration.Json/10.0.10": "uvJ6sHwjgrkMEJOgiC76G0mcZGXerwyyWkwX34EOjCbxKG6TCtfAoqDKAMsCvEBf9HxjlGQEgqsSMOGCmGBf+A==",
+    "Microsoft.Extensions.Configuration.UserSecrets/10.0.10": "1s1sKFTk/Foam64JY6+m/diH8drL3Wx6V3gtSd5v1IEZtszZYyc1pW8uRnMblzpNiR0l0t8gGk7tXj3xHzFgdg==",
+    "Microsoft.Extensions.Configuration/10.0.10": "plJWK2zpWuuyxI8F8s2scx6Je7N1Ajjs6HvYUGKwRnDMWIVIz9FHwAkiT7ASgrvAOd10T0FPVlh9BzAJJME+jg==",
+    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.10": "z/2xXlFw2aLGjHyEm6E0tQ+In6VfzQzTrtArbQ2c0TQE16ZbyDCMGPvaUT9I0s8rgy9sRWlU2P9waW37qV04qA==",
+    "Microsoft.Extensions.DependencyInjection.Abstractions/6.0.0": "xlzi2IYREJH3/m6+lUrQlujzX8wDitm4QGnUu6kUXTQAWPuZY8i+ticFJbzfqaetLA6KR/rO6Ew/HuYD+bxifg==",
+    "Microsoft.Extensions.DependencyInjection/10.0.10": "ANyvsgkNBRvcJh2XLgn8veGmajf+8m0AbKK+HPWdRL1yraSNVVSmQhFntLtdz/C795jxqqup+k05cs/3jZQPOA==",
+    "Microsoft.Extensions.DependencyInjection/6.0.0": "k6PWQMuoBDGGHOQTtyois2u4AwyVcIwL2LaSLlTZQm2CYcJ1pxbt6jfAnpWmzENA/wfrYRI/X9DTLoUkE4AsLw==",
+    "Microsoft.Extensions.Diagnostics.Abstractions/10.0.10": "9uWiKpeOVac355STyChWR/pliFX/5CeLqChW9kKsaxyDH4EUTZxMkT4Jwp/J/peLm0GBFmSX5c0WCse3yCnq1Q==",
+    "Microsoft.Extensions.Diagnostics/10.0.10": "Kr/e7lUf4+N8tacbqJ2Ctwe/HarKdAc9ZkgKVVqvtJDBKbez+T/KnUwu82KSlnBp/SrpBcxc7u7xkE2oUZT/5Q==",
+    "Microsoft.Extensions.FileProviders.Abstractions/10.0.10": "c5zqFCY9DiIpMovLd7/d/CTiEtrMOuQ639dhv3PABtKQIKNQikSHwQt8+N679uii9q+B55lgK28Uv64FOwEu8w==",
+    "Microsoft.Extensions.FileProviders.Physical/10.0.10": "jhJAyo38kSrH3ARvWUk0h8itogVnQu2DCZuPo+s0Z+tXes0ugTxMPaHYzap85785eHQmPFqD9TYERqBbtGxn/w==",
+    "Microsoft.Extensions.FileSystemGlobbing/10.0.10": "jSOCVxEwCd4Aq925kJVz1kSO1EpX2OHYKL04qVREXkDU7Ce3pVDdHPYm+fEy8y/th2kJf/DAstRHpJAqoNWP8w==",
+    "Microsoft.Extensions.Hosting.Abstractions/10.0.10": "5LugpYGHk+mkn0a8IZgcyfBca8PCTAU9RQFoMrTdtOOidq88M2SI5f3px6ugnzgxC+eTkvYYJi8pzlUnG5xdAQ==",
+    "Microsoft.Extensions.Hosting.WindowsServices/10.0.10": "qY7XhE2ljtqCwDKexJf3uG4E7r0teE/DU0eEUDbFqGN2HAIz0WK7P3u4RnnnqOy/3Jz5vdTfTuDMFsrwxrcmeg==",
+    "Microsoft.Extensions.Hosting/10.0.10": "tL9FkfV64GPUDSPvwrgyw42LVzsnVAnyrqJEuZVJbODgrQ3eL63zmzEcVWoCHzfgqUhWggzbgAyUCnz/zfI3Pg==",
+    "Microsoft.Extensions.Logging.Abstractions/10.0.10": "zkFxGYUvdxAvIKTyXHrmW+Sux53D4SezD9dMyZ6hrwwzPQJNuwCRy1f5W7AvYTqacEGhWF2XderRQG1OvbV8og==",
+    "Microsoft.Extensions.Logging.Abstractions/6.0.0": "/HggWBbTwy8TgebGSX5DBZ24ndhzi93sHUBDvP1IxbZD7FDokYzdAr6+vbWGjw2XAfR2EJ1sfKUotpjHnFWPxA==",
+    "Microsoft.Extensions.Logging.Configuration/10.0.10": "cLrqxkuEfcilZ8SjK+9KAnpLk9lOoMPaOokF+wRUYie+iUEcdX4/p/+gJkt0BYgWLthjpBUCkVTBI6Kxg0nsOw==",
+    "Microsoft.Extensions.Logging.Console/10.0.10": "VIlNzPwPS0GeQVSmCqqo36ugryX3LpE9ul6gEkks5VLET3weH/XMLeWmclwfoGn4Nxi2mwVibB+OZBVJ9tDqvg==",
+    "Microsoft.Extensions.Logging.Debug/10.0.10": "8+TZBnV5fgBXoVNJ5ROSErUwYogk4hOgV7c2HWK1u5cqKGmiUTUn7+KqZ35iQu8e/B7Ykccyz5OTjdXcidNZ9g==",
+    "Microsoft.Extensions.Logging.EventLog/10.0.10": "0RE4951AzQ+YD4gVrvbq0BhdsiBgSDo44yM7+QBZ2mrmMJeNjY+teCIYfUjqDPVYnKs0HR6SkkhgrX1YgXZq3Q==",
+    "Microsoft.Extensions.Logging.EventSource/10.0.10": "85SAPwXhJtdBInzN2k7SChiFiBGh3KOWay5AfoY+GREF6P7oZA98+ST2p7Z9384iLKYjkZSKIZ/FqIO5aojtNw==",
+    "Microsoft.Extensions.Logging/10.0.10": "Tf6z5HsL0VDYRTfvsoNrTGHGheCwkTsZBA2FFh5ATJUbkAwug+FFNISJK2gjpUNemlAOoWllAK52HOWCjto3EQ==",
+    "Microsoft.Extensions.Logging/6.0.0": "eIbyj40QDg1NDz0HBW0S5f3wrLVnKWnDJ/JtZ+yJDFnDj90VoPuoPmFkeaXrtu+0cKm5GRAwoDf+dBWXK0TUdg==",
+    "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.10": "tnBmu/LwF25ZQK+HBNCu2xrwnkKoB/XEbJyooGGoYxHrhvxbSKi7eOFiJ4AXBy/QU4vtCvCJfoi8k9Ej72qzOQ==",
+    "Microsoft.Extensions.Options/10.0.10": "srnhnk7nE8krBiIXp71LvBmKBtraBONWSRzdjJgRv1Ko9Mp8IVNqv4vIS9hGeVteBig8aQkva9ZG+sC+o5sVcA==",
+    "Microsoft.Extensions.Options/6.0.0": "dzXN0+V1AyjOe2xcJ86Qbo233KHuLEY0njf/P2Kw8SfJU+d45HNS2ctJdnEnrWbM9Ye2eFgaC5Mj9otRMU6IsQ==",
+    "Microsoft.Extensions.Primitives/10.0.10": "5wu/GrYVd8mG2DVUw3vFJzF+O336TyTGg/Kmcgw9bfwYhCoFiV5lR5QeEmKecJyrW4W54nMfD3p3589E8a7czQ==",
+    "Microsoft.Extensions.Primitives/6.0.0": "9+PnzmQFfEFNR9J2aDTfJGGupShHjOuGw4VUv+JB044biSHrnmCIMD+mJHmb2H7YryrfBEXDurxQ47gJZdCKNQ==",
+    "Microsoft.NET.Test.Sdk/17.12.0": "kt/PKBZ91rFCWxVIJZSgVLk+YR+4KxTuHf799ho8WNiK5ZQpJNAEZCAWX86vcKrs+DiYjiibpYKdGZP6+/N17w==",
+    "Microsoft.NET.Test.Sdk/18.8.1": "dknJL3/9Y3t4XuCBqnc0PevPxgLsUMmVhjwup/b1HNovA8zWcj3XsfIf7c6p05363DWcqL7X/YhDL9B+Zymv1w==",
+    "Microsoft.TestPlatform.ObjectModel/17.12.0": "TDqkTKLfQuAaPcEb3pDDWnh7b3SyZF+/W9OZvWFp6eJCIiiYFdSB6taE2I6tWrFw5ywhzOb6sreoGJTI6m3rSQ==",
+    "Microsoft.TestPlatform.ObjectModel/18.8.1": "qLbktNB1+b1XZLNJBTzaWVVJAd6PEzD7cgD406geMb6PcFZhp3EDNa1tctWx1+mtMU6MP/6ozVvFPC9vs2a9rw==",
+    "Microsoft.TestPlatform.TestHost/17.12.0": "MiPEJQNyADfwZ4pJNpQex+t9/jOClBGMiCiVVFuELCMSX2nmNfvUor3uFVxNNCg30uxDP8JDYfPnMXQzsfzYyg==",
+    "Microsoft.TestPlatform.TestHost/18.8.1": "FaQHPDTUOcE+SFTjssNPfrub2lT9Zyon4J2W/KLHt/efLJACb1TCeWXyOgh0D/4Q1e4n+S3E6mOKud+9nLZlEA==",
+    "Microsoft.Web.WebView2/1.0.3719.77": "t+ucyKw5NTwMjsUrDF6R9Lk40lpcKQD1/HgyGFxl49tdA4h9dKlsj6FYGEmDRpFNfnTpENuTypMcdbrlkqBdDA==",
+    "Microsoft.Windows.AI.MachineLearning/2.1.70": "3Ft/INx7j/paN68bttIWGsVCs/DNJEWtjm460Z5vyxIEiWHdtBFRi+bBVlu322+r8oqN1GZtB3QDV9qoY1w7mg==",
+    "Microsoft.Windows.CsWin32/0.3.358": "rc73qnLIcOF7penJCJ7pqAO2uW4fKxIqrBAypNkvnEGDHGoNjNP7+69EPqg3V5jwAytX+o1aAvvZ3dktGw3Rtw==",
+    "Microsoft.Windows.EventTracing.BootPrefetch/1.12.10": "DKUKeSHTKN4Yy0Hzhf3dsIBrVsK7XZBkEkLl6XtXQ0V3RMxbFw5PlaJbL5XQLmaHKhXuqyaNusaNJ/sq8UCJqg==",
+    "Microsoft.Windows.EventTracing.Cpu/1.12.10": "XImupM0xLKA7bgCjSzw7Qb34s/KghTcLiuQV9tEmFQNLkPZJoxIt6B0ojsuixN3LLt1PKkDNUtZQ0nlb03lYGA==",
+    "Microsoft.Windows.EventTracing.Disk/1.12.10": "7iypI2oJ0obrETiwICM5FazmTlns26D+5KAnqcyTjLST0YOvlEBODSHiCIcIhAr0kklvctgr8cYjlRrLDI1pmA==",
+    "Microsoft.Windows.EventTracing.Events/1.12.10": "0jIj9cLuMJdY44zxVDUJT3qRo0Ghu/Gm5sYROoRFX2vbVQpscKxL2zDbEXyXwyJKFWL4EeCgDv0v6d0U0D/S4w==",
+    "Microsoft.Windows.EventTracing.File/1.12.10": "Rl8GRCpnf13YwO5uSozDsPwqa2wRgVfHM2xi/jn79U0YBP6hCTSKyDsyTcEX3Q+yWAKSD6dzRJYcIfkwRXMBJg==",
+    "Microsoft.Windows.EventTracing.Graphics/1.12.10": "3r7R5HfenADaDm+eEXKFNsqyy5ILCgFMmBi/nHQjzwqKfb3wNPpEz6cMJCjtUX+4AwiQ593t6qoSad4S+BuUYw==",
+    "Microsoft.Windows.EventTracing.HyperV/1.12.10": "U3SDFL95HZknvZef2xTyvVJ5S2/47xo8eQjKlrEAdPVYWLDpc+CX78kvxg+Zm13kYvTG6qEFeasoPo+lA1wVWw==",
+    "Microsoft.Windows.EventTracing.Memory/1.12.10": "dww1Ix4AtHnm+vpmzJ7fIBnJCP7dfDbxVN7OKeofn3uW6Jd6PHBNoPzCDlwM/KwX5IpH0OuH1+WKIYeZXCmFgQ==",
+    "Microsoft.Windows.EventTracing.Metadata/1.12.10": "xSWE1HxljjlI4sdC09k2NOXNX6pdwcNx76rDEHuXyfTTrKuTIxpHia7k8lRcenPy8dRz2/eY+ZLK6gcYLwEiIQ==",
+    "Microsoft.Windows.EventTracing.Network/1.12.10": "YY1x20EeTknTU1UEF4hac1A01n+dpvvkF1dGOdHOfi5rkF79c07nHm/lSVBTMGEbWXdbEszV7X3Fl8Z5GfYHbw==",
+    "Microsoft.Windows.EventTracing.Power/1.12.10": "fDeBCUljhgEYZuiSh8Pf68pOoRUcSbzWQZWOp0KL6s38I5b5ytaQ/27Zw5niJ9h1gv+KGuCz0A8lx33BEUGlUw==",
+    "Microsoft.Windows.EventTracing.Processes/1.12.10": "p2vZBrcZSoXDHAuwbx6f18wTrBxfB4sQ1dbov+DadrdM3Me0hGfVgrXtIiJLU6eyhQh9B5nuMLmTwddLSPi0CA==",
+    "Microsoft.Windows.EventTracing.Processing.All/1.12.10": "agwGyKvZbCkCpYdWRj/GycuJLyvUwgpMNuUQv/ZsN/F+Vd31b+t4nxS0q7SHUBbbDfQ4/Py+yHeq/gVDQJqRcA==",
+    "Microsoft.Windows.EventTracing.Processing.Community/1.12.10": "0J3YH2hDDxfPnR8Q4ULodl8yHvk76fQWHzHHipTZQjSMnSB7+KPV/i+qqzjtINeedxXK595RVsVFuwWikGAujQ==",
+    "Microsoft.Windows.EventTracing.Processing.OutputRedirection/1.12.10": "nqzw+jVhY5ezI5099WD4jCqDTqMGmIViePBABqqZOX4P65jquRWkz2CZ4xOnGeA2vprrSYCpxC2LZPJ5PCGhog==",
+    "Microsoft.Windows.EventTracing.Processing.Toolkit/1.11.0": "I3AdOlbTG1E1/VlYPVlaxsuFstln6v3AM7miVXqjKLfl1vPbFnTqyGADD8mGRKIH/0VUYGtvrqeX33dn74P6Ww==",
+    "Microsoft.Windows.EventTracing.Processing/1.12.10": "wXEVCFySPKQLFPJiJWY09lBVNmM+PUTqTCZWLi34FPVrHV61XI1pw91TJzUib25vj7QbagqTAqZsovtRAwNjCg==",
+    "Microsoft.Windows.EventTracing.Regions/1.12.10": "dJXOT9xH3kbBf+Vye08ouEuljBLC9kXZUDVVk2eCGQLfiHKcMtjqWy6QDEH20iYfzQ25UnZfH1VMQxPCErqoNg==",
+    "Microsoft.Windows.EventTracing.Registry/1.12.10": "ZQG7ITJeC+/ue+YWg2/0Jxzhb5tVa3ah7rN9/zTbsiC1n9qHdn9hYJu0WYhEcB6dJRMtH+D7GIb6V9BVtzVBJQ==",
+    "Microsoft.Windows.EventTracing.ScheduledTasks/1.12.10": "8DbP+QawBrT6tsVvrnoRafAN62lDj3wwBEQsTTRY0agDhHwRc1GsPsHZhSxIHnDzz+haO9mOlNMDxm+M6Wug0w==",
+    "Microsoft.Windows.EventTracing.Services/1.12.10": "ySNK8Sj/HSqybL5dXOBdGYv7ZOvZIlS8CuaDhmd56WwAm7ZDPDZlmYYsauZeSQERshVjSHAM9rCpjgF39oZLSw==",
+    "Microsoft.Windows.EventTracing.Syscalls/1.12.10": "ZUWFUAvqiX/CQtCT+PGcg5pQIjiwfypfF6OlBRI438tBigqSK/i0laRa0tz1PUlZh/eirrpkwPiAZrbnfcIunQ==",
+    "Microsoft.Windows.EventTracing.Utc/1.12.10": "k3NnhQD1XSS483n55Iz8szwiE+yqWq/CvI8OQY4MPDS+Iaxcs5iA18lZhfgYPOn5MdwzFmiXK+avAsXV8UY+3A==",
+    "Microsoft.Windows.EventTracing.WindowInFocus/1.12.10": "ORnao3ZPcchTcvlOsRAKzfRE+g6hzSKWO2yHfHOhJ4/yZBiAF9Q6S1pQhKY7D2AuVmgm2H7rBvSacFgQQBXkSQ==",
+    "Microsoft.Windows.SDK.BuildTools.MSIX/1.7.251221100": "f4aIZJ0NUth2403oxrpR+9rxVzZVI6dabqB21u8ncnk8eJAKCs9m77E4iYAnvP1YwrRe4axz3f8+yUcttNSfEA==",
+    "Microsoft.Windows.SDK.BuildTools/10.0.26100.4654": "2mgcOlj/t2RfSyyw+pVESfO+Tk1RkfQzto9Vrq42M1lUQIfQEwbi8QLha9GXWIOj+TFzeHIEJckIoF25mgiM8A==",
+    "Microsoft.Windows.SDK.Win32Docs/0.1.42-alpha": "Z/9po23gUA9aoukirh2ItMU2ZS9++Js9Gdds9fu5yuMojDrmArvY2y+tq9985tR3cxFxpZO1O35Wjfo0khj5HA==",
+    "Microsoft.Windows.SDK.Win32Metadata/71.0.30-preview": "h/FD+SrIlxgr+HD/WrJnLvpTdyWFAX7F0FCMPRxPJFTt4Qz70wGXKEBZvvIDX7om4hP0Tb7O0s1ND3aUvigL8g==",
+    "Microsoft.Windows.WDK.Win32Metadata/0.13.25-experimental": "IM50tb/+UIwBr9FMr6ZKcZjCMW+Axo6NjGqKxgjUfyCY8dRnYUfrJEXxAaXoWtYP4X8EmASmC1Jtwh4XucseZg==",
+    "Microsoft.WindowsAppSDK.AI/2.2.3": "q3VpuZIoqUJfMmd6HWNJKanpSqG4REI0iWyGzcEXl4yU4w1jR06HOoubcPQCToxnlYKEU0SUExghzw5CBExD4A==",
+    "Microsoft.WindowsAppSDK.Base/2.0.4": "QXSy2llX2/Bx9dYWGUEsb10F40q94ZiDnPMzqa2/qRmTG4y9EXxGp6uHITb7c0b4FCa+6KFBlgh6D53M0QEMEg==",
+    "Microsoft.WindowsAppSDK.DWrite/2.1.0": "dgix7NSeo7Z8SZPyrsOqYm/6OUvBveHCiVyorYecmtDYoZW26dJ6/i9yveIxgWvmFpgfKXPeIuQBCvhbetHiYg==",
+    "Microsoft.WindowsAppSDK.Foundation/2.1.0": "Urz1WrsXHYDHYrCPIWZlSTwgXwghEXlS6lY62Hk3vZE0GZ3hyYrMM7a+p6RrXC55GEgrRhOTRqXqcH2ZL/UWRA==",
+    "Microsoft.WindowsAppSDK.InteractiveExperiences/2.0.15": "aQ9uzAIhTaN9zkclrtVg6kylpF+hESU+tC0bHarOCWdBz8ShZ7gt+gKwEmjKiqtPv6sRrRglyLLNVSPfb8KmMQ==",
+    "Microsoft.WindowsAppSDK.ML/2.1.70": "Okbb/lBv2YBDH6bjhrMCQBANsopvZJjdu+ZFNVcx5LafM+dsjEVFBnPkakmA/rwRbuP+N4q/GYoKH60uwH9jRA==",
+    "Microsoft.WindowsAppSDK.Runtime/2.2.0": "6wQYALaneLbZjl0oN4hoS9CB+0Jy5dlFHyw1G9Yg9hPPmZup5bACMdWMUom9ME06/8YOso4T42p3mm6l7cD+Kg==",
+    "Microsoft.WindowsAppSDK.Widgets/2.0.5": "lRz+8+QU65gV8hRzLVE+GRsPKZ42lnzqkmsw96HzQd/DuFYfr4JYpUU7ZZ5YrkV2EfQe4BCmoRKAeZ3WwalMcg==",
+    "Microsoft.WindowsAppSDK.WinUI/2.2.1": "w8KuqJB7IphDRXAGNVuRq+oGeoGycc4ZAraA+OIpsGm/boEKHLkwXmzNDaNrVlnsDpjxQFWE2XVp0hXjlWJqxw==",
+    "Microsoft.WindowsAppSDK/2.2.0": "kUgzkxWkqxUNpUwDU4mnNwlkDwSO8sO1SiUTFXD2YKW+SKTVB4rJjqmOLqMgBQbz4yfs+dLjmpeKXtV4Uf9c/Q==",
+    "Newtonsoft.Json/13.0.1": "ppPFpBcvxdsfUonNcvITKqLl3bqxWbDCZIzDWHzjpdAHRFfZe0Dw9HmA0+za13IdyrgJwpkDTDA9fHaxOrt20A==",
+    "SQLitePCLRaw.bundle_e_sqlite3/3.0.4": "gg8vENKV/o0pWLI0eJxnTA4X9e63rOvzkCDMAOePDGLieNSHPCGUiJ4CQDqDyNqIf6IPVzD4TOjqY5ACygZkkA==",
+    "SQLitePCLRaw.config.e_sqlite3/3.0.4": "W2HMmjAZ1v27fbyzZtONCdC8Ma/tTr5wLAIr4Iq7T4oKrYaI4occJ5TBhSdK4pltwBJLQBG5DcQMz+/w9X4bbg==",
+    "SQLitePCLRaw.core/3.0.4": "cOjxfdjE4zQDvDVDUBfucKGXEaYos4l4l+TVwePJEHp/nl9fkgBz/lIVgfMH5dOyKRmNi6RsptUGtZsvsD7iYQ==",
+    "SQLitePCLRaw.provider.e_sqlite3/3.0.4": "L4uiEKeRSXxppkGE4iSpgBgC5lNvw2zEN/hAaxTecUS1+DhC6UEFhHaakSYYvnFq7x16B7DQcaXgXy0SkhSwnw==",
+    "SourceGear.sqlite3/3.53.3": "PaDT7JwQ00HmXZT1xSGSC0c24A5lVpJYHMrXBuJATdpB2t0nf4Kq9HyPaZhxVW0elPq4XI1s5BLh7qLuObmzFA==",
+    "System.Diagnostics.EventLog/10.0.10": "OvGz3PrzuAI/Sj7LTcXcCe3FClRI1IyRMZjNONcZtFh+Ww7nAtSh4kh08r8KVe/xxkXJPjR0Y1jF7H+N42d4xQ==",
+    "System.Numerics.Tensors/9.0.0": "hyJB4UlpAi19Xr9AXzu2NuagKC4lPfHObNMEAA0HmqFz2rX7wKgzeYzO/jM/eBHDhnUGFFEjk5cOoJaxqg5J4A==",
+    "System.Reflection.TypeExtensions/4.7.0": "VybpaOQQhqE6siHppMktjfGBw1GCwvCqiufqmP8F1nj7fTUNtW35LOEt3UZTEsECfo+ELAl/9o9nJx3U91i7vA==",
+    "System.Security.Cryptography.ProtectedData/10.0.10": "BKt0SQgq2lq3ESE68jkeLwv95ypANrPDtkTOIFGcnhg2aRUeUUBDrQlkVDZctrg1WenVcvn5P5XZnuYI7q6rFQ==",
+    "System.Security.Cryptography.ProtectedData/9.0.0": "CJW+x/F6fmRQ7N6K8paasTw9PDZp4t7G76UjGNlSDgoHPF0h08vTzLYbLZpOLEJSg35d5wy2jCXGo84EN05DpQ==",
+    "System.ServiceProcess.ServiceController/10.0.10": "9tI/EtlMimwJn9EEtbqFrVqGCD98VfVdnW6UekC7/YHO5Ky/LMUfXibBv9+AV8g9u7uim20oHgiOqzaeEWAhqg==",
+    "xunit.abstractions/2.0.3": "pot1I4YOxlWjIb5jmwvvQNbTrZ3lJQ+jUGkGjWE3hEFM0l5gOnBWS+H3qsex68s5cO52g+44vpGzhAt+42vwKg==",
+    "xunit.analyzers/1.16.0": "hptYM7vGr46GUIgZt21YHO4rfuBAQS2eINbFo16CV/Dqq+24Tp+P5gDCACu1AbFfW4Sp/WRfDPSK8fmUUb8s0Q==",
+    "xunit.analyzers/1.18.0": "OtFMHN8yqIcYP9wcVIgJrq01AfTxijjAqVDy/WeQVSyrDC1RzBWeQPztL49DN2syXRah8TYnfvk035s7L95EZQ==",
+    "xunit.assert/2.9.2": "QkNBAQG4pa66cholm28AxijBjrmki98/vsEh4Sx5iplzotvPgpiotcxqJQMRC8d7RV7nIT8ozh97957hDnZwsQ==",
+    "xunit.assert/2.9.3": "/Kq28fCE7MjOV42YLVRAJzRF0WmEqsmflm0cfpMjGtzQ2lR5mYVj1/i0Y8uDAOLczkL3/jArrwehfMD0YogMAA==",
+    "xunit.core/2.9.2": "O6RrNSdmZ0xgEn5kT927PNwog5vxTtKrWMihhhrT0Sg9jQ7iBDciYOwzBgP2krBEk5/GBXI18R1lKvmnxGcb4w==",
+    "xunit.core/2.9.3": "BiAEvqGvyme19wE0wTKdADH+NloYqikiU0mcnmiNyXaF9HyHmE6sr/3DC5vnBkgsWaE6yPyWszKSPSApWdRVeQ==",
+    "xunit.extensibility.core/2.9.2": "Ol+KlBJz1x8BrdnhN2DeOuLrr1I/cTwtHCggL9BvYqFuVd/TUSzxNT5O0NxCIXth30bsKxgMfdqLTcORtM52yQ==",
+    "xunit.extensibility.core/2.9.3": "kf3si0YTn2a8J8eZNb+zFpwfoyvIrQ7ivNk5ZYA5yuYk1bEtMe4DxJ2CF/qsRgmEnDr7MnW1mxylBaHTZ4qErA==",
+    "xunit.extensibility.execution/2.9.2": "rKMpq4GsIUIJibXuZoZ8lYp5EpROlnYaRpwu9Zr0sRZXE7JqJfEEbCsUriZqB+ByXCLFBJyjkTRULMdC+U566g==",
+    "xunit.extensibility.execution/2.9.3": "yMb6vMESlSrE3Wfj7V6cjQ3S4TXdXpRqYeNEI3zsX31uTsGMJjEw6oD5F5u1cHnMptjhEECnmZSsPxB6ChZHDQ==",
+    "xunit.runner.visualstudio/2.8.2": "vm1tbfXhFmjFMUmS4M0J0ASXz3/U5XvXBa6DOQUL3fEz4Vt6YPhv+ESCarx6M6D+9kJkJYZKCNvJMas1+nVfmQ==",
+    "xunit.runner.visualstudio/3.1.5": "tKi7dSTwP4m5m9eXPM2Ime4Kn7xNf4x4zT9sdLO/G4hZVnQCRiMTWoSZqI/pYTVeI27oPPqHBKYI/DjJ9GsYgA==",
+    "xunit/2.9.2": "7LhFS2N9Z6Xgg8aE5lY95cneYivRMfRI8v+4PATa4S64D5Z/Plkg0qa8dTRHSiGRgVZ/CL2gEfJDE5AUhOX+2Q==",
+    "xunit/2.9.3": "TlXQBinK35LpOPKHAqbLY4xlEen9TBafjs0V5KnA4wZsoQLQJiirCR4CbIXvOH8NzkW4YeJKP5P/Bnrodm0h9Q=="
+  },
+  "productSha": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "projectCount": 18,
+  "projects": {
+    "src/SmartPerformanceDoctor.Aegis/SmartPerformanceDoctor.Aegis.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "System.Security.Cryptography.ProtectedData >= 10.0.10"
+        ]
+      },
+      "rawAssetsSha256": "c18ca53bfef79a66f0f5ceca7dcbf95a1c5ecdf16fc9f842f6bd286b03cb2d3e",
+      "targets": {
+        "net10.0-windows": [
+          "System.Security.Cryptography.ProtectedData/10.0.10"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.AegisRecoveryHelper/SmartPerformanceDoctor.AegisRecoveryHelper.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "SmartPerformanceDoctor.Aegis >= 51.0.4",
+          "SmartPerformanceDoctor.Contracts >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "82523d0fe5473444cba7919161b174ac4f8230a39b55c3eab970df032d83ad2f",
+      "targets": {
+        "net10.0-windows": [
+          "System.Security.Cryptography.ProtectedData/10.0.10"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.AegisRecoveryService/SmartPerformanceDoctor.AegisRecoveryService.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "Microsoft.Extensions.Hosting.WindowsServices >= 10.0.10",
+          "SmartPerformanceDoctor.Aegis >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "caeecd16881c1b7cac47730175fd8858a75921778b230af23dc26754d32e4453",
+      "targets": {
+        "net10.0-windows": [
+          "Microsoft.Extensions.Configuration.Abstractions/10.0.10",
+          "Microsoft.Extensions.Configuration.Binder/10.0.10",
+          "Microsoft.Extensions.Configuration.CommandLine/10.0.10",
+          "Microsoft.Extensions.Configuration.EnvironmentVariables/10.0.10",
+          "Microsoft.Extensions.Configuration.FileExtensions/10.0.10",
+          "Microsoft.Extensions.Configuration.Json/10.0.10",
+          "Microsoft.Extensions.Configuration.UserSecrets/10.0.10",
+          "Microsoft.Extensions.Configuration/10.0.10",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.10",
+          "Microsoft.Extensions.DependencyInjection/10.0.10",
+          "Microsoft.Extensions.Diagnostics.Abstractions/10.0.10",
+          "Microsoft.Extensions.Diagnostics/10.0.10",
+          "Microsoft.Extensions.FileProviders.Abstractions/10.0.10",
+          "Microsoft.Extensions.FileProviders.Physical/10.0.10",
+          "Microsoft.Extensions.FileSystemGlobbing/10.0.10",
+          "Microsoft.Extensions.Hosting.Abstractions/10.0.10",
+          "Microsoft.Extensions.Hosting.WindowsServices/10.0.10",
+          "Microsoft.Extensions.Hosting/10.0.10",
+          "Microsoft.Extensions.Logging.Abstractions/10.0.10",
+          "Microsoft.Extensions.Logging.Configuration/10.0.10",
+          "Microsoft.Extensions.Logging.Console/10.0.10",
+          "Microsoft.Extensions.Logging.Debug/10.0.10",
+          "Microsoft.Extensions.Logging.EventLog/10.0.10",
+          "Microsoft.Extensions.Logging.EventSource/10.0.10",
+          "Microsoft.Extensions.Logging/10.0.10",
+          "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.10",
+          "Microsoft.Extensions.Options/10.0.10",
+          "Microsoft.Extensions.Primitives/10.0.10",
+          "System.Diagnostics.EventLog/10.0.10",
+          "System.Security.Cryptography.ProtectedData/10.0.10",
+          "System.ServiceProcess.ServiceController/10.0.10"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.App/SmartPerformanceDoctor.App.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": [
+          "Konscious.Security.Cryptography.Argon2 >= 1.3.1",
+          "Microsoft.WindowsAppSDK >= 2.2.0",
+          "SmartPerformanceDoctor.Aegis >= 51.0.4",
+          "SmartPerformanceDoctor.AstraVault >= 51.0.4",
+          "SmartPerformanceDoctor.Contracts >= 51.0.4",
+          "SmartPerformanceDoctor.Data >= 51.0.4",
+          "SmartPerformanceDoctor.Diagnostics >= 51.0.4",
+          "SmartPerformanceDoctor.SecurityLab >= 51.0.4",
+          "SmartPerformanceDoctor.UpdateEngine >= 51.0.4",
+          "System.ServiceProcess.ServiceController >= 10.0.10"
+        ]
+      },
+      "rawAssetsSha256": "c9c916a95e0f5837d83d870b987ad439bbbcf84964cf9899a746b96895cb093c",
+      "targets": {
+        "net10.0-windows10.0.26100.0": [
+          "Konscious.Security.Cryptography.Argon2/1.3.1",
+          "Konscious.Security.Cryptography.Blake2/1.1.1",
+          "Microsoft.Data.Sqlite.Core/10.0.10",
+          "Microsoft.Data.Sqlite/10.0.10",
+          "Microsoft.Diagnostics.NETCore.Client/0.2.510501",
+          "Microsoft.Diagnostics.Tracing.TraceEvent/3.2.8",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/6.0.0",
+          "Microsoft.Extensions.DependencyInjection/6.0.0",
+          "Microsoft.Extensions.Logging.Abstractions/6.0.0",
+          "Microsoft.Extensions.Logging/6.0.0",
+          "Microsoft.Extensions.Options/6.0.0",
+          "Microsoft.Extensions.Primitives/6.0.0",
+          "Microsoft.Web.WebView2/1.0.3719.77",
+          "Microsoft.Windows.AI.MachineLearning/2.1.70",
+          "Microsoft.Windows.SDK.BuildTools.MSIX/1.7.251221100",
+          "Microsoft.Windows.SDK.BuildTools/10.0.26100.4654",
+          "Microsoft.WindowsAppSDK.AI/2.2.3",
+          "Microsoft.WindowsAppSDK.Base/2.0.4",
+          "Microsoft.WindowsAppSDK.DWrite/2.1.0",
+          "Microsoft.WindowsAppSDK.Foundation/2.1.0",
+          "Microsoft.WindowsAppSDK.InteractiveExperiences/2.0.15",
+          "Microsoft.WindowsAppSDK.ML/2.1.70",
+          "Microsoft.WindowsAppSDK.Runtime/2.2.0",
+          "Microsoft.WindowsAppSDK.Widgets/2.0.5",
+          "Microsoft.WindowsAppSDK.WinUI/2.2.1",
+          "Microsoft.WindowsAppSDK/2.2.0",
+          "SQLitePCLRaw.bundle_e_sqlite3/3.0.4",
+          "SQLitePCLRaw.config.e_sqlite3/3.0.4",
+          "SQLitePCLRaw.core/3.0.4",
+          "SQLitePCLRaw.provider.e_sqlite3/3.0.4",
+          "SourceGear.sqlite3/3.53.3",
+          "System.Numerics.Tensors/9.0.0",
+          "System.Reflection.TypeExtensions/4.7.0",
+          "System.ServiceProcess.ServiceController/10.0.10"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.AstraVault/SmartPerformanceDoctor.AstraVault.csproj": {
+      "direct": {
+        "net10.0": [
+          "Konscious.Security.Cryptography.Argon2 >= 1.3.1"
+        ]
+      },
+      "rawAssetsSha256": "7ed78e6ccedb5c1af6a2b1bf2c248067458580afeef943319365083c47ff7f8a",
+      "targets": {
+        "net10.0": [
+          "Konscious.Security.Cryptography.Argon2/1.3.1",
+          "Konscious.Security.Cryptography.Blake2/1.1.1"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.Contracts/SmartPerformanceDoctor.Contracts.csproj": {
+      "direct": {
+        "net10.0": []
+      },
+      "rawAssetsSha256": "a012fa8b7366fc6fe9bb81d4e25f92087ecfff845e9ee5fc222bc27b150015ba",
+      "targets": {
+        "net10.0": []
+      }
+    },
+    "src/SmartPerformanceDoctor.Data/SmartPerformanceDoctor.Data.csproj": {
+      "direct": {
+        "net10.0": [
+          "Microsoft.Data.Sqlite >= 10.0.10",
+          "SQLitePCLRaw.bundle_e_sqlite3 >= 3.0.4"
+        ]
+      },
+      "rawAssetsSha256": "df51fcc4bb2a08431d467904975c958be554f12e434ee071d8405a623ac11862",
+      "targets": {
+        "net10.0": [
+          "Microsoft.Data.Sqlite.Core/10.0.10",
+          "Microsoft.Data.Sqlite/10.0.10",
+          "SQLitePCLRaw.bundle_e_sqlite3/3.0.4",
+          "SQLitePCLRaw.config.e_sqlite3/3.0.4",
+          "SQLitePCLRaw.core/3.0.4",
+          "SQLitePCLRaw.provider.e_sqlite3/3.0.4",
+          "SourceGear.sqlite3/3.53.3"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.Diagnostics/SmartPerformanceDoctor.Diagnostics.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": [
+          "Microsoft.Diagnostics.Tracing.TraceEvent >= 3.2.8",
+          "Microsoft.Windows.CsWin32 >= 0.3.358"
+        ]
+      },
+      "rawAssetsSha256": "bb411741109d07efe2008b2f2ce8dab24b398cc9a9da48408c8155878e6f2ef9",
+      "targets": {
+        "net10.0-windows10.0.26100.0": [
+          "Microsoft.Diagnostics.NETCore.Client/0.2.510501",
+          "Microsoft.Diagnostics.Tracing.TraceEvent/3.2.8",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/6.0.0",
+          "Microsoft.Extensions.DependencyInjection/6.0.0",
+          "Microsoft.Extensions.Logging.Abstractions/6.0.0",
+          "Microsoft.Extensions.Logging/6.0.0",
+          "Microsoft.Extensions.Options/6.0.0",
+          "Microsoft.Extensions.Primitives/6.0.0",
+          "Microsoft.Windows.CsWin32/0.3.358",
+          "Microsoft.Windows.SDK.Win32Docs/0.1.42-alpha",
+          "Microsoft.Windows.SDK.Win32Metadata/71.0.30-preview",
+          "Microsoft.Windows.WDK.Win32Metadata/0.13.25-experimental",
+          "System.Reflection.TypeExtensions/4.7.0"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.SecurityLab/SmartPerformanceDoctor.SecurityLab.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "Konscious.Security.Cryptography.Argon2 >= 1.3.0",
+          "System.Security.Cryptography.ProtectedData >= 9.0.0"
+        ]
+      },
+      "rawAssetsSha256": "bcfa71e2f00797085599a9a7f55d190b5ab180f85e2b06b99ce66c0cc46331ec",
+      "targets": {
+        "net10.0-windows": [
+          "Konscious.Security.Cryptography.Argon2/1.3.0",
+          "Konscious.Security.Cryptography.Blake2/1.1.0",
+          "System.Security.Cryptography.ProtectedData/9.0.0"
+        ]
+      }
+    },
+    "src/SmartPerformanceDoctor.Setup/SmartPerformanceDoctor.Setup.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "SmartPerformanceDoctor.Aegis >= 51.0.4",
+          "SmartPerformanceDoctor.Contracts >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "4b2659b19b6c7a5355d0842b48406c24ae1a663fdd428313084f399c9fb3ff98",
+      "targets": {
+        "net10.0-windows": []
+      }
+    },
+    "src/SmartPerformanceDoctor.UpdateEngine/SmartPerformanceDoctor.UpdateEngine.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": []
+      },
+      "rawAssetsSha256": "e5a613f7a9f0424cdb725540bf6a335a53f708ee8a62dceadbba578341325ac0",
+      "targets": {
+        "net10.0-windows10.0.26100.0": []
+      }
+    },
+    "src/SmartPerformanceDoctor.UpdateHelper/SmartPerformanceDoctor.UpdateHelper.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": [
+          "SmartPerformanceDoctor.UpdateEngine >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "fca81d9443fa8338e11ef25898d49e235794e9ab2f60cb9fc842e48e8836e16a",
+      "targets": {
+        "net10.0-windows10.0.26100.0": []
+      }
+    },
+    "tests/SmartPerformanceDoctor.AstraVault.KillWorker/SmartPerformanceDoctor.AstraVault.KillWorker.csproj": {
+      "direct": {
+        "net10.0": [
+          "SmartPerformanceDoctor.AstraVault >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "ded70085cfd43949af3b17a847a92ae4d21812b12428a8f5a53c701bdc3351c9",
+      "targets": {
+        "net10.0": [
+          "Konscious.Security.Cryptography.Argon2/1.3.1",
+          "Konscious.Security.Cryptography.Blake2/1.1.1"
+        ],
+        "net10.0/win-x64": [
+          "Konscious.Security.Cryptography.Argon2/1.3.1",
+          "Konscious.Security.Cryptography.Blake2/1.1.1"
+        ]
+      }
+    },
+    "tests/SmartPerformanceDoctor.SecurityLab.Tests/SmartPerformanceDoctor.SecurityLab.Tests.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "Microsoft.NET.Test.Sdk >= 17.12.0",
+          "SmartPerformanceDoctor.SecurityLab >= 51.0.4",
+          "xunit >= 2.9.2",
+          "xunit.runner.visualstudio >= 2.8.2"
+        ]
+      },
+      "rawAssetsSha256": "79e9667ee10673c22366e96d55a3ef5a5a43b75d4c2fe91838d64f0510be40af",
+      "targets": {
+        "net10.0-windows": [
+          "Konscious.Security.Cryptography.Argon2/1.3.0",
+          "Konscious.Security.Cryptography.Blake2/1.1.0",
+          "Microsoft.CodeCoverage/17.12.0",
+          "Microsoft.NET.Test.Sdk/17.12.0",
+          "Microsoft.TestPlatform.ObjectModel/17.12.0",
+          "Microsoft.TestPlatform.TestHost/17.12.0",
+          "Newtonsoft.Json/13.0.1",
+          "System.Security.Cryptography.ProtectedData/9.0.0",
+          "xunit.abstractions/2.0.3",
+          "xunit.analyzers/1.16.0",
+          "xunit.assert/2.9.2",
+          "xunit.core/2.9.2",
+          "xunit.extensibility.core/2.9.2",
+          "xunit.extensibility.execution/2.9.2",
+          "xunit.runner.visualstudio/2.8.2",
+          "xunit/2.9.2"
+        ]
+      }
+    },
+    "tests/SmartPerformanceDoctor.Tests/SmartPerformanceDoctor.Tests.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": [
+          "Konscious.Security.Cryptography.Argon2 >= 1.3.1",
+          "Microsoft.NET.Test.Sdk >= 18.8.1",
+          "SmartPerformanceDoctor >= 51.0.4",
+          "SmartPerformanceDoctor.AstraVault >= 51.0.4",
+          "SmartPerformanceDoctor.Contracts >= 51.0.4",
+          "SmartPerformanceDoctor.Data >= 51.0.4",
+          "SmartPerformanceDoctor.Diagnostics >= 51.0.4",
+          "SmartPerformanceDoctor.UpdateEngine >= 51.0.4",
+          "xunit >= 2.9.3",
+          "xunit.runner.visualstudio >= 3.1.5"
+        ]
+      },
+      "rawAssetsSha256": "f2601a3015409a2764c835033ad37b62b9eea9badfe9f491ae88713884cea3cc",
+      "targets": {
+        "net10.0-windows10.0.26100.0": [
+          "Konscious.Security.Cryptography.Argon2/1.3.1",
+          "Konscious.Security.Cryptography.Blake2/1.1.1",
+          "Microsoft.CodeCoverage/18.8.1",
+          "Microsoft.Data.Sqlite.Core/10.0.10",
+          "Microsoft.Data.Sqlite/10.0.10",
+          "Microsoft.Diagnostics.NETCore.Client/0.2.510501",
+          "Microsoft.Diagnostics.Tracing.TraceEvent/3.2.8",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/6.0.0",
+          "Microsoft.Extensions.DependencyInjection/6.0.0",
+          "Microsoft.Extensions.Logging.Abstractions/6.0.0",
+          "Microsoft.Extensions.Logging/6.0.0",
+          "Microsoft.Extensions.Options/6.0.0",
+          "Microsoft.Extensions.Primitives/6.0.0",
+          "Microsoft.NET.Test.Sdk/18.8.1",
+          "Microsoft.TestPlatform.ObjectModel/18.8.1",
+          "Microsoft.TestPlatform.TestHost/18.8.1",
+          "Microsoft.Web.WebView2/1.0.3719.77",
+          "Microsoft.Windows.AI.MachineLearning/2.1.70",
+          "Microsoft.Windows.SDK.BuildTools.MSIX/1.7.251221100",
+          "Microsoft.Windows.SDK.BuildTools/10.0.26100.4654",
+          "Microsoft.WindowsAppSDK.AI/2.2.3",
+          "Microsoft.WindowsAppSDK.Base/2.0.4",
+          "Microsoft.WindowsAppSDK.DWrite/2.1.0",
+          "Microsoft.WindowsAppSDK.Foundation/2.1.0",
+          "Microsoft.WindowsAppSDK.InteractiveExperiences/2.0.15",
+          "Microsoft.WindowsAppSDK.ML/2.1.70",
+          "Microsoft.WindowsAppSDK.Runtime/2.2.0",
+          "Microsoft.WindowsAppSDK.Widgets/2.0.5",
+          "Microsoft.WindowsAppSDK.WinUI/2.2.1",
+          "Microsoft.WindowsAppSDK/2.2.0",
+          "SQLitePCLRaw.bundle_e_sqlite3/3.0.4",
+          "SQLitePCLRaw.config.e_sqlite3/3.0.4",
+          "SQLitePCLRaw.core/3.0.4",
+          "SQLitePCLRaw.provider.e_sqlite3/3.0.4",
+          "SourceGear.sqlite3/3.53.3",
+          "System.Diagnostics.EventLog/10.0.10",
+          "System.Numerics.Tensors/9.0.0",
+          "System.Reflection.TypeExtensions/4.7.0",
+          "System.Security.Cryptography.ProtectedData/10.0.10",
+          "System.ServiceProcess.ServiceController/10.0.10",
+          "xunit.abstractions/2.0.3",
+          "xunit.analyzers/1.18.0",
+          "xunit.assert/2.9.3",
+          "xunit.core/2.9.3",
+          "xunit.extensibility.core/2.9.3",
+          "xunit.extensibility.execution/2.9.3",
+          "xunit.runner.visualstudio/3.1.5",
+          "xunit/2.9.3"
+        ]
+      }
+    },
+    "tools/SmartPerformanceDoctor.DiagnosticsProbe/SmartPerformanceDoctor.DiagnosticsProbe.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": [
+          "SmartPerformanceDoctor.Diagnostics >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "7322bcf36997eac8644fbee3fcbf2ff21a2caf01c649e71c66c661ff6eabf591",
+      "targets": {
+        "net10.0-windows10.0.26100.0": [
+          "Microsoft.Diagnostics.NETCore.Client/0.2.510501",
+          "Microsoft.Diagnostics.Tracing.TraceEvent/3.2.8",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/6.0.0",
+          "Microsoft.Extensions.DependencyInjection/6.0.0",
+          "Microsoft.Extensions.Logging.Abstractions/6.0.0",
+          "Microsoft.Extensions.Logging/6.0.0",
+          "Microsoft.Extensions.Options/6.0.0",
+          "Microsoft.Extensions.Primitives/6.0.0",
+          "System.Reflection.TypeExtensions/4.7.0"
+        ]
+      }
+    },
+    "tools/SmartPerformanceDoctor.ReferenceProbe/SmartPerformanceDoctor.ReferenceProbe.csproj": {
+      "direct": {
+        "net10.0-windows10.0.26100.0": [
+          "Microsoft.Windows.EventTracing.Processing.All >= 1.12.10",
+          "SmartPerformanceDoctor.Diagnostics >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "07b3b14adf830aaa24affa187c80d30e31ac84f662adab0ca7d6c73dd7583373",
+      "targets": {
+        "net10.0-windows10.0.26100.0": [
+          "Microsoft.Diagnostics.NETCore.Client/0.2.510501",
+          "Microsoft.Diagnostics.Tracing.TraceEvent/3.2.8",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/6.0.0",
+          "Microsoft.Extensions.DependencyInjection/6.0.0",
+          "Microsoft.Extensions.Logging.Abstractions/6.0.0",
+          "Microsoft.Extensions.Logging/6.0.0",
+          "Microsoft.Extensions.Options/6.0.0",
+          "Microsoft.Extensions.Primitives/6.0.0",
+          "Microsoft.Windows.EventTracing.BootPrefetch/1.12.10",
+          "Microsoft.Windows.EventTracing.Cpu/1.12.10",
+          "Microsoft.Windows.EventTracing.Disk/1.12.10",
+          "Microsoft.Windows.EventTracing.Events/1.12.10",
+          "Microsoft.Windows.EventTracing.File/1.12.10",
+          "Microsoft.Windows.EventTracing.Graphics/1.12.10",
+          "Microsoft.Windows.EventTracing.HyperV/1.12.10",
+          "Microsoft.Windows.EventTracing.Memory/1.12.10",
+          "Microsoft.Windows.EventTracing.Metadata/1.12.10",
+          "Microsoft.Windows.EventTracing.Network/1.12.10",
+          "Microsoft.Windows.EventTracing.Power/1.12.10",
+          "Microsoft.Windows.EventTracing.Processes/1.12.10",
+          "Microsoft.Windows.EventTracing.Processing.All/1.12.10",
+          "Microsoft.Windows.EventTracing.Processing.Community/1.12.10",
+          "Microsoft.Windows.EventTracing.Processing.OutputRedirection/1.12.10",
+          "Microsoft.Windows.EventTracing.Processing.Toolkit/1.11.0",
+          "Microsoft.Windows.EventTracing.Processing/1.12.10",
+          "Microsoft.Windows.EventTracing.Regions/1.12.10",
+          "Microsoft.Windows.EventTracing.Registry/1.12.10",
+          "Microsoft.Windows.EventTracing.ScheduledTasks/1.12.10",
+          "Microsoft.Windows.EventTracing.Services/1.12.10",
+          "Microsoft.Windows.EventTracing.Syscalls/1.12.10",
+          "Microsoft.Windows.EventTracing.Utc/1.12.10",
+          "Microsoft.Windows.EventTracing.WindowInFocus/1.12.10",
+          "System.Reflection.TypeExtensions/4.7.0"
+        ]
+      }
+    },
+    "tools/SmartPerformanceDoctor.SecurityLab.Cli/SmartPerformanceDoctor.SecurityLab.Cli.csproj": {
+      "direct": {
+        "net10.0-windows": [
+          "SmartPerformanceDoctor.SecurityLab >= 51.0.4"
+        ]
+      },
+      "rawAssetsSha256": "f508c0e240e2c3b3d70f25d865205cfcbf9f4836696af86f3902ff66c5bab859",
+      "targets": {
+        "net10.0-windows": [
+          "Konscious.Security.Cryptography.Argon2/1.3.0",
+          "Konscious.Security.Cryptography.Blake2/1.1.0",
+          "System.Security.Cryptography.ProtectedData/9.0.0"
+        ]
+      }
+    }
+  },
+  "schema": "pccare-w0-resolved-nuget-v1"
+}

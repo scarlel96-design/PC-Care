@@ -1,0 +1,151 @@
+{
+  "runId": "IDPS-W0-ENV-20261207-KST-01",
+  "researchBase": "15d375e4b38cf3ec2a81837d9607bc74120c606a",
+  "researchTree": "00673d8e6132d024e26763f45496f5960245ce6b",
+  "productSource": "c9b84397f0dee2a3dc5f68888a7fa93304913aed",
+  "productTree": "1a801fbf1d4a0c1e2f3beff9c28e3506ad68c24c",
+  "cleanProductWorkingTree": true,
+  "host": {
+    "editionId": "Professional",
+    "displayVersion": "26H2",
+    "build": "26300.10075",
+    "architecture": "X64",
+    "git": "2.49.0.windows.1",
+    "node": "24.16.0",
+    "hostSdk": [
+      "8.0.428",
+      "10.0.204",
+      "10.0.404"
+    ]
+  },
+  "probes": [
+    {
+      "command": "Get-Command WindowsSandbox.exe -ErrorAction SilentlyContinue",
+      "output": "WindowsSandbox.exe Application",
+      "qualification": "Executable only"
+    },
+    {
+      "command": "Get-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM",
+      "exit": null,
+      "output": "요청한 작업을 수행하려면 권한 상승이 필요합니다.",
+      "status": "USER_APPROVAL_REQUIRED"
+    },
+    {
+      "command": "Get-CimInstance -Namespace root/virtualization/v2 -ClassName Msvm_ComputerSystem",
+      "exit": null,
+      "output": "클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.",
+      "status": "NO_VERIFIED_GUEST"
+    },
+    {
+      "command": "sc.exe query vmms",
+      "exit": 1060,
+      "output": "OpenService FAILED 1060"
+    },
+    {
+      "command": "sc.exe query vmcompute",
+      "exit": 5,
+      "output": "OpenService FAILED 5"
+    },
+    {
+      "command": "sc.exe query VMAuthdService",
+      "exit": 1060,
+      "output": "OpenService FAILED 1060"
+    },
+    {
+      "command": "sc.exe query VBoxSDS",
+      "exit": 1060,
+      "output": "OpenService FAILED 1060"
+    }
+  ],
+  "sdk": {
+    "releaseMetadata": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json",
+    "artifact": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.402/dotnet-sdk-10.0.402-win-x64.zip",
+    "hashCommand": "Get-FileHash -Algorithm SHA512 -LiteralPath <sdk zip>",
+    "expectedAndObservedSha512": "ae4fd528cb7e9f6af6aaf7de36715a69f761f183744f1bb3025d19f5a92447090ec561410e46266c1d10a63781ed6f3de771760bc76c876d87daabc367b898cd",
+    "archiveSize": 300755826,
+    "versionCommand": "<sdk>/dotnet.exe --version",
+    "exit": 0,
+    "versionOutput": "10.0.402"
+  },
+  "commands": [
+    {
+      "command": "<sdk>/dotnet.exe restore SmartPerformanceDoctor.sln -p:Platform=x64 -p:NuGetAudit=true -p:NuGetAuditMode=all -v:minimal",
+      "input": "clean detached product source; configured NuGet feeds",
+      "exit": 0,
+      "output": "18 restored projects; no warning or error lines",
+      "privateLogSha256": "5d24982afe4bcd22a22f9b8e53058fc836e003db71b9cdbfed87adadb10aa2fe"
+    },
+    {
+      "command": "<sdk>/dotnet.exe build SmartPerformanceDoctor.sln -c Release -p:Platform=x64 --no-restore -m:1 -v:minimal",
+      "input": "clean detached product source and restored assets",
+      "exit": 0,
+      "output": [
+        "빌드했습니다.",
+        "경고 0개",
+        "오류 0개",
+        "경과 시간: 00:01:11.86"
+      ],
+      "privateLogSha256": "c409479b3a319bba02464c9b4c36316c48081e427d40ffc9b29eb45682db9ecd"
+    },
+    {
+      "command": "git status --porcelain",
+      "input": "detached product source after build",
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "src/SmartPerformanceDoctor.App/bin/x64/Release/net10.0-windows10.0.26100.0/SmartPerformanceDoctor.exe": {
+      "bytes": 318464,
+      "sha256": "551955ae68b34589a7e021b395a4e7210ba2090d4499696f29d3e044b2a7e66a"
+    },
+    "src/SmartPerformanceDoctor.App/bin/x64/Release/net10.0-windows10.0.26100.0/SmartPerformanceDoctor.dll": {
+      "bytes": 1566720,
+      "sha256": "d55f57b8425b8b75ea163107973890ba53836c32e246c173902ec95514efb32f"
+    },
+    "src/SmartPerformanceDoctor.App/bin/x64/Release/net10.0-windows10.0.26100.0/SmartPerformanceDoctor.Diagnostics.dll": {
+      "bytes": 196096,
+      "sha256": "00325e826b41ec0ca43f2d7398c27a505ae0a7c181b9b2af8cdc7dcdb0de5b83"
+    }
+  },
+  "av3StaticDeclarations": {
+    "productFalse": 6,
+    "labMirrorFalse": 6
+  },
+  "nuget": {
+    "file": "W0-RESOLVED-NUGET-20261207.json",
+    "sha256": "0447a51eac3688bbb883b95a169d7a58964a3be8408055d83a0d8046793cf2e0",
+    "projects": 18,
+    "coordinates": 119,
+    "advisoryCheck": {
+      "command": "dotnet package list --project SmartPerformanceDoctor.sln --no-restore --vulnerable --include-transitive --format json",
+      "exit": 0,
+      "findings": [],
+      "problems": 0,
+      "projects": 18,
+      "rawJsonSha256": "4a9fdff242dc9827d44e621714d13f14221940bbfb0fa09e96a3e427bd1ed279",
+      "sdk": "10.0.404"
+    }
+  },
+  "gates": {
+    "Q0": "PARTIAL",
+    "Q1": "BLOCKED",
+    "Q2": "BLOCKED",
+    "Q3": "PARTIAL",
+    "Q4": "PARTIAL",
+    "Q5": "BLOCKED",
+    "Q6": "PARTIAL"
+  },
+  "notRun": {
+    "idpsCases": 198,
+    "w1ProductImplementation": true,
+    "guestIsolation": true,
+    "guestCheckpointRestore": true,
+    "appExecution": true,
+    "currentProductRegression": true,
+    "pairedBaseline": true
+  },
+  "result": "PARTIAL",
+  "w1": "BLOCKED",
+  "phase1": "NO-GO"
+}
